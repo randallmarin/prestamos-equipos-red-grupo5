@@ -36,4 +36,4 @@ Conforme a `docs/reglas-negocio.md` (P04), el sistema no almacena una columna se
 ## 4. Archivos del entregable
 
 - **Editable Visual Paradigm:** `docs/diagrama-estados-prestamo.vpp`
-- **Exportación visual:** `docs/diagrama-estados-prestamo.jpg`
+- **Exportación visual:** `docs/diagrama-estados-prestamo.png`
