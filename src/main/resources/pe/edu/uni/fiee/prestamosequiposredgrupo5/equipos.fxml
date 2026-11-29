@@ -6,6 +6,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.edu.uni.fiee.prestamosequiposredgrupo5.controller.EquipoController"
             prefWidth="1100.0"
             prefHeight="760.0"
             style="-fx-background-color: #f1f5f9;">
@@ -14,6 +15,7 @@
     <top>
         <VBox spacing="5"
               style="-fx-background-color: #193650;">
+
             <padding>
                 <Insets top="18" right="20"
                         bottom="18" left="20"/>
@@ -34,6 +36,7 @@
         <ScrollPane fitToWidth="true">
             <content>
                 <VBox spacing="18">
+
                     <padding>
                         <Insets top="20" right="20"
                                 bottom="20" left="20"/>
@@ -142,7 +145,7 @@
 
                         </GridPane>
 
-                        <!-- Botones -->
+                        <!-- Botones de gestión -->
                         <HBox spacing="12">
 
                             <Button fx:id="btnRegistrar"
@@ -166,9 +169,10 @@
                                            -fx-text-fill: white;"/>
 
                         </HBox>
+
                     </VBox>
 
-                    <!-- Inventario -->
+                    <!-- Inventario de equipos -->
                     <VBox spacing="12"
                           style="-fx-background-color: white;
                                  -fx-background-radius: 8;">
@@ -249,6 +253,7 @@
 
                         </TableView>
 
+                        <!-- Mensajes del controlador -->
                         <Label fx:id="lblMensaje"
                                text="Sistema de inventario"
                                style="-fx-text-fill: #64748b;"/>
@@ -259,15 +264,18 @@
         </ScrollPane>
     </center>
 
+    <!-- Pie de página -->
     <bottom>
         <HBox alignment="CENTER"
               style="-fx-background-color: #193650;">
+
             <padding>
                 <Insets top="10" bottom="10"/>
             </padding>
 
             <Label text="Ingeniería de Software - Grupo 5 - 2026-II"
                    style="-fx-text-fill: white;"/>
+
         </HBox>
     </bottom>
 
