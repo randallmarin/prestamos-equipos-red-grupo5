@@ -1,5 +1,6 @@
 package pe.edu.uni.fiee.prestamosequiposredgrupo5.service;
 
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.PrestamoDemoService;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Devolucion;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Equipo;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.PrestamoActivoDTO;
@@ -13,52 +14,23 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Servicio de demostración para la semana 13.
- * Trabaja en memoria; la conexión SQL Server se incorporará en la semana 14.
+ * Servicio de devoluciones integrado con el servicio compartido de préstamos.
+ * Los datos siguen siendo ficticios y viven en memoria durante la ejecución.
  */
 public class DevolucionService {
-    private final List<PrestamoActivoDTO> prestamosActivos = new ArrayList<>();
+    private final PrestamoDemoService prestamos = PrestamoDemoService.getInstance();
     private final List<Devolucion> devolucionesRegistradas = new ArrayList<>();
     private int siguienteIdDevolucion = 1;
 
-    public DevolucionService() {
-        cargarDatosFicticios();
-    }
-
-    private void cargarDatosFicticios() {
-        LocalDateTime ahora = LocalDateTime.now();
-
-        Estudiante estudiante1 = new Estudiante(
-                2, "20235678B", "María", "López", true);
-        Equipo equipo1 = new Equipo(
-                4, "RT-002", "Router", "MikroTik", "hAP ac2",
-                "SN-RT002", "Laboratorio", "OPERATIVO", "", true);
-
-        Estudiante estudiante2 = new Estudiante(
-                1, "20231234A", "Carlos", "Pérez", true);
-        Equipo equipo2 = new Equipo(
-                2, "SW-001", "Switch", "Cisco", "Catalyst",
-                "SN-SW001", "Laboratorio", "OPERATIVO", "", true);
-
-        prestamosActivos.add(new PrestamoActivoDTO(
-                1, estudiante1, equipo1, ahora.minusDays(2), ahora.minusDays(1), 1));
-        prestamosActivos.add(new PrestamoActivoDTO(
-                2, estudiante2, equipo2, ahora.minusDays(1), ahora.plusDays(2), 1));
-    }
-
     public synchronized List<PrestamoActivoDTO> listarPrestamosActivos() {
-        return List.copyOf(prestamosActivos);
+        return prestamos.listar().stream().map(this::convertir).toList();
     }
 
     public synchronized List<PrestamoActivoDTO> buscarPrestamosActivos(String texto) {
-        if (texto == null || texto.isBlank()) {
-            return listarPrestamosActivos();
-        }
-
+        if (texto == null || texto.isBlank()) return listarPrestamosActivos();
         String filtro = texto.trim().toLowerCase(Locale.ROOT);
-        return prestamosActivos.stream()
-                .filter(p ->
-                        p.getCodigoPrestamo().toLowerCase(Locale.ROOT).contains(filtro)
+        return listarPrestamosActivos().stream()
+                .filter(p -> p.getCodigoPrestamo().toLowerCase(Locale.ROOT).contains(filtro)
                         || p.getEstudiante().getCodigoUniversitario().toLowerCase(Locale.ROOT).contains(filtro)
                         || p.getNombreEstudiante().toLowerCase(Locale.ROOT).contains(filtro)
                         || p.getEquipo().getCodigoInventario().toLowerCase(Locale.ROOT).contains(filtro)
@@ -66,44 +38,51 @@ public class DevolucionService {
                 .toList();
     }
 
+    private PrestamoActivoDTO convertir(PrestamoDemoService.PrestamoDemo p) {
+        String[] nombre = p.alumno().nombre().trim().split("\\s+", 2);
+        String nombres = nombre.length > 0 ? nombre[0] : "";
+        String apellidos = nombre.length > 1 ? nombre[1] : "";
+        Estudiante estudiante = new Estudiante(
+                p.alumno().id(), p.alumno().codigo(), nombres, apellidos, true);
+
+        PrestamoDemoService.Equipo origen = p.equipo();
+        Equipo equipo = new Equipo(origen.id(), origen.codigo(), "Equipo",
+                origen.nombre(), "", "", "Laboratorio", origen.estado(), "", origen.activo());
+
+        return new PrestamoActivoDTO(p.id(), estudiante, equipo,
+                p.entrega(), p.prevista(), p.usuario());
+    }
+
     public synchronized Devolucion registrarDevolucion(
             int idPrestamo, LocalDate fechaDevolucion, String condicionIngresada,
             String observaciones, Usuario usuario) {
 
-        PrestamoActivoDTO prestamo = prestamosActivos.stream()
-                .filter(p -> p.getIdPrestamo() == idPrestamo)
+        PrestamoDemoService.PrestamoDemo prestamo = prestamos.listar().stream()
+                .filter(p -> p.id() == idPrestamo)
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
                         "El préstamo no existe o ya fue devuelto."));
 
-        if (fechaDevolucion == null) {
+        if (fechaDevolucion == null)
             throw new IllegalArgumentException("Seleccione la fecha de devolución.");
-        }
-        if (fechaDevolucion.isAfter(LocalDate.now())) {
+        if (fechaDevolucion.isAfter(LocalDate.now()))
             throw new IllegalArgumentException("La fecha de devolución no puede ser futura.");
-        }
-        if (condicionIngresada == null || condicionIngresada.isBlank()) {
+        if (condicionIngresada == null || condicionIngresada.isBlank())
             throw new IllegalArgumentException("Seleccione la condición del equipo.");
-        }
-        if (observaciones != null && observaciones.length() > 500) {
+        if (observaciones != null && observaciones.length() > 500)
             throw new IllegalArgumentException("Las observaciones no pueden superar 500 caracteres.");
-        }
-        if (usuario == null || !usuario.isActivo()) {
+        if (usuario == null || !usuario.isActivo())
             throw new IllegalArgumentException("No hay un usuario activo para registrar la devolución.");
-        }
 
         String condicion = normalizarCondicion(condicionIngresada);
         String detalle = observaciones == null ? "" : observaciones.trim();
 
-        Devolucion devolucion = new Devolucion(
-                siguienteIdDevolucion++, idPrestamo, fechaDevolucion,
-                condicion, detalle, usuario);
+        Devolucion devolucion = new Devolucion(siguienteIdDevolucion++, idPrestamo,
+                fechaDevolucion, condicion, detalle, usuario);
 
-        // En la demostración, la condición de retorno actualiza el objeto Equipo.
-        prestamo.getEquipo().setEstadoFisico(condicion);
-        prestamosActivos.remove(prestamo);
+        // Cierra el mismo préstamo que registró el módulo de préstamos.
+        prestamos.registrarDevolucion(idPrestamo, condicion);
         devolucionesRegistradas.add(devolucion);
-
         return devolucion;
     }
 
@@ -112,7 +91,8 @@ public class DevolucionService {
             case "operativo" -> "OPERATIVO";
             case "dañado", "danado" -> "DANADO";
             case "en mantenimiento", "mantenimiento" -> "MANTENIMIENTO";
-            default -> throw new IllegalArgumentException("La condición seleccionada no es válida.");
+            default -> throw new IllegalArgumentException(
+                    "La condición seleccionada no es válida.");
         };
     }
 
