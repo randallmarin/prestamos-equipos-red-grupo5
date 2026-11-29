@@ -21,6 +21,7 @@ public class ReportesController {
 
     @FXML private ComboBox<String> cbTipoConsulta;
     @FXML private ComboBox<String> cbEstado;
+    @FXML private ComboBox<String> cbOrden;
     @FXML private TextField txtBusqueda;
     @FXML private DatePicker dpFechaDesde;
     @FXML private DatePicker dpFechaHasta;
@@ -34,6 +35,7 @@ public class ReportesController {
     @FXML private TableColumn<RegistroReporte, String> colFechaPrestamo;
     @FXML private TableColumn<RegistroReporte, String> colFechaPrevista;
     @FXML private TableColumn<RegistroReporte, String> colFechaDevolucion;
+    @FXML private TableColumn<RegistroReporte, String> colEstadoAlmacenado;
     @FXML private TableColumn<RegistroReporte, String> colSituacion;
     @FXML private TableColumn<RegistroReporte, String> colCondicionRetorno;
 
@@ -59,7 +61,8 @@ public class ReportesController {
                 c.getValue().fechaPrevista().format(FORMATO_FECHA)));
         colFechaDevolucion.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().fechaDevolucion() != null ? c.getValue().fechaDevolucion().format(FORMATO_FECHA) : "-"));
-        colSituacion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().calcularSituacion()));
+        colEstadoAlmacenado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().estadoAlmacenado()));
+        colSituacion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().situacionCalculada()));
         colCondicionRetorno.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().condicionRetorno() != null ? c.getValue().condicionRetorno() : "-"));
 
@@ -78,8 +81,17 @@ public class ReportesController {
         cbEstado.setItems(FXCollections.observableArrayList("TODOS", "ACTIVO", "DEVUELTO", "VENCIDO"));
         cbEstado.setValue("TODOS");
 
+        cbOrden.setItems(FXCollections.observableArrayList(
+                ReporteService.ORDEN_FECHA_DESC,
+                ReporteService.ORDEN_FECHA_ASC,
+                ReporteService.ORDEN_PREVISTA_ASC,
+                ReporteService.ORDEN_SITUACION
+        ));
+        cbOrden.setValue(ReporteService.ORDEN_FECHA_DESC);
+
         cbTipoConsulta.setOnAction(e -> aplicarFiltros());
         cbEstado.setOnAction(e -> aplicarFiltros());
+        cbOrden.setOnAction(e -> aplicarFiltros());
     }
 
     @FXML
@@ -91,7 +103,8 @@ public class ReportesController {
                     cbEstado.getValue(),
                     dpFechaDesde.getValue(),
                     dpFechaHasta.getValue(),
-                    txtBusqueda.getText()
+                    txtBusqueda.getText(),
+                    cbOrden.getValue()
             );
             datosFiltrados.setAll(resultado);
         } catch (IllegalArgumentException ex) {
@@ -105,6 +118,7 @@ public class ReportesController {
     private void limpiarFiltros() {
         cbTipoConsulta.setValue(ReporteService.CONSULTA_HISTORIAL);
         cbEstado.setValue("TODOS");
+        cbOrden.setValue(ReporteService.ORDEN_FECHA_DESC);
         txtBusqueda.clear();
         dpFechaDesde.setValue(null);
         dpFechaHasta.setValue(null);

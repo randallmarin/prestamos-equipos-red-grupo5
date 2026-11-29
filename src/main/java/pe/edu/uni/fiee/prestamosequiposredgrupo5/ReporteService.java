@@ -1,6 +1,7 @@
 package pe.edu.uni.fiee.prestamosequiposredgrupo5;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
@@ -11,11 +12,15 @@ public class ReporteService {
     public static final String CONSULTA_VENCIDOS = "Préstamos vencidos";
     public static final String CONSULTA_DEVUELTOS = "Historial de devoluciones";
 
+    public static final String ORDEN_FECHA_DESC = "Fecha préstamo (más reciente)";
+    public static final String ORDEN_FECHA_ASC = "Fecha préstamo (más antigua)";
+    public static final String ORDEN_PREVISTA_ASC = "Fecha prevista (próxima primero)";
+    public static final String ORDEN_SITUACION = "Situación (Vencido → Activo → Devuelto)";
+
     private final List<RegistroReporte> datosFicticios;
 
     public ReporteService() {
         LocalDate hoy = LocalDate.now();
-        // Lista inmutable de solo lectura (no permite modificar registros)
         this.datosFicticios = List.of(
                 new RegistroReporte(101, "EST-001", "Ana Torres", "RT-001", "Router Cisco 2911",
                         hoy.minusDays(1), hoy.plusDays(3), null, null),
@@ -36,25 +41,25 @@ public class ReporteService {
 
     public List<RegistroReporte> obtenerPrestamosActivos() {
         return datosFicticios.stream()
-                .filter(r -> "ACTIVO".equals(r.calcularSituacion()))
+                .filter(r -> "ACTIVO".equals(r.situacionCalculada()))
                 .toList();
     }
 
     public List<RegistroReporte> obtenerPrestamosDevueltos() {
         return datosFicticios.stream()
-                .filter(r -> "DEVUELTO".equals(r.calcularSituacion()))
+                .filter(r -> "DEVUELTO".equals(r.situacionCalculada()))
                 .toList();
     }
 
     public List<RegistroReporte> obtenerPrestamosVencidos() {
         return datosFicticios.stream()
-                .filter(r -> "VENCIDO".equals(r.calcularSituacion()))
+                .filter(r -> "VENCIDO".equals(r.situacionCalculada()))
                 .toList();
     }
 
     public List<RegistroReporte> obtenerPrestamosAbiertos() {
         return datosFicticios.stream()
-                .filter(r -> "ACTIVO".equals(r.calcularSituacion()) || "VENCIDO".equals(r.calcularSituacion()))
+                .filter(r -> "ABIERTO".equals(r.estadoAlmacenado()))
                 .toList();
     }
 
@@ -64,6 +69,16 @@ public class ReporteService {
             LocalDate fechaDesde,
             LocalDate fechaHasta,
             String textoBusqueda) {
+        return consultarConFiltros(tipoConsulta, estadoSeleccionado, fechaDesde, fechaHasta, textoBusqueda, ORDEN_FECHA_DESC);
+    }
+
+    public List<RegistroReporte> consultarConFiltros(
+            String tipoConsulta,
+            String estadoSeleccionado,
+            LocalDate fechaDesde,
+            LocalDate fechaHasta,
+            String textoBusqueda,
+            String criterioOrden) {
 
         if (fechaDesde != null && fechaHasta != null && fechaDesde.isAfter(fechaHasta)) {
             throw new IllegalArgumentException("La fecha 'Desde' no puede ser mayor que 'Hasta'.");
@@ -72,6 +87,7 @@ public class ReporteService {
         String tipo = tipoConsulta == null ? CONSULTA_HISTORIAL : tipoConsulta;
         String estado = estadoSeleccionado == null ? "TODOS" : estadoSeleccionado;
         String texto = textoBusqueda == null ? "" : textoBusqueda.trim().toLowerCase(Locale.ROOT);
+        String orden = criterioOrden == null ? ORDEN_FECHA_DESC : criterioOrden;
 
         List<RegistroReporte> base = switch (tipo) {
             case CONSULTA_ABIERTOS -> obtenerPrestamosAbiertos();
@@ -81,7 +97,7 @@ public class ReporteService {
         };
 
         return base.stream()
-                .filter(r -> "TODOS".equals(estado) || r.calcularSituacion().equals(estado))
+                .filter(r -> "TODOS".equals(estado) || r.situacionCalculada().equals(estado))
                 .filter(r -> fechaDesde == null || !r.fechaPrestamo().isBefore(fechaDesde))
                 .filter(r -> fechaHasta == null || !r.fechaPrestamo().isAfter(fechaHasta))
                 .filter(r -> texto.isEmpty()
@@ -89,7 +105,18 @@ public class ReporteService {
                         || r.nombreEstudiante().toLowerCase(Locale.ROOT).contains(texto)
                         || r.codigoEquipo().toLowerCase(Locale.ROOT).contains(texto)
                         || r.descripcionEquipo().toLowerCase(Locale.ROOT).contains(texto))
+                .sorted(obtenerComparador(orden))
                 .toList();
+    }
+
+    private Comparator<RegistroReporte> obtenerComparador(String criterioOrden) {
+        return switch (criterioOrden) {
+            case ORDEN_FECHA_ASC -> Comparator.comparing(RegistroReporte::fechaPrestamo);
+            case ORDEN_PREVISTA_ASC -> Comparator.comparing(RegistroReporte::fechaPrevista);
+            case ORDEN_SITUACION -> Comparator.comparingInt(RegistroReporte::prioridadSituacion)
+                    .thenComparing(RegistroReporte::fechaPrevista);
+            default -> Comparator.comparing(RegistroReporte::fechaPrestamo).reversed();
+        };
     }
 
     public record RegistroReporte(
@@ -103,7 +130,18 @@ public class ReporteService {
             LocalDate fechaDevolucion,
             String condicionRetorno
     ) {
-        public String calcularSituacion() {
+        /**
+         * Estado almacenado según P04: un préstamo en BD solo está ABIERTO (sin fecha_devolucion)
+         * o DEVUELTO (con fecha_devolucion). VENCIDO no se almacena en columna.
+         */
+        public String estadoAlmacenado() {
+            return fechaDevolucion == null ? "ABIERTO" : "DEVUELTO";
+        }
+
+        /**
+         * Situación calculada dinámicamente a partir de fecha_devolucion y fecha_prevista.
+         */
+        public String situacionCalculada() {
             if (fechaDevolucion != null) {
                 return "DEVUELTO";
             }
@@ -111,6 +149,14 @@ public class ReporteService {
                 return "VENCIDO";
             }
             return "ACTIVO";
+        }
+
+        public int prioridadSituacion() {
+            return switch (situacionCalculada()) {
+                case "VENCIDO" -> 1;
+                case "ACTIVO" -> 2;
+                default -> 3;
+            };
         }
     }
 }

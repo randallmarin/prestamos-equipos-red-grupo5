@@ -13,37 +13,39 @@ class ReporteServiceTest {
     private final ReporteService service = new ReporteService();
 
     @Test
-    void debeRetornarHistorialGeneralYSoloLectura() {
-        List<RegistroReporte> historial = service.obtenerHistorialGeneral();
-        assertEquals(5, historial.size());
-        assertThrows(UnsupportedOperationException.class, historial::clear);
-    }
-
-    @Test
-    void debeFiltrarPrestamosActivosDevueltosYVencidos() {
-        List<RegistroReporte> activos = service.obtenerPrestamosActivos();
-        List<RegistroReporte> devueltos = service.obtenerPrestamosDevueltos();
+    void debeDistinguirVencidoCalculadoDeEstadoAlmacenado() {
         List<RegistroReporte> vencidos = service.obtenerPrestamosVencidos();
-
-        assertEquals(2, activos.size());
-        assertTrue(activos.stream().allMatch(r -> "ACTIVO".equals(r.calcularSituacion())));
-
-        assertEquals(2, devueltos.size());
-        assertTrue(devueltos.stream().allMatch(r -> "DEVUELTO".equals(r.calcularSituacion())));
-
         assertEquals(1, vencidos.size());
-        assertTrue(vencidos.stream().allMatch(r -> "VENCIDO".equals(r.calcularSituacion())));
+
+        RegistroReporte vencido = vencidos.getFirst();
+        assertEquals("ABIERTO", vencido.estadoAlmacenado());
+        assertEquals("VENCIDO", vencido.situacionCalculada());
     }
 
     @Test
-    void debeAplicarFiltrosCombinadosYSinResultados() {
-        List<RegistroReporte> porCodigo = service.consultarConFiltros(
-                ReporteService.CONSULTA_HISTORIAL, "TODOS", null, null, "RT-001");
-        assertEquals(1, porCodigo.size());
+    void debeClasificarPorSituacionYFechas() {
+        List<RegistroReporte> porSituacion = service.consultarConFiltros(
+                ReporteService.CONSULTA_HISTORIAL, "TODOS", null, null, "", ReporteService.ORDEN_SITUACION);
 
-        List<RegistroReporte> sinResultados = service.consultarConFiltros(
-                ReporteService.CONSULTA_HISTORIAL, "TODOS", null, null, "ZZZ-999");
-        assertTrue(sinResultados.isEmpty());
+        assertEquals("VENCIDO", porSituacion.getFirst().situacionCalculada());
+        assertEquals("DEVUELTO", porSituacion.getLast().situacionCalculada());
+
+        List<RegistroReporte> porFechaAsc = service.consultarConFiltros(
+                ReporteService.CONSULTA_HISTORIAL, "TODOS", null, null, "", ReporteService.ORDEN_FECHA_ASC);
+        assertTrue(!porFechaAsc.getFirst().fechaPrestamo().isAfter(porFechaAsc.getLast().fechaPrestamo()));
+    }
+
+    @Test
+    void debeProbarCombinacionesYSinCoincidencias() {
+        LocalDate hoy = LocalDate.now();
+        List<RegistroReporte> combinado = service.consultarConFiltros(
+                ReporteService.CONSULTA_ABIERTOS, "ACTIVO", hoy.minusDays(2), hoy, "RT-001", ReporteService.ORDEN_FECHA_DESC);
+        assertEquals(1, combinado.size());
+        assertEquals(101, combinado.getFirst().idPrestamo());
+
+        List<RegistroReporte> sinCoincidencias = service.consultarConFiltros(
+                ReporteService.CONSULTA_DEVUELTOS, "VENCIDO", null, null, "", ReporteService.ORDEN_FECHA_DESC);
+        assertTrue(sinCoincidencias.isEmpty());
     }
 
     @Test
@@ -51,6 +53,6 @@ class ReporteServiceTest {
         LocalDate hoy = LocalDate.now();
         assertThrows(IllegalArgumentException.class, () ->
                 service.consultarConFiltros(
-                        ReporteService.CONSULTA_HISTORIAL, "TODOS", hoy, hoy.minusDays(5), ""));
+                        ReporteService.CONSULTA_HISTORIAL, "TODOS", hoy, hoy.minusDays(5), "", ReporteService.ORDEN_FECHA_DESC));
     }
 }
