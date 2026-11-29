@@ -2,31 +2,26 @@ package pe.edu.uni.fiee.prestamosequiposredgrupo5.service;
 
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.PrestamoDemoService;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Devolucion;
-import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Equipo;
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Prestamo;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.PrestamoActivoDTO;
-import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.Estudiante;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.Usuario;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Servicio de devoluciones integrado con el servicio compartido de préstamos.
- * Los datos siguen siendo ficticios y viven en memoria durante la ejecución.
- */
+/** Adaptador M4: utiliza el registro único de préstamos, sin listas duplicadas. */
 public class DevolucionService {
     private final PrestamoDemoService prestamos = PrestamoDemoService.getInstance();
-    private final List<Devolucion> devolucionesRegistradas = new ArrayList<>();
-    private int siguienteIdDevolucion = 1;
 
-    public synchronized List<PrestamoActivoDTO> listarPrestamosActivos() {
-        return prestamos.listar().stream().map(this::convertir).toList();
+    public List<PrestamoActivoDTO> listarPrestamosActivos() {
+        return prestamos.listarPrestamosAbiertos().stream()
+                .map(p -> new PrestamoActivoDTO(p.getIdPrestamo(), p.getEstudiante(), p.getEquipo(),
+                        p.getFechaPrestamo(), p.getFechaPrevista(), p.getUsuarioPrestamo().getId()))
+                .toList();
     }
 
-    public synchronized List<PrestamoActivoDTO> buscarPrestamosActivos(String texto) {
+    public List<PrestamoActivoDTO> buscarPrestamosActivos(String texto) {
         if (texto == null || texto.isBlank()) return listarPrestamosActivos();
         String filtro = texto.trim().toLowerCase(Locale.ROOT);
         return listarPrestamosActivos().stream()
@@ -38,65 +33,52 @@ public class DevolucionService {
                 .toList();
     }
 
-    private PrestamoActivoDTO convertir(PrestamoDemoService.PrestamoDemo p) {
-        String[] nombre = p.alumno().nombre().trim().split("\\s+", 2);
-        String nombres = nombre.length > 0 ? nombre[0] : "";
-        String apellidos = nombre.length > 1 ? nombre[1] : "";
-        Estudiante estudiante = new Estudiante(
-                p.alumno().id(), p.alumno().codigo(), nombres, apellidos, true);
-
-        PrestamoDemoService.Equipo origen = p.equipo();
-        Equipo equipo = new Equipo(origen.id(), origen.codigo(), "Equipo",
-                origen.nombre(), "", "", "Laboratorio", origen.estado(), "", origen.activo());
-
-        return new PrestamoActivoDTO(p.id(), estudiante, equipo,
-                p.entrega(), p.prevista(), p.usuario());
-    }
-
-    public synchronized Devolucion registrarDevolucion(
-            int idPrestamo, LocalDate fechaDevolucion, String condicionIngresada,
-            String observaciones, Usuario usuario) {
-
-        PrestamoDemoService.PrestamoDemo prestamo = prestamos.listar().stream()
-                .filter(p -> p.id() == idPrestamo)
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "El préstamo no existe o ya fue devuelto."));
-
+    public Devolucion registrarDevolucion(int idPrestamo, LocalDate fechaDevolucion,
+            String condicionIngresada, String observaciones, Usuario usuario) {
+        Prestamo p = prestamos.buscarPrestamo(idPrestamo)
+                .orElseThrow(() -> new IllegalArgumentException("El préstamo no existe."));
+        if (!p.isAbierto()) throw new IllegalArgumentException("El préstamo ya fue devuelto.");
         if (fechaDevolucion == null)
             throw new IllegalArgumentException("Seleccione la fecha de devolución.");
-        if (fechaDevolucion.isAfter(LocalDate.now()))
+        LocalDateTime ahora = LocalDateTime.now();
+        if (fechaDevolucion.isAfter(ahora.toLocalDate()))
             throw new IllegalArgumentException("La fecha de devolución no puede ser futura.");
-        if (condicionIngresada == null || condicionIngresada.isBlank())
-            throw new IllegalArgumentException("Seleccione la condición del equipo.");
-        if (observaciones != null && observaciones.length() > 500)
-            throw new IllegalArgumentException("Las observaciones no pueden superar 500 caracteres.");
-        if (usuario == null || !usuario.isActivo())
-            throw new IllegalArgumentException("No hay un usuario activo para registrar la devolución.");
+        if (fechaDevolucion.isBefore(p.getFechaPrestamo().toLocalDate()))
+            throw new IllegalArgumentException("La devolución no puede ser anterior al préstamo.");
 
-        String condicion = normalizarCondicion(condicionIngresada);
-        String detalle = observaciones == null ? "" : observaciones.trim();
-
-        Devolucion devolucion = new Devolucion(siguienteIdDevolucion++, idPrestamo,
-                fechaDevolucion, condicion, detalle, usuario);
-
-        // Cierra el mismo préstamo que registró el módulo de préstamos.
-        prestamos.registrarDevolucion(idPrestamo, condicion);
-        devolucionesRegistradas.add(devolucion);
-        return devolucion;
+        // DatePicker solo captura día: hoy usa hora actual; un día anterior usa
+        // 00:00, salvo que coincida con el día del préstamo (hora del préstamo).
+        LocalDateTime fecha = fechaDevolucion.equals(ahora.toLocalDate())
+                ? ahora : fechaDevolucion.atStartOfDay();
+        if (fecha.isBefore(p.getFechaPrestamo()) &&
+                fechaDevolucion.equals(p.getFechaPrestamo().toLocalDate()) &&
+                !fechaDevolucion.equals(ahora.toLocalDate()))
+            fecha = p.getFechaPrestamo();
+        Prestamo cerrado = prestamos.registrarDevolucion(idPrestamo, fecha,
+                normalizarCondicion(condicionIngresada), observaciones, usuario);
+        return convertir(cerrado);
     }
 
     private String normalizarCondicion(String condicion) {
+        if (condicion == null || condicion.isBlank())
+            throw new IllegalArgumentException("Seleccione la condición del equipo.");
         return switch (condicion.trim().toLowerCase(Locale.ROOT)) {
             case "operativo" -> "OPERATIVO";
             case "dañado", "danado" -> "DANADO";
             case "en mantenimiento", "mantenimiento" -> "MANTENIMIENTO";
-            default -> throw new IllegalArgumentException(
-                    "La condición seleccionada no es válida.");
+            default -> throw new IllegalArgumentException("La condición seleccionada no es válida.");
         };
     }
 
-    public synchronized List<Devolucion> listarDevolucionesRegistradas() {
-        return List.copyOf(devolucionesRegistradas);
+    private Devolucion convertir(Prestamo p) {
+        // Una sola devolución por préstamo. El DTO conserva la firma anterior.
+        return new Devolucion(p.getIdPrestamo(), p.getIdPrestamo(),
+                p.getFechaDevolucion().toLocalDate(), p.getCondicionRetorno(),
+                p.getObservacionesRetorno(), p.getUsuarioDevolucion());
+    }
+
+    public List<Devolucion> listarDevolucionesRegistradas() {
+        return prestamos.listarHistorial().stream().filter(p -> !p.isAbierto())
+                .map(this::convertir).toList();
     }
 }

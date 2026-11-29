@@ -5,8 +5,8 @@ import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.Usuario;
 import java.time.LocalDate;
 
 /**
- * Registro temporal en memoria. En la integración SQL de la semana 14,
- * la devolución se persistirá sobre el préstamo correspondiente.
+ * Vista de devolución derivada del préstamo cerrado. En el prototipo,
+ * idDevolucion coincide con idPrestamo; no existe otra lista de registros.
  */
 public class Devolucion {
     private final int idDevolucion;

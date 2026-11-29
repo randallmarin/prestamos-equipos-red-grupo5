@@ -5,9 +5,7 @@ import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.Estudiante;
 import java.time.LocalDateTime;
 
 /**
- * Vista temporal de un préstamo activo para el módulo de devoluciones.
- * Se reemplazará/adaptará al contrato Prestamo.java cuando se integre
- * la clase definitiva del módulo de préstamos.
+ * Vista de un préstamo abierto para el controlador de devoluciones.
  */
 public class PrestamoActivoDTO {
     private final int idPrestamo;
@@ -39,7 +37,6 @@ public class PrestamoActivoDTO {
     public int getIdUsuarioPrestamo() { return idUsuarioPrestamo; }
 
     public String getEstado() {
-        return fechaPrevista.toLocalDate().isBefore(java.time.LocalDate.now())
-                ? "VENCIDO" : "ACTIVO";
+        return Prestamo.estadoAbierto(fechaPrevista);
     }
 }
