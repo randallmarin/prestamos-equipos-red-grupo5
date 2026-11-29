@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="1100.0"
+            prefHeight="760.0"
+            style="-fx-background-color: #f1f5f9;">
+
+    <!-- Encabezado -->
+    <top>
+        <VBox spacing="5"
+              style="-fx-background-color: #193650;">
+            <padding>
+                <Insets top="18" right="20"
+                        bottom="18" left="20"/>
+            </padding>
+
+            <Label text="Gestión de inventario de equipos"
+                   style="-fx-font-size: 23px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Laboratorio de redes - UNI FIEE"
+                   style="-fx-text-fill: #cbd5e1;
+                          -fx-font-size: 13px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <content>
+                <VBox spacing="18">
+                    <padding>
+                        <Insets top="20" right="20"
+                                bottom="20" left="20"/>
+                    </padding>
+
+                    <!-- Formulario de registro -->
+                    <VBox spacing="12"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 8;">
+
+                        <padding>
+                            <Insets top="18" right="18"
+                                    bottom="18" left="18"/>
+                        </padding>
+
+                        <Label text="Registro de equipos"
+                               style="-fx-font-size: 18px;
+                                      -fx-font-weight: bold;"/>
+
+                        <GridPane hgap="15" vgap="12">
+
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="20"/>
+                                <ColumnConstraints percentWidth="30"/>
+                                <ColumnConstraints percentWidth="20"/>
+                                <ColumnConstraints percentWidth="30"/>
+                            </columnConstraints>
+
+                            <Label text="Código de inventario"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="0"/>
+
+                            <TextField fx:id="txtCodigoInventario"
+                                       promptText="Ej. RT-001"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="0"/>
+
+                            <Label text="Tipo de equipo"
+                                   GridPane.columnIndex="2"
+                                   GridPane.rowIndex="0"/>
+
+                            <ComboBox fx:id="cmbTipo"
+                                      promptText="Seleccionar tipo"
+                                      maxWidth="Infinity"
+                                      GridPane.columnIndex="3"
+                                      GridPane.rowIndex="0"/>
+
+                            <Label text="Marca"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="1"/>
+
+                            <TextField fx:id="txtMarca"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="1"/>
+
+                            <Label text="Modelo"
+                                   GridPane.columnIndex="2"
+                                   GridPane.rowIndex="1"/>
+
+                            <TextField fx:id="txtModelo"
+                                       GridPane.columnIndex="3"
+                                       GridPane.rowIndex="1"/>
+
+                            <Label text="Número de serie"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="2"/>
+
+                            <TextField fx:id="txtNumeroSerie"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="2"/>
+
+                            <Label text="Ubicación"
+                                   GridPane.columnIndex="2"
+                                   GridPane.rowIndex="2"/>
+
+                            <TextField fx:id="txtUbicacion"
+                                       GridPane.columnIndex="3"
+                                       GridPane.rowIndex="2"/>
+
+                            <Label text="Estado físico"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="3"/>
+
+                            <ComboBox fx:id="cmbEstadoFisico"
+                                      promptText="Seleccionar estado"
+                                      maxWidth="Infinity"
+                                      GridPane.columnIndex="1"
+                                      GridPane.rowIndex="3"/>
+
+                            <CheckBox fx:id="chkActivo"
+                                      text="Equipo activo"
+                                      selected="true"
+                                      GridPane.columnIndex="3"
+                                      GridPane.rowIndex="3"/>
+
+                            <Label text="Observaciones"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="4"/>
+
+                            <TextArea fx:id="txtObservaciones"
+                                      prefRowCount="2"
+                                      wrapText="true"
+                                      GridPane.columnIndex="1"
+                                      GridPane.columnSpan="3"
+                                      GridPane.rowIndex="4"/>
+
+                        </GridPane>
+
+                        <!-- Botones -->
+                        <HBox spacing="12">
+
+                            <Button fx:id="btnRegistrar"
+                                    text="Registrar"
+                                    style="-fx-background-color: #2563eb;
+                                           -fx-text-fill: white;"/>
+
+                            <Button fx:id="btnActualizar"
+                                    text="Actualizar"
+                                    style="-fx-background-color: #0f766e;
+                                           -fx-text-fill: white;"/>
+
+                            <Button fx:id="btnDarBaja"
+                                    text="Dar de baja"
+                                    style="-fx-background-color: #b91c1c;
+                                           -fx-text-fill: white;"/>
+
+                            <Button fx:id="btnLimpiar"
+                                    text="Limpiar"
+                                    style="-fx-background-color: #64748b;
+                                           -fx-text-fill: white;"/>
+
+                        </HBox>
+                    </VBox>
+
+                    <!-- Inventario -->
+                    <VBox spacing="12"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 8;">
+
+                        <padding>
+                            <Insets top="18" right="18"
+                                    bottom="18" left="18"/>
+                        </padding>
+
+                        <Label text="Inventario de equipos"
+                               style="-fx-font-size: 18px;
+                                      -fx-font-weight: bold;"/>
+
+                        <!-- Buscador -->
+                        <HBox spacing="10">
+
+                            <TextField fx:id="txtBuscar"
+                                       promptText="Buscar por código de inventario"
+                                       HBox.hgrow="ALWAYS"/>
+
+                            <Button fx:id="btnBuscar"
+                                    text="Buscar"
+                                    style="-fx-background-color: #193650;
+                                           -fx-text-fill: white;"/>
+
+                            <Button fx:id="btnMostrarTodos"
+                                    text="Mostrar todos"/>
+
+                        </HBox>
+
+                        <!-- Tabla de equipos -->
+                        <TableView fx:id="tablaEquipos"
+                                   prefHeight="280">
+
+                            <columns>
+
+                                <TableColumn fx:id="colCodigo"
+                                             text="Código"
+                                             prefWidth="110"/>
+
+                                <TableColumn fx:id="colTipo"
+                                             text="Tipo"
+                                             prefWidth="115"/>
+
+                                <TableColumn fx:id="colMarca"
+                                             text="Marca"
+                                             prefWidth="105"/>
+
+                                <TableColumn fx:id="colModelo"
+                                             text="Modelo"
+                                             prefWidth="120"/>
+
+                                <TableColumn fx:id="colNumeroSerie"
+                                             text="N.º de serie"
+                                             prefWidth="110"/>
+
+                                <TableColumn fx:id="colUbicacion"
+                                             text="Ubicación"
+                                             prefWidth="100"/>
+
+                                <TableColumn fx:id="colEstadoFisico"
+                                             text="Estado físico"
+                                             prefWidth="120"/>
+
+                                <TableColumn fx:id="colActivo"
+                                             text="Activo"
+                                             prefWidth="65"/>
+
+                                <TableColumn fx:id="colDisponible"
+                                             text="Disponible"
+                                             prefWidth="90"/>
+
+                            </columns>
+
+                            <placeholder>
+                                <Label text="No hay equipos para mostrar"/>
+                            </placeholder>
+
+                        </TableView>
+
+                        <Label fx:id="lblMensaje"
+                               text="Sistema de inventario"
+                               style="-fx-text-fill: #64748b;"/>
+
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER"
+              style="-fx-background-color: #193650;">
+            <padding>
+                <Insets top="10" bottom="10"/>
+            </padding>
+
+            <Label text="Ingeniería de Software - Grupo 5 - 2026-II"
+                   style="-fx-text-fill: white;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
