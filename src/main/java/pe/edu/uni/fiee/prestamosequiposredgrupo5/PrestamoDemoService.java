@@ -9,6 +9,8 @@ import java.util.*;
  * La persistencia SQL Server se incorporará posteriormente.
  */
 public final class PrestamoDemoService {
+    private static final PrestamoDemoService INSTANCIA = new PrestamoDemoService();
+    public static PrestamoDemoService getInstance() { return INSTANCIA; }
     public record Alumno(int id, String codigo, String nombre) {}
     public record Equipo(int id, String codigo, String nombre, String estado, boolean activo) {}
     public record PrestamoDemo(int id, Alumno alumno, Equipo equipo,
