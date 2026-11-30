@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.edu.uni.fiee.prestamosequiposredgrupo5.MenuPrincipalController"
+            prefWidth="1200" prefHeight="750"
+            style="-fx-background-color: #f1f5f9;">
+
+    <top>
+        <VBox spacing="5" style="-fx-background-color: #142b47;">
+            <padding>
+                <Insets top="15" bottom="15" left="20" right="20"/>
+            </padding>
+
+            <Label text="Sistema de Gestión de Préstamos de Equipos de Red"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <Label text="UNI - FIEE | Ingeniería de Software | Grupo 5"
+                   style="-fx-text-fill: #cbd5e1; -fx-font-size: 13px;"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="12" prefWidth="240"
+              style="-fx-background-color: #1e3958;">
+
+            <padding>
+                <Insets top="20" bottom="20" left="15" right="15"/>
+            </padding>
+
+            <Label text="MENÚ PRINCIPAL"
+                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Separator/>
+
+            <Button text="Inicio"
+                    maxWidth="Infinity"
+                    prefHeight="40"
+                    onAction="#mostrarInicio"/>
+
+            <Button text="Usuarios y estudiantes"
+                    maxWidth="Infinity"
+                    prefHeight="40"
+                    onAction="#abrirEstudiantes"/>
+
+            <Button text="Inventario de equipos"
+                    maxWidth="Infinity"
+                    prefHeight="40"
+                    onAction="#abrirEquipos"/>
+
+            <Button text="Préstamos"
+                    maxWidth="Infinity"
+                    prefHeight="40"
+                    onAction="#abrirPrestamos"/>
+
+            <Button text="Devoluciones"
+                    maxWidth="Infinity"
+                    prefHeight="40"
+                    onAction="#abrirDevoluciones"/>
+
+            <Button text="Consultas y reportes"
+                    maxWidth="Infinity"
+                    prefHeight="40"
+                    onAction="#abrirReportes"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Cerrar sesión"
+                    maxWidth="Infinity"
+                    prefHeight="40"
+                    onAction="#cerrarSesion"
+                    style="-fx-background-color: #b91c1c; -fx-text-fill: white;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contenedorContenido">
+
+            <VBox alignment="CENTER" spacing="15">
+
+                <Label text="Bienvenido al sistema"
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #142b47;"/>
+
+                <Label text="Seleccione un módulo del menú lateral para continuar."
+                       style="-fx-font-size: 15px;"/>
+
+            </VBox>
+
+        </StackPane>
+    </center>
+
+    <bottom>
+        <Label text="Grupo 5 | CIB02 | UNI-FIEE | 2026-II"
+               maxWidth="Infinity"
+               alignment="CENTER"
+               style="-fx-padding: 10; -fx-background-color: #e2e8f0;"/>
+    </bottom>
+
+</BorderPane>
