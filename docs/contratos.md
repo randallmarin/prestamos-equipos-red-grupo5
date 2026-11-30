@@ -6,8 +6,8 @@
 - Curso: Ingeniería de Software - CIB02.
 - Grupo: 5.
 - Responsable: Product Owner.
-- Versión: 1.0.
-- Estado: Propuesta pendiente de aprobación grupal.
+- Versión: 1.0 (registro de conformidad: 29/11/2026).
+- Estado: Contrato base revisado por el equipo y aceptado para continuar, según confirmación del Product Owner. P08 cerrado documentalmente; implementación y pruebas de integración pendientes.
 
 ## 2. Tecnologías
 
@@ -323,11 +323,15 @@ sin coordinar con el responsable de su módulo.
 
 | Responsable | Módulo | Confirmación |
 |---|---|---|
-| Randall Marin | M1 - Usuarios | Pendiente |
-| José Velarde | M2 - Inventario | Pendiente |
-| Diego Escobar | M3 - Préstamos | Pendiente |
-| José Eduardo Apaza | M4 - Devoluciones | Pendiente |
-| Luis Avellaneda | M5 - Reportes | Pendiente |
+| Randall Marin | M1 - Usuarios | Revisado (confirmación del PO) |
+| José Velarde | M2 - Inventario | Revisado (confirmación del PO) |
+| Diego Escobar | M3 - Préstamos | Revisado (confirmación del PO) |
+| José Eduardo Apaza | M4 - Devoluciones | Revisado (confirmación del PO) |
+| Luis Avellaneda | M5 - Reportes | Revisado (confirmación del PO) |
+
+**Registro del acuerdo (29/11/2026):** el Product Owner confirma que los cinco integrantes revisaron el contrato compartido por el grupo y autoriza cerrar P08 / ING-16. Este registro no representa firmas individuales ni certifica pruebas ejecutadas. Se conserva el contrato base y su contenido técnico.
+
+**Seguimiento técnico:** las firmas concretas del servicio M3/M4, la convención de fechas, el atributo Estudiante.activo en SQL y los permisos específicos se mantienen sujetos a verificación y ajuste coordinado durante las tareas de integración; no se declaran resueltos sin evidencia. La implementación compartida se coordina con el PR #5 y P30/P31; la persistencia y las pruebas reales corresponden a semana 14.
 
 ## 14. Referencias
 
