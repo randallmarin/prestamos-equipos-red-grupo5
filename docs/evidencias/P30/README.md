@@ -4,7 +4,7 @@ Fecha de pruebas: 29/11/2026 (Perú).
 
 Versión probada: [6da52d1](https://github.com/randallmarin/prestamos-equipos-red-grupo5/commit/6da52d17f6a3ec4d608c5cd0343f73f037f9591d). [PR #7](https://github.com/randallmarin/prestamos-equipos-red-grupo5/pull/7) en borrador.
 
-Este índice registra 14 capturas originales recuperadas de las pruebas. Los PNG se incorporarán a esta carpeta; en el commit de creación del índice aún no están adjuntos.
+Las 14 capturas originales de las pruebas están publicadas y disponibles en esta carpeta desde el [commit 22feede](https://github.com/randallmarin/prestamos-equipos-red-grupo5/commit/22feede28728261982475db92b85ecf4f1c7ed7e). Las imágenes 03 y 04 corresponden a la versión inicial de M1; no acreditan por sí solas el funcionamiento de M1 en la versión integrada final.
 
 | Archivo | Evidencia |
 |---|---|
