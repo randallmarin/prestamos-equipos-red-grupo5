@@ -1,4 +1,3 @@
-
 package pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios;
 
 import javafx.fxml.FXML;
@@ -9,8 +8,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.concurrent.Task;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class LoginController {
 
@@ -23,33 +24,80 @@ public class LoginController {
     @FXML
     private Label mensajeEstado;
 
-    // Credenciales ficticias para la semana 13.
-    private static final String USUARIO_PRUEBA = "operador_demo";
-    private static final String CLAVE_PRUEBA = "Demo1234!";
+    private final ServicioAutenticacion servicio =
+            new ServicioAutenticacion();
+
+    private boolean autenticando = false;
 
     @FXML
     private void ingresar() {
+
+        if (autenticando) {
+            return;
+        }
 
         String usuario = campoUsuario.getText().trim();
         String contrasena = campoContrasena.getText();
 
         if (usuario.isEmpty() || contrasena.isEmpty()) {
             mensajeEstado.setText(
-                    "Debe ingresar usuario y contraseña."
-            );
+                    "Debe ingresar usuario y contraseña.");
             return;
         }
 
-        if (usuario.equals(USUARIO_PRUEBA)
-                && contrasena.equals(CLAVE_PRUEBA)) {
+        SesionUsuario.cerrar();
 
-            abrirMenuPrincipal();
+        autenticando = true;
+        campoUsuario.setDisable(true);
+        campoContrasena.setDisable(true);
 
-        } else {
+        mensajeEstado.setText("Verificando credenciales...");
+
+        Task<Optional<Usuario>> tarea = new Task<>() {
+
+            @Override
+            protected Optional<Usuario> call() throws Exception {
+                return servicio.autenticar(usuario, contrasena);
+            }
+        };
+
+        tarea.setOnSucceeded(evento -> {
+
+            finalizarAutenticacion();
+
+            Optional<Usuario> resultado = tarea.getValue();
+
+            if (resultado.isPresent()) {
+
+                SesionUsuario.iniciar(resultado.get());
+                abrirMenuPrincipal();
+
+            } else {
+                mensajeEstado.setText(
+                        "Usuario o contraseña incorrectos.");
+            }
+        });
+
+        tarea.setOnFailed(evento -> {
+
+            finalizarAutenticacion();
+            SesionUsuario.cerrar();
+
             mensajeEstado.setText(
-                    "Usuario o contraseña incorrectos."
-            );
-        }
+                    "No se pudo conectar con la base de datos.");
+        });
+
+        Thread hilo = new Thread(tarea);
+        hilo.setDaemon(true);
+        hilo.start();
+    }
+
+    private void finalizarAutenticacion() {
+
+        autenticando = false;
+        campoUsuario.setDisable(false);
+        campoContrasena.setDisable(false);
+        campoContrasena.clear();
     }
 
     private void abrirMenuPrincipal() {
@@ -61,8 +109,7 @@ public class LoginController {
 
             if (recurso == null) {
                 throw new IOException(
-                        "No se encontró el menú principal."
-                );
+                        "No se encontró el menú principal.");
             }
 
             Parent menu = FXMLLoader.load(recurso);
@@ -75,10 +122,11 @@ public class LoginController {
             stage.setMaximized(true);
 
         } catch (IOException e) {
+
+            SesionUsuario.cerrar();
+
             mensajeEstado.setText(
-                    "Error al abrir el menú principal."
-            );
-            e.printStackTrace();
+                    "Error al abrir el menú principal.");
         }
     }
 }

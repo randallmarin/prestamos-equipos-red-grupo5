@@ -1,4 +1,3 @@
-
 package pe.edu.uni.fiee.prestamosequiposredgrupo5;
 
 import javafx.fxml.FXML;
@@ -10,6 +9,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.SesionUsuario;
 
 import java.io.IOException;
 import java.net.URL;
@@ -38,7 +39,9 @@ public class MenuPrincipalController {
             if (vistaEstudiantes == null) {
                 vistaEstudiantes = cargarVista("estudiantes-view.fxml");
             }
+
             mostrarVista(vistaEstudiantes);
+
         } catch (IOException e) {
             mostrarError(e.getMessage());
         }
@@ -82,7 +85,6 @@ public class MenuPrincipalController {
             mostrarVista(cargarVista(archivo));
         } catch (IOException e) {
             mostrarError(e.getMessage());
-            e.printStackTrace();
         }
     }
 
@@ -101,11 +103,16 @@ public class MenuPrincipalController {
 
     @FXML
     private void cerrarSesion() {
+
         try {
             Parent login = cargarVista("login-view.fxml");
 
             Stage stage = (Stage) contenedorContenido
                     .getScene().getWindow();
+
+            // Eliminar los datos del usuario autenticado.
+            SesionUsuario.cerrar();
+            vistaEstudiantes = null;
 
             stage.setMaximized(false);
             stage.setScene(new Scene(login));
