@@ -23,21 +23,21 @@ Usar credenciales ficticias comunicadas por el equipo. Ejecutar en una misma ses
 |---|---|---|---|---|---|---|---|
 | NAV-01 | Login válido | Ingresar credenciales demo y pulsar ingresar | Menú visible | Randall reporta login y menú | 01, 02 | Randall | Aprobado acceso al menú (captura 01) |
 | NAV-02 | Login inválido | Ingresar contraseña incorrecta | Mensaje de error; permanece login | No reproducido | — | Randall | Pendiente |
-| NAV-03 | M1 | Abrir Usuarios y estudiantes; registrar y buscar estudiante ficticio | Formulario y tabla funcionan; rechazo duplicado | 03 y 04 son de versión anterior; repetir | 03, 04 | Randall | Parcial: apertura, formulario y tabla vacía visibles (02); registro y búsqueda pendientes |
-| NAV-04 | M2 | Abrir inventario; buscar RT-001; seleccionar fila | Tabla y búsqueda visibles | Consulta y selección reportadas; CRUD deshabilitado | 05, 06 | Velarde | Parcial: apertura y formulario visibles (03); CRUD deshabilitado; búsqueda/selección no verificadas |
+| NAV-03 | M1 | Abrir Usuarios y estudiantes; registrar y buscar estudiante ficticio | Formulario y tabla funcionan; rechazo duplicado | 03 y 04 son de versión anterior; repetir | 03, 04 | Randall | Parcial: apertura (02) y registro exitoso de estudiante 20249999A, visible en tabla (11); búsqueda y duplicado no acreditados |
+| NAV-04 | M2 | Abrir inventario; buscar RT-001; seleccionar fila | Tabla y búsqueda visibles | Consulta y selección reportadas; CRUD deshabilitado | 05, 06 | Velarde | Parcial: apertura (03) y búsqueda RT-001 con una fila encontrada (12); selección no acreditada; CRUD deshabilitado |
 | NAV-05 | M3 | Abrir préstamos; buscar 20231234A y RT-001; registrar con fechas válidas | Préstamo abierto visible | Registro 002 reportado | 07 | Diego | Aprobado: mensaje de registro exitoso y equipo ocupado (07); ID 002 visible en M4 (09) |
 | NAV-06 | M3 | Repetir préstamo del mismo RT-001 | Rechazo; sin segundo préstamo | Rechazo reportado | 08 | Diego | Aprobado rechazo: Equipo con préstamo abierto (08); recuento no comprobado |
 | NAV-07 | M4 | Abrir devoluciones; buscar PRE-002 | Mismo ID de M3 visible | Préstamo compartido reportado | 09 | Apaza | Aprobado visualización PRE-002 en M4 (09); búsqueda explícita no acreditada |
 | NAV-08 | M4 | Seleccionar PRE-002, fecha actual y condición Dañado; registrar | Confirmación y salida de lista abierta | Devolución reportada | 10, 11 | Apaza | Parcial: confirmación de devolución (09) con PRE-002 aún visible; cierre posterior respaldado por lista vacía (10) |
 | NAV-09 | M3 | Regresar a préstamos y consultar RT-001 | No operativo; préstamo cerrado | Estado DANADO reportado | 12 | Diego / Apaza | Aprobado: RT-001 DANADO y lista abierta vacía (10) |
 | NAV-10 | M5 | Abrir consultas y reportes | Tabla y controles visibles | Apertura reportada; historial independiente | 13 | Luis | Aprobado apertura, filtros y cinco filas visibles (06) |
-| NAV-11 | M5 | Aplicar filtros, limpiar y probar rango inválido | Filtrado correcto y mensaje de error | No reproducido | — | Luis | Parcial: filtros funcionan según confirmación del responsable; limpiar/rango inválido no comprobados |
+| NAV-11 | M5 | Aplicar filtros, limpiar y probar rango inválido | Filtrado correcto y mensaje de error | No reproducido | — | Luis | Parcial: filtro ACTIVO muestra dos registros activos (13); limpiar/rango inválido no comprobados |
 | NAV-12 | M1 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Inicio funciona según confirmación general del responsable; retorno individual no acreditado |
 | NAV-13 | M2 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Inicio funciona según confirmación general del responsable; retorno individual no acreditado |
 | NAV-14 | M3 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Inicio funciona según confirmación general del responsable; retorno individual no acreditado |
 | NAV-15 | M4 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Inicio funciona según confirmación general del responsable; retorno individual no acreditado |
 | NAV-16 | M5 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Inicio funciona según confirmación general del responsable; retorno individual no acreditado |
-| NAV-17 | Sesión | Pulsar Cerrar sesión y volver a ingresar | Login y menú accesibles | No reproducido en versión integrada | — | Randall | Parcial: cierre de sesión confirmado por responsable; nuevo ingreso no acreditado |
+| NAV-17 | Sesión | Pulsar Cerrar sesión y volver a ingresar | Login y menú accesibles | No reproducido en versión integrada | — | Randall | Parcial: cierre de sesión y retorno al login acreditados (14); nuevo ingreso no acreditado |
 | NAV-18 | M4 | Registrar sin selección; cancelar y limpiar búsqueda | Aviso sin modificar datos; controles responden | No reproducido | — | Apaza | Pendiente |
 | NAV-19 | M4 | Buscar PRE-002 después de devolverlo | No aparece entre abiertos | No reproducido independientemente | 11 | Apaza | Parcial: lista abierta vacía en M3 (10); búsqueda posterior en M4 no acreditada |
 | NAV-20 | M4 | Devolver otro préstamo abierto con condición Operativo y fecha válida | Cierre; equipo disponible si activo y sin préstamo abierto | No reproducido | — | Apaza | Pendiente |
@@ -54,10 +54,10 @@ Usar credenciales ficticias comunicadas por el equipo. Ejecutar en una misma ses
 Los enlaces son tareas de seguimiento existentes, no nuevas incidencias verificadas. Si una prueba falla, registrar incidencia específica con ID NAV, pasos, esperado/observado, versión, captura y responsable; enlazarla aquí. Los responsables son propuestas por módulo.
 
 ## Evidencias de ejecución P31 — 04/12/2026
-Versión indicada para ejecución: 6da52d1; hash de ejecución no capturado. Diez capturas recibidas del responsable: 01 menú, 02 estudiantes, 03 inventario, 04 préstamos, 05 devoluciones, 06 reportes, 07 registro, 08 rechazo duplicado, 09 confirmación de devolución, 10 equipo dañado y lista abierta vacía. Las imágenes están disponibles en la conversación del responsable; pendientes de adjuntar a Linear/GitHub. Se confirma manualmente funcionamiento de Inicio, Cerrar sesión y filtros sin capturas adicionales. No se acredita ejecución de otros casos no observados.
+Versión indicada para ejecución: 6da52d1; hash de ejecución no capturado. Diez capturas recibidas del responsable: 01 menú, 02 estudiantes, 03 inventario, 04 préstamos, 05 devoluciones, 06 reportes, 07 registro, 08 rechazo duplicado, 09 confirmación de devolución, 10 equipo dañado y lista abierta vacía. Las 14 imágenes están adjuntas y verificadas por nombre en [ING-41](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-41). Evidencias adicionales: 11 registro de estudiante, 12 búsqueda de inventario RT-001, 13 filtro ACTIVO con dos resultados, 14 retorno al login. Se confirma manualmente funcionamiento de Inicio, Cerrar sesión y filtros sin capturas adicionales. No se acredita ejecución de otros casos no observados.
 
 ## Cierre
 - [ ] Ejecutar los 21 casos en la versión identificada y registrar resultado observado propio.
-- [ ] Adjuntar capturas de cinco módulos, retornos, validaciones y filtros en docs/evidencias/P31 y Linear.
+- [x] Adjuntar 14 capturas en Linear (cinco módulos, flujo M3/M4, registro, búsqueda, filtro y cierre de sesión). Retornos individuales no acreditados; copia en GitHub no realizada.
 - [ ] Registrar incidencias reproducidas y comunicar resultados a responsables y P32.
-- [ ] Verificar acceso de integrantes y solicitar revisión. No marcar Done solo por disponer de esta matriz.
+- [ ] Verificar acceso de integrantes y solicitar revisión. Cerrar tras aceptación del alcance y registro explícito de pruebas pendientes.
