@@ -1,0 +1,60 @@
+# P31 / ING-41 — Matriz de primera prueba de navegación
+
+Grupo 5 · Semana 13 · Responsable M4. **Estado: revisión documental y preparación; ejecución independiente pendiente.**
+
+## Versión y fuentes
+- Versión ejecutada por Randall: [6da52d1](https://github.com/randallmarin/prestamos-equipos-red-grupo5/commit/6da52d17f6a3ec4d608c5cd0343f73f037f9591d), rama integration/p30-menu-principal; [PR 7](https://github.com/randallmarin/prestamos-equipos-red-grupo5/pull/7).
+- [Índice de evidencias P30](https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/ce2276c3f7d27da713758f9a245d37d65d4f6e03/docs/evidencias/P30/README.md) y [14 capturas originales](https://github.com/randallmarin/prestamos-equipos-red-grupo5/tree/22feede28728261982475db92b85ecf4f1c7ed7e/docs/evidencias/P30). Fecha reportada: 29/11/2026.
+- Los resultados reportados por Randall no constituyen ejecución independiente de P31. No se inventan capturas, resultados ni incidencias.
+
+## Reproducción (Windows, JDK 21)
+Desde el repositorio, con cambios locales guardados:
+```powershell
+git status
+git fetch origin
+git switch --detach 6da52d17f6a3ec4d608c5cd0343f73f037f9591d
+git rev-parse HEAD
+.\mvnw.cmd clean javafx:run
+``
+Usar credenciales ficticias comunicadas por el equipo. Ejecutar en una misma sesión; los datos se reinician al cerrar la aplicación. No modificar la rama de integración ni main. Al finalizar, cerrar JavaFX y regresar con git switch feature/devoluciones. Guardar capturas NAV-XX con fecha y commit, ocultando datos personales. Registrar resultado real (Aprobado/Fallido/Bloqueado), observado y enlace a evidencia o incidencia.
+
+## Matriz
+| ID | Módulo | Pasos | Esperado | Observado documental (P30) | Evidencia P30 | Responsable propuesto | Resultado P31 |
+|---|---|---|---|---|---|---|---|
+| NAV-01 | Login válido | Ingresar credenciales demo y pulsar ingresar | Menú visible | Randall reporta login y menú | 01, 02 | Randall | Pendiente |
+| NAV-02 | Login inválido | Ingresar contraseña incorrecta | Mensaje de error; permanece login | No reproducido | — | Randall | Pendiente |
+| NAV-03 | M1 | Abrir Usuarios y estudiantes; registrar y buscar estudiante ficticio | Formulario y tabla funcionan; rechazo duplicado | 03 y 04 son de versión anterior; repetir | 03, 04 | Randall | Pendiente |
+| NAV-04 | M2 | Abrir inventario; buscar RT-001; seleccionar fila | Tabla y búsqueda visibles | Consulta y selección reportadas; CRUD deshabilitado | 05, 06 | Velarde | Pendiente |
+| NAV-05 | M3 | Abrir préstamos; buscar 20231234A y RT-001; registrar con fechas válidas | Préstamo abierto visible | Registro 002 reportado | 07 | Diego | Pendiente |
+| NAV-06 | M3 | Repetir préstamo del mismo RT-001 | Rechazo; sin segundo préstamo | Rechazo reportado | 08 | Diego | Pendiente |
+| NAV-07 | M4 | Abrir devoluciones; buscar PRE-002 | Mismo ID de M3 visible | Préstamo compartido reportado | 09 | Apaza | Pendiente |
+| NAV-08 | M4 | Seleccionar PRE-002, fecha actual y condición Dañado; registrar | Confirmación y salida de lista abierta | Devolución reportada | 10, 11 | Apaza | Pendiente |
+| NAV-09 | M3 | Regresar a préstamos y consultar RT-001 | No operativo; préstamo cerrado | Estado DANADO reportado | 12 | Diego / Apaza | Pendiente |
+| NAV-10 | M5 | Abrir consultas y reportes | Tabla y controles visibles | Apertura reportada; historial independiente | 13 | Luis | Pendiente |
+| NAV-11 | M5 | Aplicar filtros, limpiar y probar rango inválido | Filtrado correcto y mensaje de error | No reproducido | — | Luis | Pendiente |
+| NAV-12 | M1 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Pendiente |
+| NAV-13 | M2 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Pendiente |
+| NAV-14 | M3 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Pendiente |
+| NAV-15 | M4 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Pendiente |
+| NAV-16 | M5 | Abrir módulo y pulsar Inicio | Regreso a pantalla inicial sin excepción | No reproducido | — | Randall | Pendiente |
+| NAV-17 | Sesión | Pulsar Cerrar sesión y volver a ingresar | Login y menú accesibles | No reproducido en versión integrada | — | Randall | Pendiente |
+| NAV-18 | M4 | Registrar sin selección; cancelar y limpiar búsqueda | Aviso sin modificar datos; controles responden | No reproducido | — | Apaza | Pendiente |
+| NAV-19 | M4 | Buscar PRE-002 después de devolverlo | No aparece entre abiertos | No reproducido independientemente | 11 | Apaza | Pendiente |
+| NAV-20 | M4 | Devolver otro préstamo abierto con condición Operativo y fecha válida | Cierre; equipo disponible si activo y sin préstamo abierto | No reproducido | — | Apaza | Pendiente |
+| NAV-21 | M1/M2/M3/M5 | Comparar catálogos e historial entre módulos | Identificar alcance simulado y discrepancias | Fuentes independientes documentadas | README P30 | Randall / Velarde / Diego / Luis | Pendiente |
+
+## Limitaciones conocidas, no confundir con fallos de navegación
+| ID | Hallazgo comunicado | Seguimiento | Responsable propuesto |
+|---|---|---|---|
+| LIM-01 | CRUD M2 deshabilitado | [P16](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-27), [P35](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-45) | Velarde |
+| LIM-02 | Catálogos M1/M2 independientes de M3/M4 | [P45](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-55) | Randall / Velarde / Diego |
+| LIM-03 | Historial M5 independiente | [P47](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-57) | Luis |
+| LIM-04 | Sin persistencia SQL real en este prototipo | [P37](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-47) y tareas de semana 14 | Equipo |
+
+Los enlaces son tareas de seguimiento existentes, no nuevas incidencias verificadas. Si una prueba falla, registrar incidencia específica con ID NAV, pasos, esperado/observado, versión, captura y responsable; enlazarla aquí. Los responsables son propuestas por módulo.
+
+## Cierre
+- [ ] Ejecutar los 21 casos en la versión identificada y registrar resultado observado propio.
+- [ ] Adjuntar capturas de cinco módulos, retornos, validaciones y filtros en docs/evidencias/P31 y Linear.
+- [ ] Registrar incidencias reproducidas y comunicar resultados a responsables y P32.
+- [ ] Verificar acceso de integrantes y solicitar revisión. No marcar Done solo por disponer de esta matriz.
