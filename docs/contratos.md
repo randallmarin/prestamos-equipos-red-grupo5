@@ -340,3 +340,7 @@ sin coordinar con el responsable de su módulo.
 - P07: scripts SQL.
 - Código publicado en las cinco ramas de desarrollo.
 - Linear: ING-16.
+
+## 15. Matriz de permisos por rol — decisión de implementación 06/12/2026
+
+Consultar [matriz de autorización y API compartida](permisos-roles.md). Se adopta como criterio de implementación comunicado al grupo; la conformidad de los integrantes y las pruebas SQL/UI se registrarán por separado. Este ajuste no declara resueltas las otras cuestiones del seguimiento técnico.
