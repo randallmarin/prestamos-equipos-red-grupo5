@@ -226,7 +226,7 @@ public class EstudiantesController {
 
             Throwable error = tarea.getException();
 
-            if (error instanceof IllegalArgumentException) {
+            if (error instanceof IllegalArgumentException || error instanceof SecurityException) {
 
                 mensajeEstado.setText(error.getMessage());
 

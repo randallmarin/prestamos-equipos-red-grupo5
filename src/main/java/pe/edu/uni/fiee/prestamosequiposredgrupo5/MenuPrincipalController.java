@@ -11,6 +11,8 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.SesionUsuario;
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.PermisosUsuario;
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.PermisosUsuario.Permiso;
 
 import java.io.IOException;
 import java.net.URL;
@@ -35,6 +37,7 @@ public class MenuPrincipalController {
 
     @FXML
     private void abrirEstudiantes() {
+        if (!autorizar(Permiso.CONSULTAR_ESTUDIANTES)) return;
         try {
             if (vistaEstudiantes == null) {
                 vistaEstudiantes = cargarVista("estudiantes-view.fxml");
@@ -49,22 +52,28 @@ public class MenuPrincipalController {
 
     @FXML
     private void abrirEquipos() {
-        cargarModulo("equipos.fxml");
+        if (autorizar(Permiso.CONSULTAR_INVENTARIO)) cargarModulo("equipos.fxml");
     }
 
     @FXML
     private void abrirPrestamos() {
-        cargarModulo("prestamos.fxml");
+        if (autorizar(Permiso.CONSULTAR_PRESTAMOS)) cargarModulo("prestamos.fxml");
     }
 
     @FXML
     private void abrirDevoluciones() {
-        cargarModulo("devoluciones.fxml");
+        if (autorizar(Permiso.CONSULTAR_DEVOLUCIONES)) cargarModulo("devoluciones.fxml");
     }
 
     @FXML
     private void abrirReportes() {
-        cargarModulo("reportes.fxml");
+        if (autorizar(Permiso.CONSULTAR_REPORTES)) cargarModulo("reportes.fxml");
+    }
+
+    private boolean autorizar(Permiso permiso) {
+        if (PermisosUsuario.puede(permiso)) return true;
+        mostrarError("No tiene una sesion autorizada para abrir este modulo.");
+        return false;
     }
 
     private Parent cargarVista(String archivo) throws IOException {

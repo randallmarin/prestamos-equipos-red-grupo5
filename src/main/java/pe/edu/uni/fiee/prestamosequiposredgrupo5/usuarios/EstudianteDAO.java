@@ -26,6 +26,8 @@ public class EstudianteDAO {
              PreparedStatement consulta = conexion.prepareStatement(
                      sql, Statement.RETURN_GENERATED_KEYS)) {
 
+            PermisosUsuario.exigirUsuarioVigente(conexion,
+                    PermisosUsuario.Permiso.REGISTRAR_ESTUDIANTE);
             consulta.setString(1, estudiante.getCodigoUniversitario());
             consulta.setString(2, estudiante.getNombres());
             consulta.setString(3, estudiante.getApellidos());
@@ -71,6 +73,8 @@ public class EstudianteDAO {
         try (Connection conexion = ConexionBD.conectar();
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
 
+            PermisosUsuario.exigirUsuarioVigente(conexion,
+                    PermisosUsuario.Permiso.CONSULTAR_ESTUDIANTES);
             consulta.setString(1, codigo);
 
             try (ResultSet resultado = consulta.executeQuery()) {
@@ -96,11 +100,14 @@ public class EstudianteDAO {
         List<Estudiante> estudiantes = new ArrayList<>();
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement consulta = conexion.prepareStatement(sql);
-             ResultSet resultado = consulta.executeQuery()) {
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
 
-            while (resultado.next()) {
-                estudiantes.add(mapear(resultado));
+            PermisosUsuario.exigirUsuarioVigente(conexion,
+                    PermisosUsuario.Permiso.CONSULTAR_ESTUDIANTES);
+            try (ResultSet resultado = consulta.executeQuery()) {
+                while (resultado.next()) {
+                    estudiantes.add(mapear(resultado));
+                }
             }
         }
 

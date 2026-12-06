@@ -19,6 +19,7 @@ public class ServicioEstudiantes {
 
     public boolean registrarEstudiante(
             Estudiante estudiante) throws SQLException {
+        PermisosUsuario.exigir(PermisosUsuario.Permiso.REGISTRAR_ESTUDIANTE);
 
         if (estudiante == null) {
             throw new IllegalArgumentException(
@@ -63,6 +64,7 @@ public class ServicioEstudiantes {
     public Optional<Estudiante> buscarEstudiante(String codigo)
             throws SQLException {
 
+        PermisosUsuario.exigir(PermisosUsuario.Permiso.CONSULTAR_ESTUDIANTES);
         codigo = limpiar(codigo).toUpperCase(Locale.ROOT);
 
         if (codigo.isEmpty()) {
@@ -76,6 +78,7 @@ public class ServicioEstudiantes {
     public List<Estudiante> listarEstudiantes()
             throws SQLException {
 
+        PermisosUsuario.exigir(PermisosUsuario.Permiso.CONSULTAR_ESTUDIANTES);
         return estudianteDAO.listar();
     }
 

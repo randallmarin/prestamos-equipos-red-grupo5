@@ -44,6 +44,23 @@ public class PruebaServicioEstudiantes {
         ServicioEstudiantes servicio =
                 new ServicioEstudiantes(daoSimulado);
 
+        SesionUsuario.cerrar();
+        try {
+            servicio.listarEstudiantes();
+            throw new AssertionError("Consulta sin sesion aceptada");
+        } catch (SecurityException e) {
+            probar("Consulta sin sesion rechazada", true);
+        }
+        try {
+            servicio.registrarEstudiante(new Estudiante(0, "SINSESION", "Ana", "Ejemplo", true));
+            throw new AssertionError("Registro sin sesion aceptado");
+        } catch (SecurityException e) {
+            probar("Registro sin sesion rechazado", true);
+        }
+
+        SesionUsuario.iniciar(new Usuario(1, "prueba", "", "ADMINISTRADOR", true));
+        try {
+
         Estudiante estudiante = new Estudiante(
                 0, " demo001 ", "Ana", "Ejemplo", true);
 
@@ -98,6 +115,9 @@ public class PruebaServicioEstudiantes {
         probar("Fallo de conexion simulado", falloDetectado);
 
         System.out.println("TODAS LAS PRUEBAS SUPERADAS");
+        } finally {
+            SesionUsuario.cerrar();
+        }
     }
 
     private static void probar(String nombre, boolean resultado) {
