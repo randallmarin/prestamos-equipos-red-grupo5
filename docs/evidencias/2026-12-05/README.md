@@ -2,7 +2,13 @@
 
 Pruebas realizadas en Windows, Java 21, Maven y SQL Server 2025. Rama de trabajo: `feature/usuarios`. [PR #8](https://github.com/randallmarin/prestamos-equipos-red-grupo5/pull/8).
 
-Las capturas originales fueron seleccionadas en tres grupos. **Pendiente de subir los archivos PNG**: las rutas P33, P34 y P39 se incorporarán con el paquete de evidencias. Este índice registra los resultados; no sustituye las capturas.
+Las **24 capturas PNG originales** están publicadas en el commit `379c526` y organizadas por actividad:
+
+- [P33 — Validación SQL y JDBC (4 imágenes)](./P33/)
+- [P34 — Autenticación con SQL Server (10 imágenes)](./P34/)
+- [P39 — Registro y consulta de estudiantes (10 imágenes)](./P39/)
+
+Las carpetas contienen las evidencias de las pruebas locales descritas a continuación.
 
 ## P33 — ING-43
 
