@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/equipos
+      - integration/p44-m1-m2
 
 permissions:
   contents: read
@@ -66,6 +67,7 @@ jobs:
             CREATE USER inventario_ci FOR LOGIN inventario_ci;
             GRANT SELECT, INSERT, UPDATE ON dbo.Equipo TO inventario_ci;
             GRANT SELECT ON dbo.Prestamo TO inventario_ci;
+            GRANT SELECT ON dbo.Usuario TO inventario_ci;
             GRANT SELECT ON dbo.vw_DisponibilidadEquipos TO inventario_ci;
           "
 
@@ -88,6 +90,8 @@ jobs:
       - name: Preparar pruebas funcionales
         run: |
           cat > ValidarFXML.java <<'EOF'
+          import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.ServicioAutenticacion;
+          import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.SesionUsuario;
           import javafx.application.Platform;
           import javafx.fxml.FXMLLoader;
           import javafx.scene.Parent;
@@ -179,6 +183,9 @@ jobs:
                                   "prestamosequiposredgrupo5/" +
                                   "equipos.fxml"
                               );
+
+                          SesionUsuario.iniciar(new ServicioAutenticacion()
+                              .autenticar("admin_demo", "DemoAdmin2026!").orElseThrow());
 
                           FXMLLoader loader =
                               new FXMLLoader(recurso);
@@ -366,6 +373,7 @@ jobs:
                   try {
                       resultado.get(60, TimeUnit.SECONDS);
                   } finally {
+                      SesionUsuario.cerrar();
                       Platform.exit();
                   }
               }

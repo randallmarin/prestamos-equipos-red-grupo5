@@ -1,6 +1,7 @@
 package pe.edu.uni.fiee.prestamosequiposredgrupo5.service;
 
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Equipo;
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.PermisosUsuario;
 import java.sql.*;
 import java.util.*;
 
@@ -24,6 +25,7 @@ public class EquipoService {
     }
 
     public List<FilaInventario> listarInventario() throws SQLException {
+        PermisosUsuario.exigirUsuarioVigente(conexion, PermisosUsuario.Permiso.CONSULTAR_INVENTARIO);
         List<FilaInventario> filas = new ArrayList<>();
         String sql = """
             SELECT * FROM dbo.vw_DisponibilidadEquipos
@@ -41,6 +43,7 @@ public class EquipoService {
 
     // OP-02: conservar la firma del contrato P08.
     public Equipo buscarEquipo(String codigoInventario) throws SQLException {
+        PermisosUsuario.exigirUsuarioVigente(conexion, PermisosUsuario.Permiso.CONSULTAR_INVENTARIO);
         String codigo = obligatorio(codigoInventario, 30, "Código");
         String sql = "SELECT * FROM dbo.Equipo WHERE codigo_inventario = ?";
         try (PreparedStatement ps = conexion.prepareStatement(sql)) {
@@ -57,6 +60,7 @@ public class EquipoService {
     }
 
     public String consultarMotivoDisponibilidad(int idEquipo) throws SQLException {
+        PermisosUsuario.exigirUsuarioVigente(conexion, PermisosUsuario.Permiso.CONSULTAR_INVENTARIO);
         String sql = """
             SELECT CASE
                 WHEN e.activo = 0 THEN 'BAJA_LOGICA'
@@ -79,7 +83,9 @@ public class EquipoService {
     }
 
     public void registrarEquipo(Equipo equipo) throws SQLException {
+        PermisosUsuario.exigir(PermisosUsuario.Permiso.MODIFICAR_INVENTARIO);
         validar(equipo);
+        PermisosUsuario.exigirUsuarioVigente(conexion, PermisosUsuario.Permiso.MODIFICAR_INVENTARIO);
         String sql = """
             INSERT INTO dbo.Equipo (codigo_inventario, tipo, marca,
                 modelo, numero_serie, ubicacion, estado_fisico,
@@ -93,7 +99,9 @@ public class EquipoService {
     }
 
     public void actualizarEquipo(Equipo equipo) throws SQLException {
+        PermisosUsuario.exigir(PermisosUsuario.Permiso.MODIFICAR_INVENTARIO);
         validar(equipo);
+        PermisosUsuario.exigirUsuarioVigente(conexion, PermisosUsuario.Permiso.MODIFICAR_INVENTARIO);
         enTransaccion(() -> {
             Equipo actual = bloquearEquipo(equipo.getIdEquipo());
             if (!actual.isActivo()) {
@@ -118,6 +126,7 @@ public class EquipoService {
     }
 
     public void darBajaEquipo(int idEquipo) throws SQLException {
+        PermisosUsuario.exigirUsuarioVigente(conexion, PermisosUsuario.Permiso.MODIFICAR_INVENTARIO);
         enTransaccion(() -> {
             Equipo actual = bloquearEquipo(idEquipo);
             if (!actual.isActivo()) {

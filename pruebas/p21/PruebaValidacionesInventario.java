@@ -1,5 +1,7 @@
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Equipo;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.service.EquipoService;
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.SesionUsuario;
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.Usuario;
 
 import java.sql.Connection;
 import java.lang.reflect.Proxy;
@@ -11,6 +13,15 @@ public class PruebaValidacionesInventario {
     private static int fallidas = 0;
 
     public static void main(String[] args) {
+        SesionUsuario.iniciar(new Usuario(1, "p21_demo", "", "ADMINISTRADOR", true));
+        try {
+            ejecutarPruebas();
+        } finally {
+            SesionUsuario.cerrar();
+        }
+    }
+
+    private static void ejecutarPruebas() {
 
         // Conexion simulada: impide cualquier operacion SQL.
         Connection conexion = (Connection) Proxy.newProxyInstance(

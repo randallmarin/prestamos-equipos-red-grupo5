@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/equipos
+      - integration/p44-m1-m2
 
 permissions:
   contents: read

@@ -52,7 +52,18 @@ public class MenuPrincipalController {
 
     @FXML
     private void abrirEquipos() {
-        if (autorizar(Permiso.CONSULTAR_INVENTARIO)) cargarModulo("equipos.fxml");
+        if (!autorizar(Permiso.CONSULTAR_INVENTARIO)) return;
+        try {
+            URL recurso = getClass().getResource("equipos.fxml");
+            if (recurso == null) throw new IOException("No se encontro equipos.fxml");
+            FXMLLoader loader = new FXMLLoader(recurso);
+            Parent vista = loader.load();
+            pe.edu.uni.fiee.prestamosequiposredgrupo5.controller.EquipoController controlador = loader.getController();
+            controlador.setEdicionPermitida(PermisosUsuario.puedeModificarInventario());
+            mostrarVista(vista);
+        } catch (IOException e) {
+            mostrarError(e.getMessage());
+        }
     }
 
     @FXML

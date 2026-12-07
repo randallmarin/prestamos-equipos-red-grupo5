@@ -82,9 +82,9 @@ public class EquipoController {
         colNumeroSerie.setCellValueFactory(e -> texto(e.getValue().getNumeroSerie()));
         colUbicacion.setCellValueFactory(e -> texto(e.getValue().getUbicacion()));
         colEstadoFisico.setCellValueFactory(e -> texto(e.getValue().getEstadoFisico()));
-        colActivo.setCellValueFactory(e -> texto(e.getValue().isActivo() ? "Sí" : "No"));
+        colActivo.setCellValueFactory(e -> texto(e.getValue().isActivo() ? "SI" : "NO"));
         colDisponible.setCellValueFactory(e -> texto(
-            disponibilidad.getOrDefault(e.getValue().getIdEquipo(), false) ? "Sí" : "No"));
+            disponibilidad.getOrDefault(e.getValue().getIdEquipo(), false) ? "SI" : "NO"));
     }
 
     private SimpleStringProperty texto(String valor) {
@@ -108,6 +108,14 @@ public class EquipoController {
             lblMensaje.setText("Equipos registrados en SQL: " + equipos.size());
             actualizarBotones();
             return true;
+        } catch (SecurityException e) {
+            datosCargados = false;
+            edicionPermitida = false;
+            disponibilidad.clear();
+            equipos.clear();
+            actualizarBotones();
+            lblMensaje.setText(e.getMessage());
+            return false;
         } catch (SQLException e) {
             datosCargados = false;
             disponibilidad.clear();
@@ -163,7 +171,7 @@ public class EquipoController {
                 new EquipoService(c).registrarEquipo(nuevo);
             }
             despuesDeGuardar("Equipo registrado correctamente.");
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | SecurityException e) {
             lblMensaje.setText(e.getMessage());
         } catch (SQLException e) { errorSQL(e); }
     }
@@ -176,7 +184,7 @@ public class EquipoController {
                 new EquipoService(c).actualizarEquipo(e);
             }
             despuesDeGuardar("Equipo actualizado correctamente.");
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | SecurityException e) {
             lblMensaje.setText(e.getMessage());
         } catch (SQLException e) { errorSQL(e); }
     }
@@ -192,7 +200,7 @@ public class EquipoController {
                 new EquipoService(c).darBajaEquipo(e.getIdEquipo());
             }
             despuesDeGuardar("Baja lógica registrada. Historial conservado.");
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | SecurityException e) {
             lblMensaje.setText(e.getMessage());
         } catch (SQLException e) { errorSQL(e); }
     }

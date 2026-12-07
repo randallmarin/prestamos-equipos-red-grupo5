@@ -124,11 +124,10 @@ Requisito: JDK 21.
 
 Ejecutar desde la raiz del repositorio en CMD:
 
-    mkdir target\p21
+    mvnw.cmd clean compile
+    java -cp target\classes pruebas\p21\PruebaValidacionesInventario.java
 
-    javac -encoding UTF-8 -d target\p21 src\main\java\pe\edu\uni\fiee\prestamosequiposredgrupo5\model\Equipo.java src\main\java\pe\edu\uni\fiee\prestamosequiposredgrupo5\service\EquipoService.java pruebas\p21\PruebaValidacionesInventario.java
-
-    java -cp target\p21 PruebaValidacionesInventario
+En la integracion P44 se usa una sesion simulada de administrador para aislar la validacion de entradas. El Proxy sigue rechazando cualquier acceso JDBC en los 32 casos invalidos. Las operaciones validas requieren revalidacion SQL; las pruebas reales de autorizacion se documentan por separado en P44.
 
 ## Referencias
 

@@ -1,3 +1,4 @@
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.*;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -68,6 +69,12 @@ public class PruebaInventario {
         System.out.println("========================================");
 
         try (Connection conexion = ConexionBD.conectar()) {
+
+            var auth = new ServicioAutenticacion();
+            SesionUsuario.iniciar(
+                auth.autenticar("admin_demo", "DemoAdmin2026!")
+                    .orElseThrow()
+            );
 
             EquipoService servicio = new EquipoService(conexion);
 
