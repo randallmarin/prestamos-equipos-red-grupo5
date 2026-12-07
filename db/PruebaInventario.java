@@ -1,60 +1,110 @@
 import java.sql.Connection;
-import java.sql.DriverManager;
+import java.sql.SQLException;
 
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.conexion.ConexionBD;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Equipo;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.service.EquipoService;
 
 public class PruebaInventario {
 
-    public static void main(String[] args) throws Exception {
+    private static int aprobadas = 0;
+    private static int fallidas = 0;
 
-        String url = "jdbc:sqlserver://127.0.0.1:1433;"
-                + "databaseName=PrestamosEquiposRed;"
-                + "encrypt=true;"
-                + "trustServerCertificate=true;";
+    private static void comprobar(
+            EquipoService servicio,
+            String caso,
+            int id,
+            String motivoEsperado,
+            boolean disponibleEsperado) throws SQLException {
 
-        String usuario = "prestamos_jdbc";
+        String motivo = servicio.consultarMotivoDisponibilidad(id);
+        boolean disponible = servicio.verificarDisponibilidad(id);
 
-        String clave = new String(
-            System.console().readPassword("Contrasena SQL: ")
+        boolean correcto = motivoEsperado.equals(motivo)
+                && disponible == disponibleEsperado;
+
+        if (correcto) {
+            aprobadas++;
+        } else {
+            fallidas++;
+        }
+
+        System.out.println(
+            (correcto ? "APROBADO" : "FALLIDO")
+            + " | " + caso
+            + " | " + motivo
+            + " | Disponible: " + disponible
         );
 
-        try (Connection conexion =
-                DriverManager.getConnection(url, usuario, clave)) {
+        if (!correcto) {
+            System.out.println("  Esperado: " + motivoEsperado
+                + " | Disponible: " + disponibleEsperado);
+        }
+    }
+
+    private static void probarEquipo(
+            EquipoService servicio,
+            String codigo,
+            String motivoEsperado,
+            boolean disponibleEsperado) throws SQLException {
+
+        Equipo equipo = servicio.buscarEquipo(codigo);
+
+        if (equipo == null) {
+            fallidas++;
+            System.out.println("FALLIDO | " + codigo
+                + " | Equipo de prueba no encontrado");
+            return;
+        }
+
+        comprobar(servicio, codigo, equipo.getIdEquipo(),
+                motivoEsperado, disponibleEsperado);
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        System.out.println("========================================");
+        System.out.println("P40 - DISPONIBILIDAD REAL - GRUPO 5");
+        System.out.println("========================================");
+
+        try (Connection conexion = ConexionBD.conectar()) {
 
             EquipoService servicio = new EquipoService(conexion);
 
-            String[] codigos = {
-                "RT-001", "SW-002", "AP-003",
-                "SW-004", "RT-005", "RT-006", "SW-007"
-            };
+            probarEquipo(servicio, "RT-001",
+                    "DISPONIBLE", true);
 
-            System.out.println("PRUEBA DE INVENTARIO - GRUPO 5");
-            System.out.println("----------------------------------------");
+            probarEquipo(servicio, "SW-002",
+                    "PRESTAMO_ABIERTO", false);
 
-            for (String codigo : codigos) {
+            probarEquipo(servicio, "AP-003",
+                    "DISPONIBLE", true);
 
-                Equipo equipo = servicio.buscarEquipo(codigo);
+            probarEquipo(servicio, "SW-004",
+                    "EN_MANTENIMIENTO", false);
 
-                if (equipo != null) {
+            probarEquipo(servicio, "RT-005",
+                    "PRESTAMO_ABIERTO", false);
 
-                    String motivo = servicio.consultarMotivoDisponibilidad(
-                        equipo.getIdEquipo()
-                    );
+            probarEquipo(servicio, "RT-006",
+                    "EQUIPO_DANADO", false);
 
-                    boolean disponible = servicio.verificarDisponibilidad(
-                        equipo.getIdEquipo()
-                    );
+            probarEquipo(servicio, "SW-007",
+                    "BAJA_LOGICA", false);
 
-                    System.out.println(
-                        codigo + " | " + motivo
-                        + " | Disponible: " + disponible
-                    );
+            comprobar(servicio, "ID INEXISTENTE", -1,
+                    "EQUIPO_NO_ENCONTRADO", false);
 
-                } else {
-                    System.out.println(codigo + " | NO ENCONTRADO");
-                }
+            System.out.println("========================================");
+            System.out.println("PRUEBAS APROBADAS: " + aprobadas + "/8");
+            System.out.println("PRUEBAS FALLIDAS: " + fallidas);
+            System.out.println("========================================");
+
+            if (fallidas > 0) {
+                throw new AssertionError("Existen pruebas fallidas.");
             }
+
+            System.out.println("VALIDACION P40 EXITOSA");
         }
     }
 }
