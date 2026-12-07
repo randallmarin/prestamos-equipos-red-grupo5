@@ -27,6 +27,55 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb xauth libgtk-3-0t64
+      - name: Preparar SQL Server temporal
+        run: |
+          set -euo pipefail
+
+          SA_PASS="CiAa1!$(openssl rand -hex 16)"
+          APP_PASS="CiBb2!$(openssl rand -hex 16)"
+
+          echo "::add-mask::$SA_PASS"
+          echo "::add-mask::$APP_PASS"
+
+          docker run -d --name sql-ci \
+            -e ACCEPT_EULA=Y \
+            -e MSSQL_PID=Developer \
+            -e MSSQL_SA_PASSWORD="$SA_PASS" \
+            -p 127.0.0.1:1433:1433 \
+            mcr.microsoft.com/mssql/server:2022-latest
+
+          sql() {
+            docker exec -i -e SQLCMDPASSWORD="$SA_PASS" sql-ci \
+              /opt/mssql-tools18/bin/sqlcmd \
+              -S localhost -U sa -C -I -b "$@"
+          }
+
+          for i in $(seq 1 60); do
+            if sql -Q "SELECT 1" >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+
+          sql -Q "SELECT 1"
+          sql < db/esquema.sql
+          sql < db/datos-prueba.sql
+
+          sql -d PrestamosEquiposRed -Q "
+            CREATE LOGIN inventario_ci WITH PASSWORD='$APP_PASS';
+            CREATE USER inventario_ci FOR LOGIN inventario_ci;
+            GRANT SELECT, INSERT, UPDATE ON dbo.Equipo TO inventario_ci;
+            GRANT SELECT ON dbo.Prestamo TO inventario_ci;
+            GRANT SELECT ON dbo.vw_DisponibilidadEquipos TO inventario_ci;
+          "
+
+          umask 077
+          printf '%s\n' \
+            'db.url=jdbc:sqlserver://127.0.0.1:1433;databaseName=PrestamosEquiposRed;encrypt=true;trustServerCertificate=true;loginTimeout=5' \
+            'db.user=inventario_ci' \
+            "db.password=$APP_PASS" \
+            > db/conexion.properties
+
 
       - name: Compilar proyecto
         run: mvn -B clean compile
@@ -257,7 +306,9 @@ jobs:
                               && buscador.getText().isEmpty()
                           );
 
-                          // Prueba 7
+                         // Prueba 7
+                          buscador.setText("RT-001");
+                          buscar.fire();
                           tabla.getSelectionModel()
                               .select(0);
 
