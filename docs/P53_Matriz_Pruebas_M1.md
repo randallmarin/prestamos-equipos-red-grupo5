@@ -2,8 +2,8 @@
 
 **Proyecto:** Sistema de Gestión y Control de Préstamos de Equipos de Red de Laboratorio — UNI FIEE, Grupo 5, 2026-II  
 **Responsable:** Randall Marin — M1  
-**Fecha de consolidación:** 06/12/2026  
-**Estado:** avance documentado; validación final sobre P44 pendiente.
+**Fecha de consolidación:** 07/12/2026  
+**Estado:** actualización con regresión P44; prueba focalizada de cierre pendiente de ejecución.
 
 ## 1. Alcance, versión y criterios
 
@@ -119,12 +119,31 @@ El [registro P34](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-44) de
 
 | ID | Caso y procedimiento para cierre | Resultado esperado | Observado en versión integrada | Estado |
 |---|---|---|---|---|
-| M1-I01 | Abrir versión integrada; login con credenciales válidas de ambos roles; contraseña incorrecta, usuario inactivo y campos vacíos | Accesos autorizados solamente, error controlado | No ejecutado en versión P44; campos vacíos reportados en prototipo del 30/11 | Pendiente P44 |
-| M1-I02 | Administrador y encargado: abrir M1, registrar código ficticio nuevo, buscar y verificar persistencia; probar duplicado y campos vacíos | Ambos pueden registrar y consultar; duplicados y vacíos rechazados | No ejecutado sobre P44; autorización SQL de ambos ya probada sin insertar | Pendiente P44 |
-| M1-I03 | Buscar código inexistente y código vacío; usar estudiante encontrado en préstamo integrado | M1 informa ausencia o entrada inválida; M3 rechaza estudiante inexistente | No ejecutado sobre P44/M3 | Pendiente P44/P55/P58 |
-| M1-I04 | Interrumpir y restaurar JDBC en entorno de prueba; intentar login y consulta | Mensaje controlado, recuperación posterior | No ejecutado sobre P44 | Pendiente P44 |
-| M1-I05 | Cerrar sesión, intentar operaciones sin sesión y abrir módulos con ambos roles | Rechazo sin sesión, navegación autorizada | L/S aprobadas, UI integrada no verificada | Pendiente P44 |
-| M1-I06 | Encargado intenta escritura de inventario; administrador realiza operación demo | Encargado rechazado en UI/servicio; administrador permitido | Solo API común probada; M2 aún pendiente | Pendiente P35/P54/P58 |
+| M1-I01 | Login válido de ambos roles, contraseña incorrecta, inactivo, campos vacíos | Accesos autorizados solamente | Ambos roles accedieron a inventario en P44; 17/17 autorización SQL (sesiones simuladas para aislar autorización); negativas históricas F04/F06. Prueba de autenticación real focalizada preparada. | Parcial; cierre 01–06 |
+| M1-I02 | Registro y búsqueda persistente de estudiantes por ambos roles; duplicado y vacíos | Ambos registran y consultan; entradas inválidas rechazadas | F12–F18 históricas; S08/S13 autorizan y S09/S14 consultan en P44; no prueban inserción autorizada. | Parcial; cierre 07–13 |
+| M1-I03 | Buscar inexistente/vacío; usar estudiante en préstamo integrado | M1 informa ausencia/entrada inválida; M3 rechaza inexistente | F16 histórica. Prueba focalizada M1 preparada. Integración M3 corresponde a P55/P58. | Parcial; cierre 14–15; M3 fuera de P53 |
+| M1-I04 | Fallo y recuperación JDBC en entorno demo | Informar fallo y recuperar acceso | F07/F08/F19 históricas del 05/12; no se repite ni se acredita nueva interrupción de conexión en P44. | Acreditada histórica; regresión de fallo pendiente si revisión exige nueva versión |
+| M1-I05 | Cierre, rechazo sin sesión, navegación autorizada | Rechazo sin sesión y acceso de ambos roles | Captura 21: L29, S04–S06 y S17; capturas 13/15: ambos roles llegaron a inventario. F03 acredita cierre UI histórico. | Autorización integrada acreditada; cierre UI histórico |
+| M1-I06 | Encargado no escribe inventario; administrador registra demo | Rechazo UI/servicio y escritura autorizada | P44: capturas 13, 15, 16, 18, 19 y 20; 18/18 pruebas M2, registro, modificación, baja y persistencia. | Aprobada en P44; trazabilidad P53/P54, no nueva prueba M1 |
+ 
+### Evidencias P44 incorporadas el 07/12/2026
+
+- [Registro consolidado P44](evidencias/2026-12-07/P44/RESULTADOS.md).
+- [Regresión de permisos 29/29 y autorización SQL 17/17](evidencias/2026-12-07/P44/21_regresion_M1_permisos_29_y_SQL_17.png).
+- [Encargado sin escritura](evidencias/2026-12-07/P44/13_encargado_consulta_sin_escritura.png), [registro administrador](evidencias/2026-12-07/P44/15_admin_registro_equipo_exitoso.png), [18/18 autorización inventario](evidencias/2026-12-07/P44/20_pruebas_autorizacion_inventario_18_de_18.png).
+- Código P44 probado: 46f4733. Las 29 pruebas lógicas y 17 SQL se cuentan una sola vez; los 58 casos M2 (18+8+32) no se suman a los 66 de M1. No se declara que las 104 pruebas de P44 correspondan íntegramente a P53.
+ 
+### Prueba focalizada de cierre (pendiente de ejecución)
+
+Se añade [PruebaCierreM1.java](../pruebas/p53/PruebaCierreM1.java) con 15 comprobaciones contra la BD ficticia: 6 de autenticación real, 6 de registro/consulta/duplicado con ambos roles y 3 validaciones de estudiante. Ejecutar exclusivamente en base demo; inserta dos filas ficticias de código único P53A/P53E y las conserva para evidencia. No cambia permisos, no borra datos ni altera configuración JDBC. Las comprobaciones son de servicios JDBC, no reemplazan pruebas de UI; no se presentan como resultados aprobados hasta recibir la salida real. No se requiere repetir las 104 pruebas.
+
+```powershell
+.\mvnw.cmd clean compile
+$jdbc = "$env:USERPROFILE\.m2\repository\com\microsoft\sqlserver\mssql-jdbc\13.6.2.jre11\mssql-jdbc-13.6.2.jre11.jar"
+java -cp "target/classes;$jdbc" pruebas/p53/PruebaCierreM1.java --demo
+```
+
+Esperado (no ejecutado aún): TOTAL: 15/15 PRUEBAS DE CIERRE P53 SUPERADAS. Registrar salida real, commit y fecha; comprobar resultados antes de pasar a revisión.
 
 **Defectos y seguimiento:** no hay fallos abiertos reproducidos en los registros de estas 46 pruebas de autorización. La advertencia de nombre de módulo al compilar no impidió BUILD SUCCESS (26 archivos, salida comunicada el 06/12). No se declara ausencia de defectos en la versión integrada. La compatibilidad final de Estudiante.activo y configuración JDBC se coordina en [P33](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-43); cualquier defecto reproducible se registra en [P60](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-70) con pasos, versión, esperado, observado y evidencia. No se crean correcciones ficticias.
 
@@ -144,4 +163,4 @@ Esperado de las dos clases de permisos: TOTAL: 29 PRUEBAS SUPERADAS y TOTAL: 17 
 
 ## 7. Conclusión y estado de entrega
 
-La evidencia local permite acreditar el funcionamiento histórico de acceso y estudiantes y las 46 comprobaciones de autorización común. La matriz está lista para revisión documental y para incorporar al informe; P53 no se cierra hasta ejecutar las verificaciones pendientes sobre P44, adjuntar captura en Linear y verificar acceso de los responsables. Se entrega como insumo a P58, P60 y P72.
+La evidencia acredita 20 comprobaciones históricas de M1 y 46 de autorización común, con regresión P44. El cierre focalizado de servicios queda pendiente de ejecución y registro de salida. P53 permanece In Progress hasta comprobar los pendientes de su alcance y entregar evidencias; P55/P58 conservan la integración de préstamos. No se afirma nueva prueba de fallo de conexión ni de UI. Se entrega como insumo a P58, P60 y P72.
