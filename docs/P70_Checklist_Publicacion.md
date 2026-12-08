@@ -71,8 +71,8 @@ Prueba independiente: restaurar el backup P69, configurar localmente el archivo 
 |---|---|
 | Commit candidato / tag final | Pendiente |
 | Fecha y responsables de revisión | Pendiente |
-| Versión exacta IntelliJ / JDK / Maven / JavaFX / JDBC | Pendiente completar y comprobar en candidato |
-| Motor y build SQL Server de origen y destino | Pendiente |
+| Versión exacta IntelliJ / JDK / Maven / JavaFX / JDBC | Entorno local: IntelliJ 2025.3.6.1 (IU-253.33813.55), OpenJDK Microsoft 21.0.12.1 LTS, Maven 3.8.5, JavaFX 21.0.6 y JDBC 13.6.2.jre11. Pendiente comprobar candidato. |
+| Motor y build SQL Server de origen y destino | Local M1: SQL Server 2025, 17.0.1155.3, RTM, Standard Developer Edition (64-bit); origen y destino del backup pendientes P68/P69. |
 | Ubicación y checksum del .bak | Pendiente P68 |
 | Evidencia de restauración | Pendiente P69 |
 | Distribución final y checksum | Pendiente P66/P67 |
@@ -81,3 +81,7 @@ Prueba independiente: restaurar el backup P69, configurar localmente el archivo 
 | Conformidad final del equipo | Pendiente |
 
 No se declara P70 Done: el README y este checklist permiten adelantar trabajo, pero la publicación final depende de los resultados reales anteriores.
+
+## 5. Avance del 08/12/2026
+
+Versiones locales verificadas mediante java -version, Maven Wrapper, About de IntelliJ y consulta SERVERPROPERTY en SSMS. Windows 10 amd64 según Maven. Visual Paradigm CE 18.1 build 20261201 según [P25](evidencias/2026-12-07/P25/RESULTADOS.md). Ver [README actualizado](../README.md). Cuatro recortes de capturas preparados para publicación sin rutas locales ni nombre de equipo. No se certifica candidato ni restauración. Un backup generado en SQL Server 2025 no se restaura directamente en 2022; confirmar motor de origen y destino en P68/P69.
