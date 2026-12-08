@@ -70,8 +70,13 @@ Método adicional: getNombreCompleto().
 
 Paquete: usuarios.
 
-Observación: se debe acordar con M2 si el atributo activo
-se incorporará a la tabla Estudiante de SQL Server.
+**Acuerdo M1/M2 — 08/12/2026:**
+
+- SQL Server conserva los cuatro campos actuales de Estudiante.
+- Java mantiene el atributo activo por compatibilidad.
+- EstudianteDAO asigna activo=true al recuperar estudiantes.
+- La desactivación de estudiantes queda fuera del alcance.
+- No se requiere modificar el esquema SQL.
 
 ### 4.3. Equipo.java - M2
 
@@ -331,7 +336,7 @@ sin coordinar con el responsable de su módulo.
 
 **Registro del acuerdo (29/11/2026):** el Product Owner confirma que los cinco integrantes revisaron el contrato compartido por el grupo y autoriza cerrar P08 / ING-16. Este registro no representa firmas individuales ni certifica pruebas ejecutadas. Se conserva el contrato base y su contenido técnico.
 
-**Seguimiento técnico:** las firmas concretas del servicio M3/M4, la convención de fechas, el atributo Estudiante.activo en SQL y los permisos específicos se mantienen sujetos a verificación y ajuste coordinado durante las tareas de integración; no se declaran resueltos sin evidencia. La implementación compartida se coordina con el PR #5 y P30/P31; la persistencia y las pruebas reales corresponden a semana 14.
+**Seguimiento técnico:** las firmas concretas del servicio M3/M4 y los permisos específicos se mantienen sujetos a verificación y ajuste coordinado durante las tareas de integración; no se declaran resueltos sin evidencia. La implementación compartida se coordina con el PR #5 y P30/P31; la persistencia y las pruebas reales corresponden a semana 14.
 
 ## 14. Referencias
 
@@ -344,3 +349,21 @@ sin coordinar con el responsable de su módulo.
 ## 15. Matriz de permisos por rol — decisión de implementación 06/12/2026
 
 Consultar [matriz de autorización y API compartida](permisos-roles.md). Se adopta como criterio de implementación comunicado al grupo; la conformidad de los integrantes y las pruebas SQL/UI se registrarán por separado. Este ajuste no declara resueltas las otras cuestiones del seguimiento técnico.
+
+## 16. Acuerdos de integración — 08/12/2026
+
+### Convención de fechas M1-M4
+
+- SQL Server: DATETIME2(0).
+- Java: LocalDateTime.
+- Referencia temporal: hora local del servidor.
+- Inicio del día seleccionado: 00:00:00.
+- Límite de la fecha prevista de devolución: 23:59:59.
+- La devolución registra la fecha y hora efectiva.
+- La devolución no puede ser anterior al préstamo ni posterior al momento actual.
+
+Conformidad comunicada por WhatsApp entre Randall, Velarde,
+Diego y Apaza. La implementación y las pruebas se verifican
+en las actividades correspondientes.
+
+P08 conserva su estado Done. No se modifica el esquema SQL.
