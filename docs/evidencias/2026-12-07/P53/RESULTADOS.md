@@ -32,4 +32,4 @@ Se conservan dos estudiantes ficticios P53A/P53E como evidencia; no se borran da
 
 6 comprobaciones de autenticación real, 6 de registro/consulta persistente/duplicado por rol, 3 de validación y búsqueda. Los dos registros son ficticios. No repetir el programa innecesariamente. No acredita nueva prueba de interfaz, fallo de conexión ni integración M3–M5. Fallo y recuperación JDBC acreditados históricamente en P34/P39.
 
-[Ver captura original de las 15 pruebas](./P53_01_cierre_M1_15_de_15.png). Publicación binaria confirmada en GitHub en la revisión del commit 3c7c296. El adjunto directo en Linear queda pendiente de confirmar.
+[Ver captura original de las 15 pruebas](./P53_01_cierre_M1_15_de_15.png). Publicación binaria confirmada en GitHub en la revisión del commit 3c7c296. Adjunto directo confirmado en [P53 / ING-63 en Linear](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-63), comentario 28a91632-e58f-4546-b31d-dc7712b337a0.
