@@ -17,4 +17,13 @@ Resultado comunicado: 5/5 retornos correctos. Se revisaron seis capturas origina
 
 ## Evidencias
 
-Se prepararon seis PNG en un ZIP con estructura docs/evidencias/P30/2026-12-07/: 00_inicio.png, 01_M1_estudiantes.png, 02_M2_inventario.png, 03_M3_prestamos.png, 04_M4_devoluciones.png y 05_M5_reportes.png. Binarios pendientes de publicación; se mantiene este registro textual. Las 14 capturas históricas ya están en la carpeta superior. Apaza revisará la conformidad final en Linear P30; P31 conserva su registro histórico. Alcance: navegación de prototipo, no integración SQL M3–M5.
+Las seis capturas originales están publicadas en GitHub, verificadas en el commit 80555b5c1702c82cc2d63836639310d1ea79372b, y adjuntas directamente en [Linear P30](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-40), comentario 6cbc061c-bf40-427b-80cd-00a0bb9c4954.
+
+- [00_inicio.png](./00_inicio.png)
+- [01_M1_estudiantes.png](./01_M1_estudiantes.png)
+- [02_M2_inventario.png](./02_M2_inventario.png)
+- [03_M3_prestamos.png](./03_M3_prestamos.png)
+- [04_M4_devoluciones.png](./04_M4_devoluciones.png)
+- [05_M5_reportes.png](./05_M5_reportes.png)
+
+Las 14 capturas históricas están en la carpeta superior. Apaza revisará la conformidad final; P31 conserva su registro histórico. Alcance: navegación del prototipo, no integración SQL M3–M5. Los retornos individuales fueron confirmados por Randall en ejecución manual, no por una grabación de cada transición.
