@@ -76,7 +76,7 @@ Prueba independiente: restaurar el backup P69, configurar localmente el archivo 
 | Ubicación y checksum del .bak | Pendiente P68 |
 | Evidencia de restauración | Pendiente P69 |
 | Distribución final y checksum | Pendiente P66/P67 |
-| Resultado del escaneo de secretos | Pendiente auditoría completa |
+| Resultado del escaneo de secretos | Gitleaks 8.30.1: 107 commits procesados, 0 hallazgos, 2.76 s (08/12). Pendiente conciliar cobertura, revisar binarios y repetir sobre candidato final. |
 | Evidencia clon limpio y acceso independiente | Pendiente |
 | Conformidad final del equipo | Pendiente |
 
@@ -89,3 +89,7 @@ Versiones locales verificadas mediante java -version, Maven Wrapper, About de In
 ## 6. Auditoría preliminar — 08/12/2026
 
 [Informe de alcance y hallazgos](https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/2ca5d559401dbab2ab6de6ea72d65a048e12bb99/docs/P70_Auditoria_Seguridad.md). Nueve árboles, 127 SHA de metadatos, 13 diffs focalizados y 18 versiones de archivos consultadas. No se identificaron credenciales reales confirmadas en la muestra; quedan pendientes el escaneo integral (clon bloqueado por DNS), revisión de binarios, protección uniforme de configuración y revisión de evidencias con identificadores locales. No se declara ausencia de secretos ni aceptación final.
+
+## 7. Escaneo automatizado local — 08/12/2026
+
+[Informe actualizado](https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/896e0080da05d0cef65bf1a38a2b6e8f464d382c/docs/P70_Auditoria_Seguridad.md). Gitleaks 8.30.1, git --all con ramas remotas actualizadas, 107 commits procesados, 611.12 KB, 2.76 s y cero hallazgos. Evidencia recortada pendiente de publicación. Pendiente verificar alcance de refs/historial frente al inventario de 127 SHA anterior, revisar binarios y realizar verificación final del candidato. No equivale a ausencia absoluta de secretos.
