@@ -29,3 +29,5 @@ replay_pid*
 
 # Maven - Archivos compilados
 target/
+# Credenciales locales de SQL Server
+/db/conexion.properties

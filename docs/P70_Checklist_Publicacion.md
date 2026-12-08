@@ -1,0 +1,83 @@
+# P70 / ING-80 — Checklist de revisión y publicación del repositorio
+
+**Responsable:** Randall Marin — Grupo 5. **Fecha:** 06/12/2026. **Estado:** preparación, no aceptación final.
+
+## 1. Revisión preliminar realizada
+
+Base M1: [de2c1c8](https://github.com/randallmarin/prestamos-equipos-red-grupo5/commit/de2c1c8f20e17e20a30a9987658a95ceefb32683). Se consultó el estado del repositorio y los árboles de las ocho ramas (listados sin truncar):
+
+| Rama | Commit inspeccionado | Archivos rastreados |
+|---|---|---:|
+| feature/usuarios | de2c1c8 | 89 |
+| feature/equipos | b701c54 | 30 |
+| feature/prestamos | 40d52ab | 27 |
+| feature/devoluciones | ab7c6f6 | 36 |
+| feature/reportes | 8c2e826 | 22 |
+| integration/p30-menu-principal | ce2276c | 83 |
+| main | d4f40d0 | 16 |
+| feature/prestamos-1 | 6802b86 | 16 |
+
+- [x] Consultar visibilidad: GitHub informa **public**; no se ha cambiado.
+- [x] Revisar nombres de archivos de los árboles actuales: no aparece `db/conexion.properties` ni un .bak definitivo; los scripts SQL se localizan en M2 y en la integración simulada.
+- [x] Consultar historial por la ruta exacta `db/conexion.properties` en las ocho ramas: la API no devolvió commits para esa ruta.
+- [x] Revisar .gitignore M1, plantillas JDBC M1/M2 y referencias a credenciales en una selección de código, scripts y documentación de conexión/pruebas. Las plantillas tienen campos de sustitución; existen referencias de prueba y configuraciones de entorno que deben revisarse antes de consolidar. No se publican valores de credenciales en este documento.
+- [x] Verificar que el README principal anterior era mínimo y completar instrucciones, enlaces y estructura de la rama.
+- [x] Identificar versiones declaradas de JDK, JavaFX, Maven, JDBC y SQL Server. Hay diferencia entre el entorno SQL Server 2022 declarado en M2 y 2025 declarado en M1; no se certifica compatibilidad de restauración.
+
+**Límite de la revisión:** revisión de nombres de árboles, historial de una ruta específica y selección de texto, no auditoría exhaustiva de secretos. No se inspeccionó el contenido completo de todos los commits, binarios, capturas, releases, otros refs ni historiales eliminados; no se ha realizado un clon independiente ni verificado accesos desde otra cuenta. La ausencia de la ruta consultada no demuestra ausencia de secretos. Dado que el repositorio ya es público, cualquier credencial real encontrada debe considerarse potencialmente expuesta: notificar al responsable, revocar/rotar y resolver exposición antes de presentar la entrega. No copiar valores sensibles en issues o capturas.
+
+## 2. Validaciones para la entrega final
+
+| Estado | Validación | Responsable / dependencia |
+|---|---|---|
+| Pendiente | Integrar M1–M5 con SQL real y corregir defectos; verificar los permisos en servicios | P44–P47, P60–P64 |
+| Pendiente | Revisar nuevo P35 de Velarde (b701c54): CRUD SQL, autorización común, bloqueo transaccional, evidencias y compatibilidad | Randall / Velarde |
+| Pendiente | Validar candidato y registrar commit de los cinco módulos | Apaza — [P67](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-77) |
+| Pendiente | Entregar VPP consolidado y exportaciones legibles | Diego — [P65](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-75) |
+| Parcial | Empaquetado preliminar M1 validado; generar paquete final sin secretos y probar fuera del IDE en segundo equipo | Randall — [P66](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-76) |
+| Pendiente | Backup definitivo con datos ficticios, versión, ruta/enlace y SHA-256 | Velarde — [P68](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-78) |
+| Pendiente | Restauración independiente, conexión y pruebas del candidato | Apaza — [P69](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-79) |
+| Parcial | README completo para candidato: confirmar versiones exactas, ruta real del backup y comandos finales | Randall — P70 |
+| Pendiente | Auditoría de secretos de todos los refs e historial, incluyendo datos de prueba, documentos, capturas, backup y artefactos | Randall + responsables |
+| Pendiente | Clon limpio en otro equipo, compilación, ejecución y acceso a documentación/backup desde otra cuenta | Randall + equipo |
+| Pendiente | Verificar contribuciones reales, historial y estado de PR; coordinar fusión sin sobrescribir trabajo de otros módulos | Randall + equipo |
+| Pendiente | Identificar commit/tag final y verificar descarga sin sesión o desde otra cuenta; no etiquetar antes de P67–P69 | Randall |
+| Pendiente | Informe final editable/PDF y trazabilidad, enlaces y checklist final de entrega | Luis P71 / Randall P77 |
+| Pendiente | Adjuntar captura legible de revisión final en Linear y comunicar entrega al grupo | Randall P70 |
+
+## 3. Procedimiento de verificación reproducible
+
+En una copia limpia del candidato, comprobar el commit y el entorno, sin imprimir la configuración privada:
+
+```powershell
+git status --short
+git rev-parse HEAD
+git log --all --oneline -- db/conexion.properties
+git ls-files db/conexion.properties
+git check-ignore db/conexion.properties
+java -version
+.\mvnw.cmd -version
+.\mvnw.cmd clean test
+.\mvnw.cmd -Pp66 -DskipTests clean package
+```
+
+La revisión final debe además incluir un escaneo de secretos con una herramienta apropiada sobre todos los refs e historial accesible (por ejemplo Gitleaks, si está instalada), revisión manual de resultados y archivos binarios y evidencias. No guardar resultados que contengan secretos en GitHub. Confirmar también que el paquete distribuido no contiene `db/conexion.properties`, que las cuentas de demostración son exclusivamente de un entorno de prueba y que el backup no contiene información real. Registrar herramienta, versión, alcance, fecha, responsable y resultado sin valores sensibles.
+
+Prueba independiente: restaurar el backup P69, configurar localmente el archivo JDBC, ejecutar el candidato con `java -jar` o el lanzador aprobado, probar login, estudiante, inventario, préstamo, devolución y reportes. Registrar capturas de resultados reales, no repetir ni reutilizar capturas M1 como prueba integrada. Revisar acceso al enlace del repositorio y de la distribución/backup con otra cuenta o sesión sin autenticar, según corresponda.
+
+## 4. Acta de publicación (completar después de validar)
+
+| Campo | Valor |
+|---|---|
+| Commit candidato / tag final | Pendiente |
+| Fecha y responsables de revisión | Pendiente |
+| Versión exacta IntelliJ / JDK / Maven / JavaFX / JDBC | Pendiente completar y comprobar en candidato |
+| Motor y build SQL Server de origen y destino | Pendiente |
+| Ubicación y checksum del .bak | Pendiente P68 |
+| Evidencia de restauración | Pendiente P69 |
+| Distribución final y checksum | Pendiente P66/P67 |
+| Resultado del escaneo de secretos | Pendiente auditoría completa |
+| Evidencia clon limpio y acceso independiente | Pendiente |
+| Conformidad final del equipo | Pendiente |
+
+No se declara P70 Done: el README y este checklist permiten adelantar trabajo, pero la publicación final depende de los resultados reales anteriores.
