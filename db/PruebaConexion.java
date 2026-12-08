@@ -1,41 +1,45 @@
+
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.Statement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.conexion.ConexionBD;
 
 public class PruebaConexion {
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
 
-        String url = "jdbc:sqlserver://127.0.0.1:1433;"
-                + "databaseName=PrestamosEquiposRed;"
-                + "encrypt=true;"
-                + "trustServerCertificate=true;";
+        System.out.println("========================================");
+        System.out.println("P33 - PRUEBA DE CONEXION JDBC COMPARTIDA");
+        System.out.println("========================================");
 
-        String usuario = "prestamos_jdbc";
+        try (Connection conexion = ConexionBD.conectar();
+             Statement st = conexion.createStatement();
+             ResultSet rs = st.executeQuery(
+                 "SELECT DB_NAME() AS BaseDatos, "
+                 + "COUNT(*) AS TotalEquipos FROM dbo.Equipo")) {
 
-        String clave = new String(
-                System.console().readPassword("Contrasena SQL: ")
-        );
-
-        try (Connection conexion =
-                     DriverManager.getConnection(url, usuario, clave)) {
+            if (!rs.next()) {
+                throw new SQLException("Consulta sin resultado.");
+            }
 
             System.out.println("CONEXION JDBC EXITOSA");
+            System.out.println("Base de datos: "
+                    + rs.getString("BaseDatos"));
+            System.out.println("Total de equipos: "
+                    + rs.getInt("TotalEquipos"));
+            System.out.println("Configuracion JDBC compartida: OK");
+            System.out.println("VALIDACION P33 EXITOSA");
 
-            try (Statement st = conexion.createStatement();
-                 ResultSet rs = st.executeQuery(
-                    "SELECT DB_NAME() AS BaseDatos, "
-                    + "COUNT(*) AS TotalEquipos FROM dbo.Equipo")) {
+        } catch (SQLException e) {
 
-                if (rs.next()) {
-                    System.out.println("Base de datos: "
-                            + rs.getString("BaseDatos"));
+            System.err.println("ERROR DE CONEXION O CONSULTA");
+            System.err.println("Verificar configuracion y permisos JDBC.");
+            System.err.println("SQLState: " + e.getSQLState());
+            System.err.println("Codigo SQL: " + e.getErrorCode());
 
-                    System.out.println("Total de equipos: "
-                            + rs.getInt("TotalEquipos"));
-                }
-            }
+            System.exit(1);
         }
     }
 }

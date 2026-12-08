@@ -188,12 +188,40 @@ Resultado inicial del 05/12/2026:
     Base de datos: PrestamosEquiposRed
     Total de equipos: 7
 
-Comando de reproduccion:
+### 10.1. Adaptacion a la conexion compartida
 
-    java -cp "%USERPROFILE%\.m2\repository\com\microsoft\sqlserver\mssql-jdbc\13.6.2.jre11\mssql-jdbc-13.6.2.jre11.jar" db\PruebaConexion.java
+El 08/12/2026 se actualizo PruebaConexion.java para reutilizar la clase ConexionBD, eliminando la URL y el usuario definidos directamente en el codigo.
 
-La prueba original puede solicitar la contrasena
-por consola. No registrar credenciales en evidencias.
+La configuracion JDBC se obtiene del archivo privado db/conexion.properties, excluido de Git.
+
+### 10.2. Comandos de reproduccion
+
+Ejecutar desde la raiz del repositorio:
+
+    mvnw.cmd clean compile
+
+    java -cp "target\classes;%USERPROFILE%\.m2\repository\com\microsoft\sqlserver\mssql-jdbc\13.6.2.jre11\mssql-jdbc-13.6.2.jre11.jar" db\PruebaConexion.java
+
+### 10.3. Resultado del 08/12/2026
+
+    BUILD SUCCESS
+    CONEXION JDBC EXITOSA
+    Base de datos: PrestamosEquiposRed
+    Total de equipos: 8
+    Configuracion JDBC compartida: OK
+    VALIDACION P33 EXITOSA
+
+### 10.4. Manejo de errores
+
+Durante la primera ejecucion se detecto el error SQLState 08S01 debido a que el servicio MSSQLSERVER estaba detenido.
+
+Se inicio el servicio con permisos de administrador y se repitio la prueba satisfactoriamente.
+
+El programa informa errores de conexion sin exponer credenciales.
+
+La prueba es de solo lectura y no modifica el esquema SQL ni los registros existentes.
+
+Con esta actualizacion se atiende la observacion tecnica de P33 sobre la reutilizacion de ConexionBD.
 
 ## 11. Inventario real - P35 / ING-45
 
