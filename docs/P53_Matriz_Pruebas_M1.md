@@ -3,7 +3,7 @@
 **Proyecto:** Sistema de Gestión y Control de Préstamos de Equipos de Red de Laboratorio — UNI FIEE, Grupo 5, 2026-II  
 **Responsable:** Randall Marin — M1  
 **Fecha de consolidación:** 07/12/2026  
-**Estado:** actualización con regresión P44; prueba focalizada de cierre pendiente de ejecución.
+**Estado:** pruebas de cierre ejecutadas 15/15; entrega para revisión.
 
 ## 1. Alcance, versión y criterios
 
@@ -119,9 +119,9 @@ El [registro P34](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-44) de
 
 | ID | Caso y procedimiento para cierre | Resultado esperado | Observado en versión integrada | Estado |
 |---|---|---|---|---|
-| M1-I01 | Login válido de ambos roles, contraseña incorrecta, inactivo, campos vacíos | Accesos autorizados solamente | Ambos roles accedieron a inventario en P44; 17/17 autorización SQL (sesiones simuladas para aislar autorización); negativas históricas F04/F06. Prueba de autenticación real focalizada preparada. | Parcial; cierre 01–06 |
-| M1-I02 | Registro y búsqueda persistente de estudiantes por ambos roles; duplicado y vacíos | Ambos registran y consultan; entradas inválidas rechazadas | F12–F18 históricas; S08/S13 autorizan y S09/S14 consultan en P44; no prueban inserción autorizada. | Parcial; cierre 07–13 |
-| M1-I03 | Buscar inexistente/vacío; usar estudiante en préstamo integrado | M1 informa ausencia/entrada inválida; M3 rechaza inexistente | F16 histórica. Prueba focalizada M1 preparada. Integración M3 corresponde a P55/P58. | Parcial; cierre 14–15; M3 fuera de P53 |
+| M1-I01 | Login válido de ambos roles, contraseña incorrecta, inactivo, campos vacíos | Accesos autorizados solamente | Cierre P53 01–06: seis casos aprobados mediante ServicioAutenticacion y SQL Server. | Aprobada en servicio JDBC; UI histórica |
+| M1-I02 | Registro y búsqueda persistente de estudiantes por ambos roles; duplicado y vacíos | Ambos registran y consultan; entradas inválidas rechazadas | Cierre P53 07–13: siete casos aprobados, registros ficticios P53A-85BE7150 y P53E-85BE7150 consultados desde otra instancia de servicio. | Aprobada en servicio JDBC |
+| M1-I03 | Buscar inexistente/vacío; usar estudiante en préstamo integrado | M1 informa ausencia/entrada inválida; M3 rechaza inexistente | Cierre P53 14–15 aprobados. Integración M3 corresponde a P55/P58. | Aprobada en M1; M3 fuera de P53 |
 | M1-I04 | Fallo y recuperación JDBC en entorno demo | Informar fallo y recuperar acceso | F07/F08/F19 históricas del 05/12; no se repite ni se acredita nueva interrupción de conexión en P44. | Acreditada histórica; regresión de fallo pendiente si revisión exige nueva versión |
 | M1-I05 | Cierre, rechazo sin sesión, navegación autorizada | Rechazo sin sesión y acceso de ambos roles | Captura 21: L29, S04–S06 y S17; capturas 13/15: ambos roles llegaron a inventario. F03 acredita cierre UI histórico. | Autorización integrada acreditada; cierre UI histórico |
 | M1-I06 | Encargado no escribe inventario; administrador registra demo | Rechazo UI/servicio y escritura autorizada | P44: capturas 13, 15, 16, 18, 19 y 20; 18/18 pruebas M2, registro, modificación, baja y persistencia. | Aprobada en P44; trazabilidad P53/P54, no nueva prueba M1 |
@@ -133,9 +133,9 @@ El [registro P34](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-44) de
 - [Encargado sin escritura](evidencias/2026-12-07/P44/13_encargado_consulta_sin_escritura.png), [registro administrador](evidencias/2026-12-07/P44/15_admin_registro_equipo_exitoso.png), [18/18 autorización inventario](evidencias/2026-12-07/P44/20_pruebas_autorizacion_inventario_18_de_18.png).
 - Código P44 probado: 46f4733. Las 29 pruebas lógicas y 17 SQL se cuentan una sola vez; los 58 casos M2 (18+8+32) no se suman a los 66 de M1. No se declara que las 104 pruebas de P44 correspondan íntegramente a P53.
  
-### Prueba focalizada de cierre (pendiente de ejecución)
+### Prueba focalizada de cierre — ejecutada 07/12/2026
 
-Se añade [PruebaCierreM1.java](../pruebas/p53/PruebaCierreM1.java) con 15 comprobaciones contra la BD ficticia: 6 de autenticación real, 6 de registro/consulta/duplicado con ambos roles y 3 validaciones de estudiante. Ejecutar exclusivamente en base demo; inserta dos filas ficticias de código único P53A/P53E y las conserva para evidencia. No cambia permisos, no borra datos ni altera configuración JDBC. Las comprobaciones son de servicios JDBC, no reemplazan pruebas de UI; no se presentan como resultados aprobados hasta recibir la salida real. No se requiere repetir las 104 pruebas.
+Se añade [PruebaCierreM1.java](../pruebas/p53/PruebaCierreM1.java) con 15 comprobaciones contra la BD ficticia: 6 de autenticación real, 6 de registro/consulta/duplicado con ambos roles y 3 validaciones de estudiante. Ejecutar exclusivamente en base demo; inserta dos filas ficticias de código único P53A/P53E y las conserva para evidencia. No cambia permisos, no borra datos ni altera configuración JDBC. Las comprobaciones son de servicios JDBC, no reemplazan pruebas de UI. La captura de terminal recibida confirma las 15 aprobadas. No se requiere repetir las 104 pruebas.
 
 ```powershell
 .\mvnw.cmd clean compile
@@ -143,7 +143,27 @@ $jdbc = "$env:USERPROFILE\.m2\repository\com\microsoft\sqlserver\mssql-jdbc\13.6
 java -cp "target/classes;$jdbc" pruebas/p53/PruebaCierreM1.java --demo
 ```
 
-Esperado (no ejecutado aún): TOTAL: 15/15 PRUEBAS DE CIERRE P53 SUPERADAS. Registrar salida real, commit y fecha; comprobar resultados antes de pasar a revisión.
+Resultado observado: **TOTAL: 15/15 PRUEBAS DE CIERRE P53 SUPERADAS**. Compilación de 29 archivos Java: BUILD SUCCESS, 1.898 s, 07/12/2026 19:07 hora Perú. [Registro transcrito de la captura](evidencias/2026-12-07/P53/RESULTADOS.md). No ejecutar otra vez para obtener el mismo resultado; se conservaron dos estudiantes ficticios. La captura PNG está conservada localmente y pendiente de adjunto directo/publicación binaria.
+ 
+| ID | Esperado | Observado | Estado |
+|---|---|---|---|
+| C01 | Autenticar administrador | Login SQL administrador | Aprobada |
+| C02 | Autenticar encargado | Login SQL encargado | Aprobada |
+| C03 | Rechazar contraseña incorrecta | Rechazada | Aprobada |
+| C04 | Rechazar cuenta inactiva | Rechazada | Aprobada |
+| C05 | Rechazar usuario vacío | Rechazado | Aprobada |
+| C06 | Rechazar contraseña vacía | Rechazada | Aprobada |
+| C07 | Administrador registra estudiante | P53A-85BE7150 registrado | Aprobada |
+| C08 | Administrador consulta persistencia | P53A-85BE7150 recuperado | Aprobada |
+| C09 | Administrador rechaza duplicado | Rechazado | Aprobada |
+| C10 | Encargado registra estudiante | P53E-85BE7150 registrado | Aprobada |
+| C11 | Encargado consulta persistencia | P53E-85BE7150 recuperado | Aprobada |
+| C12 | Encargado rechaza duplicado | Rechazado | Aprobada |
+| C13 | Rechazar registro vacío | Rechazado | Aprobada |
+| C14 | Buscar estudiante inexistente | Sin resultado | Aprobada |
+| C15 | Rechazar búsqueda vacía | Rechazada | Aprobada |
+ 
+Las 15 comprobaciones se registran por separado de las 66 históricas/de autorización. No se suman como casos funcionales únicos porque existen regresiones y coberturas solapadas.
 
 **Defectos y seguimiento:** no hay fallos abiertos reproducidos en los registros de estas 46 pruebas de autorización. La advertencia de nombre de módulo al compilar no impidió BUILD SUCCESS (26 archivos, salida comunicada el 06/12). No se declara ausencia de defectos en la versión integrada. La compatibilidad final de Estudiante.activo y configuración JDBC se coordina en [P33](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-43); cualquier defecto reproducible se registra en [P60](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-70) con pasos, versión, esperado, observado y evidencia. No se crean correcciones ficticias.
 
@@ -163,4 +183,4 @@ Esperado de las dos clases de permisos: TOTAL: 29 PRUEBAS SUPERADAS y TOTAL: 17 
 
 ## 7. Conclusión y estado de entrega
 
-La evidencia acredita 20 comprobaciones históricas de M1 y 46 de autorización común, con regresión P44. El cierre focalizado de servicios queda pendiente de ejecución y registro de salida. P53 permanece In Progress hasta comprobar los pendientes de su alcance y entregar evidencias; P55/P58 conservan la integración de préstamos. No se afirma nueva prueba de fallo de conexión ni de UI. Se entrega como insumo a P58, P60 y P72.
+La evidencia acredita 20 comprobaciones históricas de M1 y 46 de autorización común, con regresión P44. El cierre focalizado de servicios obtuvo 15/15 y se registra con evidencia de terminal. P53 queda entregada para revisión, pendiente de adjuntar la captura original y conformidad de otro integrante; P55/P58 conservan la integración de préstamos. No se afirma nueva prueba de fallo de conexión ni de UI. Se entrega como insumo a P58, P60 y P72.
