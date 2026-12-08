@@ -184,3 +184,7 @@ Esperado de las dos clases de permisos: TOTAL: 29 PRUEBAS SUPERADAS y TOTAL: 17 
 ## 7. Conclusión y estado de entrega
 
 La evidencia acredita 20 comprobaciones históricas de M1 y 46 de autorización común, con regresión P44. El cierre focalizado de servicios obtuvo 15/15 y se registra con evidencia de terminal. P53 queda entregada para revisión, con captura original publicada en GitHub, adjunto directo confirmado en Linear y pendiente de conformidad de otro integrante; P55/P58 conservan la integración de préstamos. No se afirma nueva prueba de fallo de conexión ni de UI. Se entrega como insumo a P58, P60 y P72.
+
+## 8. Seguimiento P60
+
+Ver [registro P60](P60_Registro_Defectos_M1.md): trazabilidad de hallazgos previos y regresión, sin defectos nuevos reproducidos al corte del 07/12. P58 pendiente; no se modifica el resultado histórico de P53 ni se declara cierre de P60.
