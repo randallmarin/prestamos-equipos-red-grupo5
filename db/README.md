@@ -296,25 +296,21 @@ La tabla dbo.Estudiante contiene:
 - nombres.
 - apellidos.
 
-El modelo Java Estudiante incluye el atributo activo.
+El modelo Java Estudiante conserva el atributo activo por compatibilidad con los demas modulos.
 
-Se reviso EstudianteDAO.java en feature/usuarios.
-Las consultas e inserciones utilizan los cuatro
-campos existentes en SQL Server.
+EstudianteDAO.java utiliza los cuatro campos existentes en SQL Server y asigna true al atributo activo de los estudiantes recuperados.
 
-Al recuperar un estudiante, el DAO asigna true
-al atributo activo del objeto Java.
+**Acuerdo M1 y M2 — 08/12/2026:**
 
-La implementacion actual de M1 es compatible
-con el esquema SQL existente.
+Se acuerda mantener el esquema SQL actual, considerando activos a todos los estudiantes recuperados de la base de datos.
 
-No se requiere modificar la tabla para el flujo
-actual de registro y consulta de estudiantes.
+El alcance del sistema contempla el registro y la consulta de estudiantes, pero no su desactivacion.
 
-Esta solucion no permite persistir estudiantes
-inactivos. Su aceptacion definitiva debe
-confirmarse entre M1 y M2.
+Por tanto, no se requiere agregar el campo activo a dbo.Estudiante ni modificar los scripts SQL.
 
+Esta decision mantiene la compatibilidad entre M1, M2 y los modulos que consultan estudiantes.
+
+El acuerdo sera incorporado al contrato comun de integracion P08.
 ### 14.2. Roles y permisos de la aplicacion
 
 Segun la matriz publicada el 06/12/2026:
@@ -452,7 +448,8 @@ del responsable de integracion.
 - [x] Validacion en GitHub Actions.
 - [x] Incorporacion de evidencias en Linear.
 - [x] Revision documental del contrato P08.
-- [ ] Conformidad definitiva de Estudiante.activo.
+- [x] Conformidad de Estudiante.activo acordada entre M1 y M2.
+- [ ] Actualizar el contrato comun P08 con el acuerdo.
 - [ ] Confirmacion de la convencion de fechas.
 - [ ] Integracion y pruebas de autorizacion por roles.
 - [ ] Revision y aprobacion final del equipo.
