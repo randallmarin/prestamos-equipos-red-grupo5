@@ -143,7 +143,7 @@ $jdbc = "$env:USERPROFILE\.m2\repository\com\microsoft\sqlserver\mssql-jdbc\13.6
 java -cp "target/classes;$jdbc" pruebas/p53/PruebaCierreM1.java --demo
 ```
 
-Resultado observado: **TOTAL: 15/15 PRUEBAS DE CIERRE P53 SUPERADAS**. Compilación de 29 archivos Java: BUILD SUCCESS, 1.898 s, 07/12/2026 19:07 hora Perú. [Registro transcrito de la captura](evidencias/2026-12-07/P53/RESULTADOS.md). No ejecutar otra vez para obtener el mismo resultado; se conservaron dos estudiantes ficticios. [Captura PNG original publicada](evidencias/2026-12-07/P53/P53_01_cierre_M1_15_de_15.png); adjunto directo en Linear pendiente de confirmar.
+Resultado observado: **TOTAL: 15/15 PRUEBAS DE CIERRE P53 SUPERADAS**. Compilación de 29 archivos Java: BUILD SUCCESS, 1.898 s, 07/12/2026 19:07 hora Perú. [Registro transcrito de la captura](evidencias/2026-12-07/P53/RESULTADOS.md). No ejecutar otra vez para obtener el mismo resultado; se conservaron dos estudiantes ficticios. [Captura PNG original publicada](evidencias/2026-12-07/P53/P53_01_cierre_M1_15_de_15.png); adjunto directo confirmado en [Linear](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-63).
  
 | ID | Esperado | Observado | Estado |
 |---|---|---|---|
@@ -183,4 +183,4 @@ Esperado de las dos clases de permisos: TOTAL: 29 PRUEBAS SUPERADAS y TOTAL: 17 
 
 ## 7. Conclusión y estado de entrega
 
-La evidencia acredita 20 comprobaciones históricas de M1 y 46 de autorización común, con regresión P44. El cierre focalizado de servicios obtuvo 15/15 y se registra con evidencia de terminal. P53 queda entregada para revisión, con captura original publicada en GitHub, pendiente de confirmar su adjunto directo en Linear y conformidad de otro integrante; P55/P58 conservan la integración de préstamos. No se afirma nueva prueba de fallo de conexión ni de UI. Se entrega como insumo a P58, P60 y P72.
+La evidencia acredita 20 comprobaciones históricas de M1 y 46 de autorización común, con regresión P44. El cierre focalizado de servicios obtuvo 15/15 y se registra con evidencia de terminal. P53 queda entregada para revisión, con captura original publicada en GitHub, adjunto directo confirmado en Linear y pendiente de conformidad de otro integrante; P55/P58 conservan la integración de préstamos. No se afirma nueva prueba de fallo de conexión ni de UI. Se entrega como insumo a P58, P60 y P72.
