@@ -1,11 +1,11 @@
 # P60 / ING-70 — Registro de defectos y regresión de M1
 
-Fecha de corte: 07/12/2026 (Perú). Responsable: Randall Marin. Estado: avance en curso, pendiente P58 y revisión.
+Fecha de corte: 07/12/2026 (Perú). Responsable: Randall Marin. Estado: regresión focalizada ejecutada; pendiente evidencias, P33, P58 y revisión.
 Rama de trabajo: integration/p44-m1-m2, [PR #9](https://github.com/randallmarin/prestamos-equipos-red-grupo5/pull/9). No se fusiona main.
 
 ## 1. Criterio de aceptación
 
-Reproducir defectos de acceso, estudiantes y navegación detectados en P53/P58, corregirlos y repetir caso original y regresión. Si no hay defectos reproducibles, documentar verificación sin inventar correcciones. Conservar evidencia antes/después cuando exista. P53 está In Review y P58 está Todo al corte; no se declara cierre final.
+Reproducir defectos de acceso, estudiantes y navegación detectados en P53/P58, corregirlos y repetir caso original y regresión. Si no hay defectos reproducibles, documentar verificación sin inventar correcciones. Conservar evidencia antes/después cuando exista. P53 está Done y P58 está Todo al corte; no se declara cierre final.
 
 ## 2. Registro de hallazgos y comprobaciones previas
 
@@ -34,9 +34,9 @@ Se revisaron ServicioAutenticacion, LoginController, ServicioEstudiantes, Estudi
 
 | ID | Caso | Esperado | Observado |
 |---|---|---|---|
-| P60-R01 | En rama P44, login admin_demo, abrir Usuarios y estudiantes, esperar carga y pulsar Inicio | Menú visible sin error | Pendiente de ejecución UI focalizada en P44 |
-| P60-R02 | Abrir Inventario, pulsar Inicio y cerrar sesión | Regresar al inicio y luego al login | Pendiente de ejecución UI focalizada en P44 |
-| P60-R03 | Login encargado_demo, abrir Estudiantes y volver a Inicio; cerrar sesión | Consulta autorizada y retorno correcto | Pendiente de ejecución UI focalizada en P44 |
+| P60-R01 | En rama P44, login admin_demo, abrir Usuarios y estudiantes, esperar carga y pulsar Inicio | Menú visible sin error | Aprobada en navegación: seis estudiantes, rechazo de DEMO001 duplicado y regreso a Inicio (capturas 02–03) |
+| P60-R02 | Abrir Inventario, pulsar Inicio y cerrar sesión | Regresar al inicio y luego al login | Inventario de ocho equipos (dos disponibles) y regreso a Inicio acreditados (04–05); cierre intermedio inferido por cambio de cuenta en secuencia guiada, sin captura propia |
+| P60-R03 | Login encargado_demo, abrir Estudiantes y volver a Inicio; cerrar sesión | Consulta autorizada y retorno correcto | Seis estudiantes, regreso a Inicio y retorno al login final acreditados (06–08); rol según secuencia guiada |
 | P60-R04 | P58: navegación y sesión M1 en versión candidata completa; verificar uso de estudiante por préstamo | Flujo integrado sin error; registrar defectos si aparecen | Bloqueada por P58 (Apaza) |
 | P60-R05 | Confirmar decisión Estudiante.activo con Velarde | Contrato Java/SQL consistente y acordado | Pendiente P08/P33 |
 
@@ -44,4 +44,4 @@ Para R01–R03 basta iniciar JavaFX en la versión P44 con base demo configurada
 
 ## 5. Entrega parcial
 
-P60 permanece In Progress. El código de M1 y resultados previos están disponibles en GitHub; el acceso de cada uno de los cinco integrantes no se ha comprobado individualmente. Falta completar regresión focalizada, adjuntar captura de P60, conformidad de P53, observación P33 y resultados de P58 para emitir entrega a P67. 
+P60 permanece In Progress. El código de M1 y resultados previos están disponibles en GitHub; el acceso de cada uno de los cinco integrantes no se ha comprobado individualmente. Regresión focalizada R01–R03 ejecutada por Randall el 07/12/2026, rama P44, commit 052a756cfa387210e1cfa4411cf631601983ae8f. Compilación de 29 archivos y arranque sin error visible; ninguna corrección nueva necesaria. P53 ya cuenta con conformidad y cierre. Queda publicar las nueve capturas preparadas (ZIP local; carga directa fallida), confirmar P33 y ejecutar P58 para entregar a P67. No se afirma invalidación interna de sesión mediante una captura de login ni se repiten pruebas de autorización SQL. 
