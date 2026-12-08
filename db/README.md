@@ -328,20 +328,22 @@ El modelo Java Estudiante conserva el atributo activo por compatibilidad con los
 
 EstudianteDAO.java utiliza los cuatro campos existentes en SQL Server y asigna true al atributo activo de los estudiantes recuperados.
 
-**Acuerdo M1 y M2 — 08/12/2026:**
+**Acuerdo definitivo M1 y M2 - 08/12/2026:**
 
-Se acuerda mantener el esquema SQL actual, considerando activos a todos los estudiantes recuperados de la base de datos.
+Se mantiene el esquema SQL actual, considerando activos a todos los estudiantes recuperados de la base de datos.
 
-El alcance del sistema contempla el registro y la consulta de estudiantes, pero no su desactivacion.
+El alcance contempla el registro y la consulta de estudiantes, pero no su desactivacion.
 
-Por tanto, no se requiere agregar el campo activo a dbo.Estudiante ni modificar los scripts SQL.
+No se requiere agregar el campo activo a dbo.Estudiante ni modificar los scripts SQL.
 
-Esta decision mantiene la compatibilidad entre M1, M2 y los modulos que consultan estudiantes.
+El acuerdo fue incorporado por Randall al contrato comun P08 el 08/12/2026 mediante el commit f9f82fc.
 
-El acuerdo sera incorporado al contrato comun de integracion P08.
+Contrato actualizado:
+
+https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/f9f82fc/docs/contratos.md
 ### 14.2. Roles y permisos de la aplicacion
 
-Segun la matriz publicada el 06/12/2026:
+Segun la matriz de permisos acordada:
 
 | Operacion M2 | ADMINISTRADOR | ENCARGADO |
 |---|---|---|
@@ -361,36 +363,49 @@ Permisos correspondientes a M2:
 - CONSULTAR_INVENTARIO.
 - MODIFICAR_INVENTARIO.
 
-La autorizacion definitiva debe verificarse
-en el servicio mediante exigirUsuarioVigente,
-utilizando la misma conexion de la operacion.
+La autorizacion se verifica en el servicio mediante exigirUsuarioVigente, utilizando la misma conexion de la operacion.
 
-No es suficiente deshabilitar los botones.
+No es suficiente deshabilitar los botones de la interfaz.
 
-Su incorporacion y pruebas con ambos roles
-quedan pendientes de la integracion P44
-y las pruebas posteriores de inventario.
+La integracion M1 y M2 realizada en P44 acredito la autorizacion mediante ambos roles, incluyendo las consultas y restricciones de escritura del inventario.
 
+Esta validacion corresponde a la rama de integracion integration/p44-m1-m2.
+
+Evidencia de P44:
+
+https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/integration/p44-m1-m2/docs/P44_Integracion_M1_M2.md
+
+Quedan pendientes las pruebas de integracion completa con M3, M4 y M5 sobre la version candidata definitiva.
 ### 14.3. Convencion de fechas
 
-El esquema SQL utiliza:
+**Acuerdo confirmado el 08/12/2026.**
 
-- DATETIME2(0).
-- SYSDATETIME() para determinar vencimientos.
-- Restricciones de coherencia cronologica.
+Los responsables de M1, M2, M3 y M4 confirmaron la siguiente convencion:
 
-Las fechas previstas y de devolucion no pueden
-ser anteriores a la fecha del prestamo.
+- SQL Server: DATETIME2(0).
+- Java: LocalDateTime.
+- Referencia horaria: hora local del servidor.
+- Inicio del dia seleccionado: 00:00:00.
+- Limite de la fecha prevista de devolucion: 23:59:59.
+- Fecha de devolucion: fecha y hora efectiva de la operacion.
 
-La convencion propuesta es la hora local
-del servidor, utilizando LocalDateTime en Java.
+La fecha prevista no puede ser anterior a la fecha del prestamo.
 
-La conversion de LocalDate a LocalDateTime
-en M4 debe coordinarse con M3 y M4.
+La fecha y hora efectiva de devolucion no puede ser anterior al prestamo ni posterior al momento actual.
 
-La convencion definitiva queda pendiente
-de conformidad entre los responsables.
+El esquema SQL utiliza SYSDATETIME() para determinar vencimientos y mantiene las restricciones de coherencia cronologica existentes.
 
+Diego, responsable de M3, y Apaza, responsable de M4, confirmaron su conformidad con esta convencion.
+
+Randall incorporo el acuerdo al contrato P08 mediante el commit f9f82fc.
+
+Referencia:
+
+https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/f9f82fc/docs/contratos.md
+
+No se requieren modificaciones del esquema SQL para adoptar este acuerdo.
+
+La implementacion y verificacion integral de estas reglas se comprobara en los modulos correspondientes.
 ### 14.4. Documentos de referencia
 
 - docs/contratos.md en feature/usuarios.
@@ -476,11 +491,20 @@ del responsable de integracion.
 - [x] Validacion en GitHub Actions.
 - [x] Incorporacion de evidencias en Linear.
 - [x] Revision documental del contrato P08.
-- [x] Conformidad de Estudiante.activo acordada entre M1 y M2.
-- [ ] Actualizar el contrato comun P08 con el acuerdo.
-- [ ] Confirmacion de la convencion de fechas.
-- [ ] Integracion y pruebas de autorizacion por roles.
-- [ ] Revision y aprobacion final del equipo.
+- [x] Conformidad de Estudiante.activo entre M1 y M2.
+- [x] Actualizacion del contrato P08 mediante f9f82fc.
+- [x] Confirmacion de la convencion de fechas con M3 y M4.
+- [x] Integracion y autorizacion M1/M2 validada en P44.
+- [x] Adaptacion de PruebaConexion.java a ConexionBD.
+- [x] Validacion de la conexion JDBC compartida.
+- [ ] Pruebas de integracion completa M3-M5.
+- [ ] Revision y aprobacion documental final de P33.
+
+Los acuerdos tecnicos de P08 se encuentran documentados y confirmados.
+
+Las pruebas pendientes de integracion completa corresponden a las actividades posteriores del proyecto.
+
+No se realizaron modificaciones del esquema SQL para incorporar estos acuerdos.
 
 ## 18. Conclusion
 
