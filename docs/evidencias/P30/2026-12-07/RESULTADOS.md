@@ -1,7 +1,7 @@
 # P30 / ING-40 — Verificación complementaria NAV-12 a NAV-16
 
 Fecha: 07/12/2026, aproximadamente 19:22 (Perú).
-Entorno: prototipo JavaFX de P30 en carpeta de trabajo independiente Grupo5-P30. Referencia remota consultada: ce2276c3f7d27da713758f9a245d37d65d4f6e03 (PR #7). Falta confirmar hash local de ejecución mediante git rev-parse HEAD; no se infiere como probado solo por conocer el remoto.
+Entorno: prototipo JavaFX de P30 en carpeta de trabajo independiente Grupo5-P30. Commit local confirmado por la salida de git rev-parse HEAD en Grupo5-P30: ce2276c3f7d27da713758f9a245d37d65d4f6e03 (PR #7).
 
 ## Resultado observado por el responsable
 
