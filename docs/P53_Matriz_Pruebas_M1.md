@@ -188,3 +188,7 @@ La evidencia acredita 20 comprobaciones históricas de M1 y 46 de autorización 
 ## 8. Seguimiento P60
 
 Ver [registro P60](P60_Registro_Defectos_M1.md): trazabilidad de hallazgos previos y regresión, sin defectos nuevos reproducidos al corte del 07/12. P58 pendiente; no se modifica el resultado histórico de P53 ni se declara cierre de P60.
+
+### Actualización P60 — 07/12/2026
+
+P53 fue cerrada en Linear tras la conformidad de Apaza. Regresión focalizada de interfaz en P44, commit `052a756cfa387210e1cfa4411cf631601983ae8f`: carga de estudiantes y regreso a Inicio con ambos roles según secuencia guiada; inventario con ocho equipos (dos disponibles), rechazo de estudiante duplicado y retorno final al login. No se detectaron errores nuevos visibles. No sumar a los casos históricos ni afirmar nueva ejecución de las pruebas SQL. [Registro P60](P60_Registro_Defectos_M1.md). Capturas preparadas para publicación; P58 y acuerdo P33 pendientes.
