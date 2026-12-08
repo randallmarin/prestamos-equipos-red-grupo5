@@ -38,7 +38,7 @@ Base M1: [de2c1c8](https://github.com/randallmarin/prestamos-equipos-red-grupo5/
 | Pendiente | Backup definitivo con datos ficticios, versión, ruta/enlace y SHA-256 | Velarde — [P68](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-78) |
 | Pendiente | Restauración independiente, conexión y pruebas del candidato | Apaza — [P69](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-79) |
 | Parcial | README completo para candidato: confirmar versiones exactas, ruta real del backup y comandos finales | Randall — P70 |
-| Pendiente | Auditoría de secretos de todos los refs e historial, incluyendo datos de prueba, documentos, capturas, backup y artefactos | Randall + responsables |
+| Parcial | Auditoría preliminar de nueve ramas y 13 diffs; falta escaneo integral de todos los refs e historial, documentos, capturas, backup y artefactos | Randall + responsables |
 | Pendiente | Clon limpio en otro equipo, compilación, ejecución y acceso a documentación/backup desde otra cuenta | Randall + equipo |
 | Pendiente | Verificar contribuciones reales, historial y estado de PR; coordinar fusión sin sobrescribir trabajo de otros módulos | Randall + equipo |
 | Pendiente | Identificar commit/tag final y verificar descarga sin sesión o desde otra cuenta; no etiquetar antes de P67–P69 | Randall |
@@ -85,3 +85,7 @@ No se declara P70 Done: el README y este checklist permiten adelantar trabajo, p
 ## 5. Avance del 08/12/2026
 
 Versiones locales verificadas mediante java -version, Maven Wrapper, About de IntelliJ y consulta SERVERPROPERTY en SSMS. Windows 10 amd64 según Maven. Visual Paradigm CE 18.1 build 20261201 según [P25](evidencias/2026-12-07/P25/RESULTADOS.md). Ver [README actualizado](../README.md). Cuatro recortes de capturas preparados para publicación sin rutas locales ni nombre de equipo. No se certifica candidato ni restauración. Un backup generado en SQL Server 2025 no se restaura directamente en 2022; confirmar motor de origen y destino en P68/P69.
+
+## 6. Auditoría preliminar — 08/12/2026
+
+[Informe de alcance y hallazgos](https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/2ca5d559401dbab2ab6de6ea72d65a048e12bb99/docs/P70_Auditoria_Seguridad.md). Nueve árboles, 127 SHA de metadatos, 13 diffs focalizados y 18 versiones de archivos consultadas. No se identificaron credenciales reales confirmadas en la muestra; quedan pendientes el escaneo integral (clon bloqueado por DNS), revisión de binarios, protección uniforme de configuración y revisión de evidencias con identificadores locales. No se declara ausencia de secretos ni aceptación final.
