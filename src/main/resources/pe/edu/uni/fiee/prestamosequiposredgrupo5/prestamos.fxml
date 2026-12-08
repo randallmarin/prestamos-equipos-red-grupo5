@@ -5,7 +5,7 @@
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.uni.fiee.prestamosequiposredgrupo5.PrestamoController" spacing="12" style="-fx-background-color: #f4f7fa; -fx-font-size: 14px;">
 <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
 <Label text="M3 | Gestión de préstamos" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #17324f;"/>
-<Label text="Datos ficticios · UNI-FIEE · Grupo 5"/>
+<Label text="Conectado a SQL Server · UNI-FIEE · Grupo 5"/>
 <Separator/>
 <Label text="Código universitario"/>
 <HBox spacing="10"><TextField fx:id="codigoAlumno" promptText="20231234A" HBox.hgrow="ALWAYS"/><Button text="Buscar estudiante" onAction="#buscarAlumno"/></HBox>
