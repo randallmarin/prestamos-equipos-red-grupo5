@@ -36,3 +36,13 @@ Diffs inspeccionados: 0724460, b7a57b0, c6fb51e, b701c54, 17ecf28, 2b10aa7, a08c
 
 ## Cierre pendiente
 Realizar clon completo de todas las ramas y tags en equipo autorizado, ejecutar escáner de secretos sobre historial completo con salidas redactadas, revisar resultados y binarios/capturas/artefactos; verificar paquete final y backup. Si se confirma credencial real expuesta, revocar/rotar primero y coordinar saneamiento de historial; no copiar valores en Linear. No modificar main, no cambiar visibilidad y no reescribir historial sin acuerdo. Esta auditoría no autoriza publicación final P70.
+
+## 8. Escaneo automatizado local — 08/12/2026, 00:19 (Perú)
+
+Ejecutado por Randall en Windows, Git 2.45.1.windows.1 y Gitleaks 8.30.1 (instalado mediante WinGet). Se actualizó correctamente origin mediante `git fetch origin "+refs/heads/*:refs/remotes/origin/*" --tags` (rama remota de integración en 2c1cacb). Se ejecutó:
+
+```powershell
+gitleaks git . --log-opts="--all" --redact=100 --report-format=json --report-path="$env:TEMP\P70_gitleaks.json"
+```
+
+Resultado observado en captura: **107 commits escaneados**, aproximadamente 611117 bytes (611.12 KB), 2.76 s, **no leaks found**. No se muestran ni se publican valores de secretos; el JSON se mantiene local y no fue inspeccionado. Evidencia gráfica recortada preparada, pendiente publicación. El resultado sustituye la limitación anterior de no haber ejecutado el escáner, pero no certifica ausencia absoluta de secretos. El conteo de Gitleaks (107) difiere de los 127 SHA de metadatos anteriores; verificar refs y si el repositorio es superficial, y distinguir commits con diffs procesados de commits enumerados. No se afirma cobertura de todos los objetos ni binarios. Pendientes revisión de capturas/artefactos/backup, protección uniforme y escaneo del candidato final.
