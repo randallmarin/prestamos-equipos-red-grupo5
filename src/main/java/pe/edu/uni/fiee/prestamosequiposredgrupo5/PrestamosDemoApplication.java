@@ -41,8 +41,8 @@ public class PrestamosDemoApplication extends Application {
 
         stage.show();
     }
-
-     while (true) {
+    private boolean iniciarSesion() {
+        while (true) {
 
             Dialog<ButtonType> dialog = new Dialog<>();
 
