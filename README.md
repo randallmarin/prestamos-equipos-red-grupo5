@@ -25,13 +25,14 @@ Administrador y encargado pueden iniciar sesión, registrar y consultar estudian
 | Componente | Versión / evidencia |
 |---|---|
 | Sistema de desarrollo y prueba de M1 | Windows |
-| JDK | 21 (Microsoft OpenJDK, ruta local documentada en la prueba; comprobar `java -version`) |
-| IntelliJ IDEA | Usado para desarrollo; edición y número exacto de versión pendientes de registrar desde Help > About. No requerido para ejecutar el JAR. |
+| JDK | Microsoft OpenJDK 21.0.12.1 LTS (build 21.0.12.1+1-LTS), verificado localmente; requisito JDK 21 |
+| IntelliJ IDEA | 2025.3.6.1, build IU-253.33813.55 (About, entorno local). No requerido para ejecutar el JAR. |
 | JavaFX | 21.0.6 (pom.xml) |
-| Maven | 3.8.5 mediante Maven Wrapper; wrapper 3.3.2 |
+| Maven | Apache Maven 3.8.5 verificado con Maven Wrapper; wrapper 3.3.2 |
 | SQL Server JDBC | 13.6.2.jre11 |
-| SQL Server | 2025 según registro local M1 del 05/12; 2022 Developer según documentación M2. Pendiente registrar edición/build del candidato y comprobar compatibilidad del backup. |
-| Visual Paradigm | Community Edition, archivos editables VPP; versión exacta pendiente de consolidación P65. |
+| SQL Server | Entorno local M1: 2025, 17.0.1155.3, RTM, Standard Developer Edition (64-bit), verificado por SERVERPROPERTY. M2 declaró 2022 Developer; origen y destino del backup final pendientes de P68/P69. |
+| Visual Paradigm | Community Edition 18.1, build 20261201, comprobado localmente en [P25](docs/evidencias/2026-12-07/P25/RESULTADOS.md); consolidación P65 pendiente. |
+| Sistema operativo de prueba | Windows 10 amd64 (salida Maven) |
 
 ## Estructura actual de feature/usuarios
 
