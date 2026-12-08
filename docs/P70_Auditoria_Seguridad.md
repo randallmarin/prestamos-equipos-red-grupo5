@@ -1,0 +1,38 @@
+# P70 / ING-80 — Auditoría preliminar de seguridad del repositorio
+
+Fecha: 08/12/2026 (Perú). Responsable: Randall Marin. Estado: revisión parcial; no certificación de ausencia de secretos. Repositorio público, rama principal main. Base inspeccionada antes de este informe: cd4839e.
+
+## Alcance y método
+- Se consultaron los árboles recursivos de nueve ramas, sin truncamiento; 246 objetos de archivo distintos por SHA: 141 textuales y 105 binarios (PNG/JPG/VPP/DOCX). Los conteos por rama incluyen archivos compartidos.
+- Se consultaron los listados de commits de las nueve ramas (hasta 100 por rama): 127 SHA distintos en las respuestas. Se revisaron metadatos y se seleccionaron 13 diffs de cambios vinculados a configuración, autenticación, JDBC, SQL y empaquetado. No se escanearon todos los diffs ni todos los objetos.
+- Se inspeccionaron 16 versiones de archivos de configuración, scripts SQL, conexión Java y documentación, más los dos workflows de la rama de préstamos. Se buscaron patrones de tokens conocidos, claves privadas y asignaciones de contraseñas; se revisó el contexto de las coincidencias sin publicar valores.
+- Historial de la ruta exacta db/conexion.properties: consulta por cada una de las nueve ramas, cero commits devueltos. La consulta de releases devolvió cero elementos. La consulta de tags no estuvo disponible.
+- El clon Git completo falló por resolución DNS del entorno de revisión; no se ejecutó Gitleaks ni un escáner integral. El acceso mediante GitHub sí funcionó. No se certifica historial de refs eliminados, objetos inaccesibles, PR, artefactos de CI, binarios ni descarga individual por los integrantes.
+
+| Rama | Commit | Archivos | Entradas de historial devueltas |
+|---|---|---:|---:|
+| feature/devoluciones | ab7c6f6 | 36 | 28 |
+| feature/equipos | 02d24dc | 40 | 32 |
+| feature/prestamos | f991ca7 | 141 | 78 |
+| feature/prestamos-1 | 6802b86 | 16 | 8 |
+| feature/reportes | 8c2e826 | 22 | 13 |
+| feature/usuarios | 66598c1 | 90 | 29 |
+| integration/p30-menu-principal | f99e111 | 90 | 71 |
+| integration/p44-m1-m2 | cd4839e | 149 | 79 |
+| main | d4f40d0 | 16 | 9 |
+
+Diffs inspeccionados: 0724460, b7a57b0, c6fb51e, b701c54, 17ecf28, 2b10aa7, a08cdbf, 46f4733, 1c229a8, f991ca7, 9e5fd22, 15df7e0, 6f23663.
+
+## Hallazgos y acciones
+| ID | Resultado | Acción |
+|---|---|---|
+| S01 | No se hallaron credenciales reales confirmadas ni patrones de tokens o claves privadas en el subconjunto inspeccionado. | Completar escaneo integral antes de cierre. |
+| S02 | No aparecen db/conexion.properties, .env, .bak, claves privadas por extensión ni JAR/ZIP en los nueve árboles actuales. El historial consultado de la ruta JDBC exacta devuelve cero commits. | Verificar otras rutas y todo el historial; la ausencia de un nombre no garantiza ausencia de secretos. |
+| S03 | Las plantillas JDBC consultadas contienen marcadores de sustitución; ConexionBD lee configuración externa. Scripts demo contienen cuentas ficticias y hashes; no usar esas cuentas en datos reales ni en servidores públicos. | Mantener configuración privada y limitar entorno demo. |
+| S04 | En validacion-fxml.yml las coincidencias de CREATE LOGIN y db.password en f991ca7 corresponden a variables con contraseñas aleatorias de CI; SQL Server corre en contenedor de prueba ligado a localhost. | Revisar registros/artefactos de CI por exposición accidental; no se inspeccionaron. |
+| S05 | Dos variantes de .gitignore protegen /db/conexion.properties; la variante observada en feature/devoluciones no incluye esa regla. No todas las ramas tienen protección preventiva uniforme. | Consolidar reglas de exclusión de configuración privada, .env, claves y backups no autorizados antes de integrar; no ignorar plantillas ni evidencia legítima. |
+| S06 | En capturas P25 y P60 facilitadas para la entrega se aprecian nombres de usuario o rutas de entorno local. No constituyen contraseñas, pero son datos identificativos evitables en repositorio público. | Minimizar/recortar futuras evidencias; evaluar con el equipo sustitución de capturas existentes. La eliminación de una versión actual no elimina el historial. No se han revisado exhaustivamente los 105 binarios. |
+| S07 | No se halló .bak final en árboles actuales; no se ha inspeccionado el backup P68/P69 ni la distribución candidata P66. | Validar datos ficticios, ausencia de credenciales, checksum, restauración y paquete limpio. |
+
+## Cierre pendiente
+Realizar clon completo de todas las ramas y tags en equipo autorizado, ejecutar escáner de secretos sobre historial completo con salidas redactadas, revisar resultados y binarios/capturas/artefactos; verificar paquete final y backup. Si se confirma credencial real expuesta, revocar/rotar primero y coordinar saneamiento de historial; no copiar valores en Linear. No modificar main, no cambiar visibilidad y no reescribir historial sin acuerdo. Esta auditoría no autoriza publicación final P70.
