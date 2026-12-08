@@ -50,3 +50,15 @@ Resultado observado en captura: **107 commits escaneados**, aproximadamente 6111
 ## 9. Verificación de referencias y publicación de evidencia — 08/12/2026, 00:22 (Perú)
 
 En la captura de terminal posterior al escaneo y a la publicación de documentación se observa `git rev-list --all --count` = 132, `git rev-parse --is-shallow-repository` = false y nueve ramas remotas (sin contar origin/HEAD, que es una referencia simbólica). HEAD local/remoto verificado: `f465b02c1b27e1ca91a569cd04cedd2f167f9540`. [Captura del resultado Gitleaks](https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/f465b02c1b27e1ca91a569cd04cedd2f167f9540/docs/evidencias/2026-12-08/P70/P70_gitleaks_resultado.png) publicada en GitHub y adjunta en Linear ING-80. El conteo de 132 corresponde a un momento posterior al escaneo de 107 commits; la diferencia exacta no está conciliada (posibles merges y nuevos commits). No afirmar cobertura idéntica de ambos conteos. No se requiere repetir las pruebas ahora; se conserva el resultado de cero hallazgos del escaneo efectuado y se programa una nueva revisión del candidato cuando esté disponible. Pendientes binarios, backup, reglas uniformes de exclusión y revisión final. El VPP local modificado no se incluyó en la publicación de evidencia.
+
+## 10. Proteccion preventiva de archivos - 08/12/2026
+
+- Actualice las reglas de .gitignore en integration/p44-m1-m2.
+- Archivos privados protegidos: 5/5 comprobaciones.
+- Rutas de entregables permitidas: 7/7 comprobaciones.
+- Total: 12/12 comprobaciones satisfactorias.
+- No se detectaron archivos rastreados afectados.
+- No modifique Java, SQL ni diagramas.
+- Pendiente incorporar las reglas a la integracion final.
+
+Evidencia: docs/evidencias/2026-12-08/P70/P70_proteccion_gitignore.png
