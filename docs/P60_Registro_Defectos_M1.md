@@ -1,6 +1,6 @@
 # P60 / ING-70 — Registro de defectos y regresión de M1
 
-Fecha de corte: 07/12/2026 (Perú). Responsable: Randall Marin. Estado: regresión focalizada ejecutada; pendiente evidencias, P33, P58 y revisión.
+Fecha de corte: 07/12/2026 (Perú). Responsable: Randall Marin. Estado: regresión focalizada ejecutada y evidencias publicadas; pendiente P33, P58 y revisión.
 Rama de trabajo: integration/p44-m1-m2, [PR #9](https://github.com/randallmarin/prestamos-equipos-red-grupo5/pull/9). No se fusiona main.
 
 ## 1. Criterio de aceptación
@@ -44,4 +44,4 @@ Para R01–R03 basta iniciar JavaFX en la versión P44 con base demo configurada
 
 ## 5. Entrega parcial
 
-P60 permanece In Progress. El código de M1 y resultados previos están disponibles en GitHub; el acceso de cada uno de los cinco integrantes no se ha comprobado individualmente. Regresión focalizada R01–R03 ejecutada por Randall el 07/12/2026, rama P44, commit 052a756cfa387210e1cfa4411cf631601983ae8f. Compilación de 29 archivos y arranque sin error visible; ninguna corrección nueva necesaria. P53 ya cuenta con conformidad y cierre. Queda publicar las nueve capturas preparadas (ZIP local; carga directa fallida), confirmar P33 y ejecutar P58 para entregar a P67. No se afirma invalidación interna de sesión mediante una captura de login ni se repiten pruebas de autorización SQL. 
+P60 permanece In Progress. El código de M1 y resultados previos están disponibles en GitHub; el acceso de cada uno de los cinco integrantes no se ha comprobado individualmente. Regresión focalizada R01–R03 ejecutada por Randall el 07/12/2026, rama P44, commit 052a756cfa387210e1cfa4411cf631601983ae8f. Compilación de 29 archivos y arranque sin error visible; ninguna corrección nueva necesaria. P53 ya cuenta con conformidad y cierre. Las nueve capturas PNG y RESULTADOS.md se publicaron en el commit [41b21dc](https://github.com/randallmarin/prestamos-equipos-red-grupo5/commit/41b21dc5299146c41135178780d39656253ccc94). Ver [carpeta de evidencias](evidencias/2026-12-07/P60/) y [resultados](evidencias/2026-12-07/P60/RESULTADOS.md). Queda adjuntar evidencia directa en Linear, confirmar P33 y ejecutar P58 para entregar a P67. No se afirma invalidación interna de sesión mediante una captura de login ni se repiten pruebas de autorización SQL. 
