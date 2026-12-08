@@ -1,0 +1,7 @@
+# Configuracion JDBC de ejemplo - Grupo 5
+# No utilizar credenciales reales en este archivo.
+
+db.driver=com.microsoft.sqlserver.jdbc.SQLServerDriver
+db.url=jdbc:sqlserver://localhost:1433;databaseName=PrestamosEquiposRed;encrypt=true;trustServerCertificate=false
+db.user=TU_USUARIO
+db.password=TU_CONTRASENA
