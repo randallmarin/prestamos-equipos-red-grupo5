@@ -1,0 +1,11 @@
+# Grupo 5 - CIB02 - Configuracion JDBC de ejemplo
+# No incluir credenciales reales en GitHub.
+
+db.driver=com.microsoft.sqlserver.jdbc.SQLServerDriver
+db.url=jdbc:sqlserver://127.0.0.1:1433;databaseName=PrestamosEquiposRed;encrypt=true;trustServerCertificate=false
+db.user=TU_USUARIO
+db.password=TU_CONTRASENA
+
+# Para pruebas exclusivamente locales con certificado
+# autofirmado, se puede utilizar trustServerCertificate=true.
+# En produccion debe mantenerse la validacion del certificado.
