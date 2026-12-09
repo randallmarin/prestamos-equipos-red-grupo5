@@ -112,10 +112,10 @@
 
         <VBox spacing="8" HBox.hgrow="ALWAYS">
 
-            <Label text="Fecha real de devolución"/>
+            <Label text="Fecha actual (hora del servidor)"/>
 
             <DatePicker fx:id="dpFechaDevolucion"
-                        promptText="Seleccione la fecha"
+                        promptText="Fecha actual"
                         maxWidth="Infinity"/>
 
         </VBox>

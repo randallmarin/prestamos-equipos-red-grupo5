@@ -46,14 +46,13 @@ public final class DevolucionJdbcService {
         };
     }
     public static LocalDateTime resolverFecha(LocalDate dia,LocalDateTime inicio,LocalDateTime ahora){
-        if(dia==null||dia.isBefore(inicio.toLocalDate())||dia.isAfter(ahora.toLocalDate()))
-            throw new IllegalArgumentException("Fecha de devolucion fuera del intervalo permitido.");
-        // DatePicker: hoy = hora real del servidor; fecha pasada = inicio del dia,
-        // ajustado a la hora del prestamo cuando corresponde al mismo dia.
-        LocalDateTime fecha=dia.equals(ahora.toLocalDate())?ahora.withNano(0):dia.atStartOfDay();
-        if(fecha.isBefore(inicio)&&dia.equals(inicio.toLocalDate())) fecha=inicio;
-        if(fecha.isBefore(inicio)||fecha.isAfter(ahora))
-            throw new IllegalArgumentException("Hora de devolucion invalida.");
+        // P08: el cierre registra el momento efectivo del servidor, no una hora inventada.
+        // El formulario actual no captura hora historica: se rechaza otro dia.
+        if(dia==null||!dia.equals(ahora.toLocalDate()))
+            throw new IllegalArgumentException("La devolucion debe registrarse en la fecha actual del servidor; no se admiten fechas historicas ni futuras.");
+        LocalDateTime fecha=ahora.withNano(0);
+        if(fecha.isBefore(inicio))
+            throw new IllegalArgumentException("La hora efectiva del servidor es anterior al prestamo.");
         return fecha;
     }
     public DevolucionDAO.Retorno registrarDevolucion(int id,LocalDate dia,String estado,String observaciones) throws SQLException {

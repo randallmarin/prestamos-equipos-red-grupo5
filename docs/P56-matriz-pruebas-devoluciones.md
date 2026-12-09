@@ -22,7 +22,7 @@ Alcance: pruebas individuales M4 y flujo M3–M4–M2; no certifica integración
 - Consulta de contraste: SELECT p.id_prestamo,p.situacion,p.fecha_devolucion,p.condicion_retorno,p.id_usuario_devolucion,e.estado_fisico,e.disponible FROM dbo.vw_SituacionPrestamos p JOIN dbo.vw_DisponibilidadEquipos e ON e.id_equipo=p.id_equipo WHERE p.id_prestamo IN (1,2,6,7);
 
 ## Validaciones puras complementarias
-9/9 reportadas en e23cd12: fecha actual, misma fecha de préstamo, día pasado intermedio, rechazo anterior y futuro, normalización de tres condiciones y rechazo inválido. No son pruebas SQL. La interpretación de hora histórica sigue pendiente de definición de contrato; no afirmar que se validó la hora efectiva histórica.
+9/9 reportadas en e23cd12: fecha actual, misma fecha de préstamo, día pasado intermedio, rechazo anterior y futuro, normalización de tres condiciones y rechazo inválido. No son pruebas SQL. Estas nueve comprobaciones corresponden a la versión anterior; la política propuesta del ajuste P08 rechaza fechas históricas y futuras y registra el reloj SQL. La regresión focalizada nueva está pendiente de ejecución.
 
 ## Trazabilidad y reproducción
 - [P05](https://linear.app/cib02-prestamos-equipos-g5/issue/ING-20): escenarios iniciales; se consultó descripción, no se localizó su archivo en main ni rama integración.
@@ -33,4 +33,7 @@ Alcance: pruebas individuales M4 y flujo M3–M4–M2; no certifica integración
 - Resultado final: 10/10 filas acreditadas (dos históricas), con 6/6 comprobaciones complementarias exitosas. No sumar comprobaciones de P37 y P42 como casos independientes de esta matriz.
 
 ## Ejecución complementaria 09/12/2026
-Código de referencia 566548592d1c7cd49b154b39e80343731313822f; hash local exacto no visible en la captura. Comando: `java -cp "target/classes;$jdbc" pruebas/p56/PruebaP56.java --demo-local`. ID inexistente 8; búsqueda sin coincidencia, rechazo del inexistente y del PRE-006 cerrado. 14 filas combinadas de Prestamo y Equipo antes y después; comparación completa idéntica. PRE-006 y PRE-007 excluidos de abiertos y conservados en historial. 6/6 OK. Captura P56_01 pendiente de adjuntar a ING-66. No repetir pruebas ni afirmar validación integral P58.
+Código de referencia 566548592d1c7cd49b154b39e80343731313822f; hash local exacto no visible en la captura. Comando: `java -cp "target/classes;$jdbc" pruebas/p56/PruebaP56.java --demo-local`. ID inexistente 8; búsqueda sin coincidencia, rechazo del inexistente y del PRE-006 cerrado. 14 filas combinadas de Prestamo y Equipo antes y después; comparación completa idéntica. PRE-006 y PRE-007 excluidos de abiertos y conservados en historial. 6/6 OK. Captura P56_01 aportada en conversación; verificar adjunto en ING-66. No repetir pruebas ni afirmar validación integral P58.
+
+## Regresión focalizada P08
+Ejecutar `java -cp target/classes pruebas/p63/PruebaFechaP08.java` después de compilar. Ocho casos de hora efectiva, límites, fechas históricas/futuras y nula. Pendiente resultado de ejecución; no modifica SQL. Política propuesta de cierre en día actual del servidor, sin retrodatación.
