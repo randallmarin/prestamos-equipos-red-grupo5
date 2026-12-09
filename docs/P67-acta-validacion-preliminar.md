@@ -35,3 +35,11 @@ Descargar artefacto de CI, extraer en carpeta independiente, copiar únicamente 
 Apaza descargó y extrajo el paquete P66 identificado por el nombre del artefacto 5d47fb1. Ejecutó el BAT con configuración JDBC local privada. Capturas aportadas: menú tras login, tres estudiantes DEMO001–003 cargados, inventario RT-001 OPERATIVO/activo SI/disponible SI y botones de modificación deshabilitados para encargado. Al abrir Consultas y reportes se mostró: «No se pudo abrir la interfaz. El módulo todavía no está integrado: reportes.fxml».
 
 RC-02 aprobado por evidencia de arranque; RC-03 parcial (login y carga de DEMO001 visible, búsqueda individual no acreditada); RC-04 parcial (inventario coherente con evidencia previa; no consulta SQL simultánea); RC-08 fallido por módulo no integrado. RC-01: descarga y extracción observadas; SHA no cotejado independientemente. RC-05/06/07/09 pendientes en paquete. Defecto RC-M5-01 bloqueante para aceptación integral; no se atribuye causa específica más allá del mensaje observado. P67 sigue In Progress. Capturas pendientes de adjuntar a Linear.
+
+## Resultados independientes 09/12/2026
+- Distribución descargada y extraída por Apaza; arranque fuera de IDE y login encargado_demo exitosos. SHA de referencia del artefacto 5d47fb1, no se cotejó hash local.
+- M1: carga DEMO001–003; M2: RT-001 operativo, activo, disponible; botones de modificación deshabilitados para encargado.
+- M3: préstamo 1006, DEMO001, RT-001, ACTIVO; M4: mismo ID visible, retorno OPERATIVO, observaciones Prueba de validación P67, confirmación 09/12/2026 14:19:02.
+- SQLCMD independiente: ID 1006 DEVUELTO, OPERATIVO, usuario 2, fecha 2026-12-09 14:19:02; RT-001 OPERATIVO disponible=1.
+- M5: error de apertura «El módulo todavía no está integrado: reportes.fxml»; defecto bloqueante para aceptación integral.
+- RC-01 parcial (extracción sin cotejo hash); RC-02 OK; RC-03 carga OK, búsqueda específica no acreditada; RC-04 OK; RC-05 registro OK, segundo préstamo no probado en paquete; RC-06 OK; RC-07 persistencia SQL OK, exclusión posterior e historial UI no probados; RC-08 bloqueado; RC-09 navegación M1–M4 OK, cierre de sesión no acreditado. Pendiente candidato final con M5, P58 y correcciones. No repetir préstamo 1006.
