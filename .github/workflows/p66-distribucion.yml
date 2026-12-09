@@ -33,29 +33,7 @@ jobs:
           if (!(Get-ChildItem dist/lib -Filter '*mssql-jdbc*.jar') -or !(Get-ChildItem dist/lib -Filter '*javafx*win*.jar')) { throw 'Faltan dependencias Windows/JDBC' }
           $entries = & jar tf $jar[0].FullName
           if ($LASTEXITCODE -ne 0 -or ($entries -match '(^|/)conexion\.properties$')) { throw 'JAR invalido o configuracion privada incluida' }
-          if (-not ($entries -match '(^|/)Launcher\.class { throw 'Falta Launcher' }
-          $launcher = @'
-          @echo off
-          setlocal
-          cd /d "%~dp0"
-          set "JAVA=java.exe"
-          if defined JAVA_HOME if exist "%JAVA_HOME%\bin\java.exe" set "JAVA=%JAVA_HOME%\bin\java.exe"
-          "%JAVA%" -jar "APP_JAR"
-          if errorlevel 1 pause
-          '@
-          $launcher.Replace('APP_JAR',$jar[0].Name) | Set-Content dist/Ejecutar.bat -Encoding ascii
-          "Commit: $env:GITHUB_SHA" | Set-Content dist/VERSION.txt
-          java -version
-          Get-ChildItem dist -File -Recurse | ForEach-Object { $h=Get-FileHash $_.FullName -Algorithm SHA256; "$($h.Hash)  $($_.FullName.Substring($dist.FullName.Length+1))" } | Set-Content dist/SHA256SUMS.txt
-          if (Test-Path dist/db/conexion.properties) { throw 'Configuracion privada incluida' }
-          Get-ChildItem dist -Recurse
-      - uses: actions/upload-artifact@v4
-        with:
-          name: P66-Windows-x64-${{ github.sha }}
-          path: dist/
-          if-no-files-found: error
-          retention-days: 14
-)) { throw 'Falta Launcher' }
+          if (-not ($entries -match '(^|/)Launcher\.class$')) { throw 'Falta Launcher' }
           $launcher = @'
           @echo off
           setlocal
