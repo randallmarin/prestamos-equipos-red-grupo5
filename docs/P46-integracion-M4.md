@@ -1,0 +1,2 @@
+# P46 — candidato M4
+Base M3 f991ca7 (incluye P44); DAO y servicio M4 de 6c897ae. Controlador M4 usa ConexionBD y PermisosUsuario reales, sin usuarioDemo. Rama separada para probar, no fusionar sin revision. P37/P42 conservan evidencia de consola anterior. P46 pendiente compilacion, login y flujo M3/M4 con el mismo ID; M5 no incluido. No cargar de nuevo datos existentes. Configuracion privada local excluida de Git. Fecha de devolucion validada contra servidor; DatePicker hoy se inicializa con reloj cliente y se valida en servicio.
