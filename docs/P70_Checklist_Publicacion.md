@@ -93,3 +93,26 @@ Versiones locales verificadas mediante java -version, Maven Wrapper, About de In
 ## 7. Escaneo automatizado local — 08/12/2026
 
 [Informe actualizado](https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/896e0080da05d0cef65bf1a38a2b6e8f464d382c/docs/P70_Auditoria_Seguridad.md). Gitleaks 8.30.1, git --all con ramas remotas actualizadas, 107 commits procesados, 611.12 KB, 2.76 s y cero hallazgos. Evidencia recortada pendiente de publicación. Pendiente verificar alcance de refs/historial frente al inventario de 127 SHA anterior, revisar binarios y realizar verificación final del candidato. No equivale a ausencia absoluta de secretos.
+
+
+## 8. Actualización de cierre preliminar — 09/12/2026
+
+| Control | Resultado verificable / siguiente acción |
+|---|---|
+| README de instalación | Actualizado a base M1/M2 y referencias de P46/P66/P67. Las versiones locales comprobadas anteriormente se conservan. |
+| P46/P56 | Done en Linear; [PR #11](https://github.com/randallmarin/prestamos-equipos-red-grupo5/pull/11) revisado, pendiente resolución de hora efectiva P08 y compilación del SHA corregido. |
+| P66 | [CI exitosa](https://github.com/randallmarin/prestamos-equipos-red-grupo5/actions/runs/48371257615), candidato preliminar 5d47fb1; arranque independiente y PRE-1006 reportados por Apaza. Falta cotejo hash y paquete final M1–M5. |
+| P67 | In Progress; [acta preliminar](https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/63b1821053d7d237a6df2bb9d0fe1ae0a0aed9be/docs/P67-acta-validacion-preliminar.md). RC-M5-01 bloquea aceptación; P58 pendiente. |
+| M5 | Rama feature/reportes 7ee557b, base JDBC incorporada, ReporteService aún con datos ficticios; P38 figura Done por integración de base, no se acredita implementación. |
+| Seguridad | Inventario focalizado de cuatro árboles actuales sin truncar; protección de archivos ampliada presente en P44 y reportes, no en P46/P66. Ver [auditoría](P70_Auditoria_Seguridad.md). No se certifica ausencia de secretos. |
+| P65 / P68 / P69 | VPP consolidado y backup/restauración final pendientes. Confirmar versiones SQL de origen/destino; no inventar ruta, hash ni archivo. |
+| P70 / P77 | Mantener P70 In Progress y P77 Todo; no tag ni merge a main. |
+
+### Orden de liberación
+1. Conciliar P44, correcciones M3, M4, M5 y cambios de empaquetado conservando contribuciones y reglas de protección. Registrar SHA de candidato; revisar permisos y ejecutar CI.
+2. Completar P58 y P60–P64; ejecutar P66/P67 sobre el mismo SHA. Cotejar hashes y probar clon/paquete en equipo independiente.
+3. Revisar VPP P65, backup P68 y restauración P69. Incorporar enlace, tamaño, hash y versiones de motor al README. Verificar acceso desde otra cuenta y datos ficticios.
+4. Repetir Gitleaks con refs actualizados, revisar binarios/evidencias y contenido del paquete/backup. Resolver cualquier hallazgo antes de etiquetar versión.
+5. Verificar README y cuatro entregables; adjuntar evidencias reales a P70 y comunicar al grupo. Solo tras conformidad coordinar merge final/tag y P77.
+
+Esta actualización es documental y no declara ejecutada una nueva prueba SQL, un escaneo completo ni un clon independiente. No modificar la visibilidad del repositorio ni marcar aceptación final.

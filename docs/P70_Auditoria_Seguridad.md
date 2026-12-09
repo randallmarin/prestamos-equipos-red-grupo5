@@ -62,3 +62,25 @@ En la captura de terminal posterior al escaneo y a la publicación de documentac
 - Pendiente incorporar las reglas a la integracion final.
 
 Evidencia: docs/evidencias/2026-12-08/P70/P70_proteccion_gitignore.png
+
+
+## 11. Revisión focalizada de árboles actuales — 09/12/2026
+
+Se consultaron por GitHub los cuatro árboles recursivos siguientes, todos sin truncamiento. Se verificaron nombres de archivos (no contenido binario), presencia de la plantilla y reglas de exclusión. GitHub informa visibilidad pública y main como rama predeterminada; no se modificaron.
+
+| Rama | SHA | Archivos | PNG/JPG/JPEG/DOCX/PDF/VPP | Reglas P70 ampliadas |
+|---|---|---:|---:|---|
+| integration/p44-m1-m2 | dc6c5c08c87a4f84524b3893663ffbf627373e2a | 152 | 71 | Sí |
+| integration/p46-m4-jdbc | 63b1821053d7d237a6df2bb9d0fe1ae0a0aed9be | 151 | 55 | No |
+| integration/p66-empaquetado | 5d47fb1de9e55351efee4850f62f3d33045f0dbd | 152 | 55 | No |
+| feature/reportes | 7ee557bc0f470f597c8828282fc6447ea92c63a5 | 160 | 74 | Sí |
+
+- 0 coincidencias por nombre en estos cuatro árboles para conexion.properties, .env/.env.*, extensiones .pem/.key/.pfx/.p12/.jks/.bak/.zip/.jar (sin distinguir mayúsculas). Las cuatro ramas incluyen db/conexion.properties.example y db-backup/.gitkeep. El recuento de binarios se limita a las extensiones de la tabla y no representa objetos únicos.
+- Las cuatro protegen /db/conexion.properties. P46/P66 no contienen las reglas ampliadas P70 de .env, claves, backups y .vpp.bak. Incorporar las reglas de dc6c5c0 al candidato final, sin alterar ramas ajenas ni añadir backups por fuerza sin revisión de datos y autorización.
+- La consulta no inspeccionó bytes de capturas, VPP, DOCX, artefactos o backup, ni todos los refs/historial; no es un nuevo escaneo de secretos. El intento de ampliar la consulta a las doce ramas no se completó por límite de llamadas; no se atribuyen resultados a las ocho ramas restantes.
+- [CI P66 exitosa](https://github.com/randallmarin/prestamos-equipos-red-grupo5/actions/runs/48371257615) y [acta independiente](https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/63b1821053d7d237a6df2bb9d0fe1ae0a0aed9be/docs/P67-acta-validacion-preliminar.md) son evidencia preliminar; el hash local del paquete no se cotejó. No se ha descargado ni inspeccionado el ZIP por esta revisión.
+
+### Repetición en el candidato definitivo (pendiente)
+En una copia limpia autorizada, actualizar ramas y tags, verificar que no sea superficial, comparar git rev-list --all --count antes/después y registrar alcance exacto de Gitleaks. Mantener el informe JSON redactado fuera del repositorio. Revisar la lista de archivos rastreados y los que coincidan con reglas de exclusión, contenido de binarios y capturas, historial, configuración JDBC, paquete y backup; confirmar que no hay datos reales. Si se confirma un secreto, rotar/revocar primero, no copiar su valor a Linear y coordinar saneamiento. El escaneo del 08/12 no cubre los commits posteriores por definición.
+
+No se modifica main ni la visibilidad; P70 permanece abierto hasta superar los controles finales.
