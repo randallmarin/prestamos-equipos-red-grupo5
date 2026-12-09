@@ -30,3 +30,8 @@ P66 en progreso; P58 pendiente; P60/P61/P62/P63/P64 no están todos cerrados. M5
 
 ## Procedimiento inmediato
 Descargar artefacto de CI, extraer en carpeta independiente, copiar únicamente configuración JDBC local privada, ejecutar Ejecutar.bat. Registrar versión y captura de arranque; no exponer secretos. No recrear ni resembrar la BD existente.
+
+## Ejecución independiente — 09/12/2026
+Apaza descargó y extrajo el paquete P66 identificado por el nombre del artefacto 5d47fb1. Ejecutó el BAT con configuración JDBC local privada. Capturas aportadas: menú tras login, tres estudiantes DEMO001–003 cargados, inventario RT-001 OPERATIVO/activo SI/disponible SI y botones de modificación deshabilitados para encargado. Al abrir Consultas y reportes se mostró: «No se pudo abrir la interfaz. El módulo todavía no está integrado: reportes.fxml».
+
+RC-02 aprobado por evidencia de arranque; RC-03 parcial (login y carga de DEMO001 visible, búsqueda individual no acreditada); RC-04 parcial (inventario coherente con evidencia previa; no consulta SQL simultánea); RC-08 fallido por módulo no integrado. RC-01: descarga y extracción observadas; SHA no cotejado independientemente. RC-05/06/07/09 pendientes en paquete. Defecto RC-M5-01 bloqueante para aceptación integral; no se atribuye causa específica más allá del mensaje observado. P67 sigue In Progress. Capturas pendientes de adjuntar a Linear.
