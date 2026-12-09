@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/equipos
+      - feature/prestamos
       - integration/p44-m1-m2
 
 permissions:
@@ -66,7 +67,8 @@ jobs:
             CREATE LOGIN inventario_ci WITH PASSWORD='$APP_PASS';
             CREATE USER inventario_ci FOR LOGIN inventario_ci;
             GRANT SELECT, INSERT, UPDATE ON dbo.Equipo TO inventario_ci;
-            GRANT SELECT ON dbo.Prestamo TO inventario_ci;
+            GRANT SELECT, INSERT ON dbo.Prestamo TO inventario_ci;
+            GRANT SELECT ON dbo.Estudiante TO inventario_ci;
             GRANT SELECT ON dbo.Usuario TO inventario_ci;
             GRANT SELECT ON dbo.vw_DisponibilidadEquipos TO inventario_ci;
           "
@@ -388,6 +390,14 @@ jobs:
           timeout 90s xvfb-run -a java \
             -cp ".:$CP" ValidarFXML | tee resultados.txt
 
+      - name: Verificar rollback M3 despues del INSERT
+        run: |
+          set -o pipefail
+          CP="target/classes:$(cat classpath.txt)"
+          mkdir -p target/test-classes
+          javac -cp "$CP" -d target/test-classes pruebas/p41/PruebaRollbackPrestamo.java
+          java -cp "target/test-classes:$CP" pe.edu.uni.fiee.prestamosequiposredgrupo5.service.PruebaRollbackPrestamo RT-001 | tee rollback-m3.txt
+
       - name: Guardar evidencias
         uses: actions/upload-artifact@v4
         with:
@@ -395,4 +405,5 @@ jobs:
           path: |
             *.png
             resultados.txt
+            rollback-m3.txt
           if-no-files-found: error

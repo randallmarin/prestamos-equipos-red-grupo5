@@ -62,6 +62,14 @@ public class EstudianteDAO {
 
     public Optional<Estudiante> buscarPorCodigo(String codigo)
             throws SQLException {
+        try (Connection conexion = ConexionBD.conectar()) {
+            return buscarPorCodigo(conexion, codigo);
+        }
+    }
+
+    // La conexion pertenece al llamador; no cerrar ni confirmar aqui.
+    public Optional<Estudiante> buscarPorCodigo(Connection conexion, String codigo)
+            throws SQLException {
 
         String sql = """
                 SELECT id_estudiante, codigo_universitario,
@@ -70,12 +78,11 @@ public class EstudianteDAO {
                 WHERE codigo_universitario = ?
                 """;
 
-        try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+        try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
 
             PermisosUsuario.exigirUsuarioVigente(conexion,
                     PermisosUsuario.Permiso.CONSULTAR_ESTUDIANTES);
-            consulta.setString(1, codigo);
+            consulta.setString(1, codigo.trim());
 
             try (ResultSet resultado = consulta.executeQuery()) {
 
@@ -114,7 +121,7 @@ public class EstudianteDAO {
         return estudiantes;
     }
 
-    private Estudiante mapear(ResultSet resultado)
+    public static Estudiante mapear(ResultSet resultado)
             throws SQLException {
 
         return new Estudiante(

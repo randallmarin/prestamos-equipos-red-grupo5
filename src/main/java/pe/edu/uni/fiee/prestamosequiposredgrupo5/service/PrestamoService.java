@@ -5,6 +5,7 @@ import pe.edu.uni.fiee.prestamosequiposredgrupo5.dao.PrestamoDAO;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Equipo;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Prestamo;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.Estudiante;
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.EstudianteDAO;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.Usuario;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.PermisosUsuario;
 
@@ -16,7 +17,17 @@ import java.util.Optional;
 
 public class PrestamoService {
 
-    private final PrestamoDAO dao = new PrestamoDAO();
+    private final PrestamoDAO dao;
+    private final EstudianteDAO estudiantes = new EstudianteDAO();
+
+    public PrestamoService() {
+        this(new PrestamoDAO());
+    }
+
+    // Permite comprobar el rollback con un DAO de prueba del mismo paquete.
+    PrestamoService(PrestamoDAO dao) {
+        this.dao = java.util.Objects.requireNonNull(dao);
+    }
 
     public Optional<Estudiante> buscarEstudiante(String codigo)
             throws SQLException {
@@ -32,7 +43,7 @@ public class PrestamoService {
                 return Optional.empty();
             }
 
-            return dao.buscarEstudiante(conexion, codigo);
+            return estudiantes.buscarPorCodigo(conexion, codigo);
         }
     }
 
@@ -172,7 +183,7 @@ public class PrestamoService {
                         );
 
                 Estudiante estudiante =
-                        dao.buscarEstudiante(conexion, codigoEstudiante)
+                        estudiantes.buscarPorCodigo(conexion, codigoEstudiante)
                                 .orElseThrow(() ->
                                         new IllegalArgumentException(
                                                 "Estudiante inexistente"));

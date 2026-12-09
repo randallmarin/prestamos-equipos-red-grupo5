@@ -3,43 +3,15 @@ package pe.edu.uni.fiee.prestamosequiposredgrupo5.dao;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Equipo;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.model.Prestamo;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.Estudiante;
+import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.EstudianteDAO;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.usuarios.Usuario;
 
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class PrestamoDAO {
-
-    public Optional<Estudiante> buscarEstudiante(
-            Connection conexion, String codigo) throws SQLException {
-
-        String sql = """
-                SELECT id_estudiante, codigo_universitario,
-                       nombres, apellidos
-                FROM dbo.Estudiante
-                WHERE codigo_universitario = ?
-                """;
-
-        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-            ps.setString(1, codigo.trim());
-
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return Optional.of(new Estudiante(
-                            rs.getInt("id_estudiante"),
-                            rs.getString("codigo_universitario"),
-                            rs.getString("nombres"),
-                            rs.getString("apellidos"),
-                            true
-                    ));
-                }
-                return Optional.empty();
-            }
-        }
-    }
 
     public List<Prestamo> listarPrestamosAbiertos(
             Connection conexion) throws SQLException {
@@ -84,13 +56,7 @@ public class PrestamoDAO {
 
             while (rs.next()) {
 
-                Estudiante estudiante = new Estudiante(
-                        rs.getInt("id_estudiante"),
-                        rs.getString("codigo_universitario"),
-                        rs.getString("nombres"),
-                        rs.getString("apellidos"),
-                        true
-                );
+                Estudiante estudiante = EstudianteDAO.mapear(rs);
 
                 Equipo equipo = new Equipo(
                         rs.getInt("id_equipo"),
