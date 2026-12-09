@@ -5,6 +5,8 @@ on:
     branches:
       - feature/equipos
       - integration/p44-m1-m2
+      - integration/p38-reportes-base
+      - feature/reportes
 
 permissions:
   contents: read
