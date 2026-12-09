@@ -1,0 +1,32 @@
+# P67 — Acta de validación preliminar
+
+Fecha: 09/12/2026. Responsable: Apaza. Estado: en ejecución; no constituye aceptación final.
+
+## Identificación de versión
+- Candidato preliminar Windows x64: `5d47fb1de9e55351efee4850f62f3d33045f0dbd`, rama `integration/p66-empaquetado`.
+- Base M1–M4: `a1cc80e7b4d16dd2855ab9976f5605469ff8e298`.
+- [CI y distribución P66](https://github.com/randallmarin/prestamos-equipos-red-grupo5/actions/runs/48371257615).
+- Entorno previsto: Windows x64, JDK 21 x64, JavaFX 21.0.6, JDBC 13.6.2.jre11, SQL Server local con datos ficticios. Configuración JDBC privada, fuera del repositorio.
+
+## Matriz de regresión sobre el ejecutable
+
+| ID | Prueba | Esperado | Estado |
+|---|---|---|---|
+| RC-01 | Descargar, extraer y cotejar SHA del paquete | Distribución coincide con candidato | Pendiente |
+| RC-02 | Ejecutar BAT fuera de IntelliJ | Login visible sin error crítico | Pendiente |
+| RC-03 | M1: autenticar y consultar DEMO001 | Sesión válida y estudiante visible | Pendiente |
+| RC-04 | M2: consultar RT-001 | Estado y disponibilidad coherentes con SQL | Pendiente |
+| RC-05 | M3: registrar préstamo demo; intentar segundo préstamo | Un registro válido, duplicado rechazado | Pendiente |
+| RC-06 | M4: devolver mismo ID | Cierre, usuario y fecha persistidos; equipo disponible si operativo | Pendiente |
+| RC-07 | M4: consultar abiertos/historial y SQL | ID cerrado fuera de abiertos; historial conservado | Pendiente |
+| RC-08 | M5: consultar mismo ID en reportes y filtrar DEVUELTO | Datos reales coinciden con SQL | Bloqueado: P47/P57 |
+| RC-09 | Navegación y cierre de sesión | Regreso al menú y login sin fallos | Pendiente |
+
+## Evidencias previas reutilizables, no equivalentes a regresión del paquete
+P37/P42/P46/P56: pruebas SQL y UI M4, 10 casos acreditados en [matriz P56](P56-matriz-pruebas-devoluciones.md). No se trasladan automáticamente como resultados del ejecutable. CI P66 exitosa según registro en Linear, sin acreditar GUI ni SQL en este equipo.
+
+## Bloqueos y criterio final
+P66 en progreso; P58 pendiente; P60/P61/P62/P63/P64 no están todos cerrados. M5 no certificado. Repetir regresión en el candidato definitivo congelado tras integración y correcciones. Registrar SHA final, evidencia, defectos y resultado real. No declarar ausencia de errores críticos, ni liberar P68 definitivo con este resultado preliminar.
+
+## Procedimiento inmediato
+Descargar artefacto de CI, extraer en carpeta independiente, copiar únicamente configuración JDBC local privada, ejecutar Ejecutar.bat. Registrar versión y captura de arranque; no exponer secretos. No recrear ni resembrar la BD existente.
