@@ -37,3 +37,6 @@ Código de referencia 566548592d1c7cd49b154b39e80343731313822f; hash local exact
 
 ## Regresión focalizada P08
 Ejecutar `java -cp target/classes pruebas/p63/PruebaFechaP08.java` después de compilar. Ocho casos de hora efectiva, límites, fechas históricas/futuras y nula. Pendiente resultado de ejecución; no modifica SQL. Política propuesta de cierre en día actual del servidor, sin retrodatación.
+
+## Resultado de regresión focalizada P08 — 09/12/2026
+Captura local: BUILD SUCCESS, 39 archivos Java, target 21, 17:10:15 UTC-05. `java -cp target/classes pruebas/p63/PruebaFechaP08.java`: 8/8 OK. Hora efectiva, límites y rechazos histórico, futuro y nulo acreditados mediante prueba pura. Referencia del ajuste d5a2fdcc31719f42dbcabff4a0c5a5b85ddec321; hash local no visible. No se reejecutaron SQL ni UI. Política de no retrodatación propuesta, pendiente conformidad del equipo. No implica merge del PR #11.
