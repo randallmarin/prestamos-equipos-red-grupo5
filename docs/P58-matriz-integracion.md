@@ -77,3 +77,7 @@ Evidencia: captura de PowerShell aportada por Apaza, comando PruebaP58.java --de
 | 20 | SQL final coincide con M4/M5 | OK |
 
 Total 20/20. El defecto INT-08 queda corregido a nivel de servicio; falta comprobar navegación y visualización FXML del candidato, cerrar sesión y adjuntar evidencia gráfica. No volver a crear ni devolver 1009. Para P74/P75 reservar un nuevo préstamo coordinado con Diego en la misma BD. No se certifica aún el paquete P67.
+
+## Comprobación gráfica M5 posterior a PRE-1009
+
+Captura aportada por Apaza: menú principal abre Consultas y reportes correctamente. Historial general, situación DEVUELTO, búsqueda 1009, un registro. DEMO001 – Ana Ejemplo Uno, RT-001 ROUTER Cisco ISR 1100; fecha préstamo 09/12/2026 00:00:00, prevista 10/12/2026 23:59:59, devolución 09/12/2026 22:42:24; estado de cierre y situación DEVUELTO. Coincide con ejecución SQL 20/20. INT-08 verificado en interfaz para el candidato. Falta captura de cierre de sesión en esta versión y adjuntar imágenes originales. No repetir préstamo ni devolución. SHA local aún no visible en capturas. La condición de retorno no se ve en la captura por desplazamiento horizontal, pero fue comprobada por el servicio.
