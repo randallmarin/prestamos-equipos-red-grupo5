@@ -57,3 +57,23 @@ Se preserva la matriz histórica del paquete P66 anterior. En la rama común se 
 ## Cierre de verificaciones independientes de M5 — 09/12/2026
 
 Capturas adicionales de la sesión local posterior a PRE-1008: búsqueda RT-001 en M2 muestra ROUTER Cisco ISR 1100, DEMO-RT1, Lab A, OPERATIVO, activo SI, disponible SI. Cierre de sesión retorna a ventana de login con campos vacíos. Ambos casos satisfactorios. No se creó un nuevo préstamo para estas verificaciones. SHA de estas dos capturas no visible; se reportan como continuación de la sesión de trabajo de integration/m3-m4-final, no como prueba del binario P66. Las verificaciones focalizadas M1–M4 planificadas están acreditadas; resta adjuntar capturas y ejecutar el flujo integral sobre versión común M1–M5, incluyendo reporte del mismo ID antes y después del cierre. P47/P57 pendientes. P58 permanece In Progress; no se certifica candidato final ni se fusiona main.
+
+
+## Ejecución integral SQL M1–M5 — 09/12/2026, 22:42:24 (hora local)
+
+Evidencia: captura de PowerShell aportada por Apaza, comando PruebaP58.java --demo-local, salida 20/20 OK. Rama de trabajo indicada integration/p58-m5-jdbc; el SHA local no aparece en la captura. Referencia del guion: 6759f1a. CI previa del código 4a1772c: 41 archivos y 6/6 unitarias (run 48465854015). Préstamo 1009, DEMO001, RT-001. No se detectaron defectos en los casos ejecutados.
+
+| N.º | Comprobación | Resultado |
+|---|---|---|
+| 1 | Estudiante DEMO001 | OK |
+| 2 | RT-001 disponible inicialmente | OK |
+| 3–7 | Historial, activos, vencidos, devueltos y abiertos coinciden con consulta SQL | 5/5 |
+| 8–9 | Rango inválido rechazado y búsqueda sin coincidencias | 2/2 |
+| 10–11 | Registro 1009, equipo no disponible y mismo ID ACTIVO en M5 | 2/2 |
+| 12–13 | Rechazo duplicado y ausencia de inserción adicional | 2/2 |
+| 14–15 | M4 encuentra ID abierto; M5 muestra mismo ID DEVUELTO, condición y hora efectiva | 2/2 |
+| 16–17 | Equipo disponible y préstamo excluido de abiertos | 2/2 |
+| 18–19 | Filtros combinados e historial único | 2/2 |
+| 20 | SQL final coincide con M4/M5 | OK |
+
+Total 20/20. El defecto INT-08 queda corregido a nivel de servicio; falta comprobar navegación y visualización FXML del candidato, cerrar sesión y adjuntar evidencia gráfica. No volver a crear ni devolver 1009. Para P74/P75 reservar un nuevo préstamo coordinado con Diego en la misma BD. No se certifica aún el paquete P67.
