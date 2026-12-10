@@ -160,3 +160,55 @@ Se verificaron las validaciones, restricciones de entrada y reglas de disponibil
 No se detectaron nuevos defectos en los escenarios evaluados y no fue necesario modificar el codigo ni el esquema SQL.
 
 El cierre definitivo de P61 queda condicionado a los resultados de P58 y a la revision del equipo.
+
+
+## 14. Seguimiento de integracion P58 - 09/12/2026
+
+Se reviso la matriz preliminar de integracion publicada por Apaza en el commit f79a6ed, con conformidad documental parcial de Randall.
+
+### 14.1. Trazabilidad
+
+- Actividad: P58 / ING-68.
+- Distribucion preliminar: 5d47fb1.
+- Documento de integracion: https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/f79a6edcc801348e220a8dd17052f75446b7f4e8/docs/P58-matriz-integracion.md
+- Equipo evaluado: RT-001.
+- Prestamo ficticio: ID 1006.
+- Responsable de la ejecucion: Apaza.
+
+### 14.2. Resultados relacionados con M2
+
+| Caso | Verificacion | Resultado |
+|---|---|---|
+| INT-03 | Consulta de RT-001 antes del prestamo | OK: activo, operativo y disponible |
+| INT-07 | Disponibilidad despues de la devolucion | OK: OPERATIVO, disponible=1 |
+| INT-05 | Disponibilidad durante el prestamo y rechazo de duplicado | Pendiente |
+
+El contraste SQL reportado por Apaza confirma que el prestamo 1006 se encuentra DEVUELTO, con condicion OPERATIVO, y que RT-001 recupero su disponibilidad.
+
+No se reportaron nuevos defectos en M2 durante el flujo preliminar evaluado.
+
+### 14.3. Evaluacion de defectos
+
+Los resultados preliminares respaldan el funcionamiento de M2 en su integracion con M1, M3 y M4.
+
+No se requieren modificaciones adicionales de codigo o esquema SQL para los escenarios acreditados hasta la fecha.
+
+El defecto de apertura de reportes.fxml corresponde a M5 y se encuentra registrado en P47.
+
+### 14.4. Pendientes para el cierre definitivo
+
+- Completar la integracion de los cinco modulos.
+- Revisar los resultados definitivos de P58.
+- Verificar la disponibilidad durante un prestamo abierto.
+- Contrastar la disponibilidad despues de la devolucion.
+- Corregir posibles defectos adicionales de M2, si se identifican.
+- Ejecutar la regresion sobre la version integrada definitiva.
+- Obtener conformidad final de Randall.
+
+### 14.5. Conclusion del seguimiento
+
+Se incorporan los resultados de P58 como evidencia complementaria de integracion, sin contabilizarlos como nuevas pruebas ejecutadas por el responsable de M2.
+
+Se mantienen las 40 pruebas individuales aprobadas del 08/12/2026.
+
+P61 permanece en In Review hasta completar la regresion definitiva sobre la version integrada.
