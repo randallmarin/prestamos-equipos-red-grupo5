@@ -49,3 +49,7 @@ Capturas aportadas por Apaza durante P67: menú, estudiantes, inventario antes, 
 ## Criterio para cierre
 
 Integrar M5 y ajustes en una versión identificada; compilar, ejecutar flujo integral con nuevo ID demo, comprobar rechazo duplicado, disponibilidad durante préstamo y retorno, reporte del mismo ID y cierre de sesión. Registrar commit exacto y evidencias. No repetir casos individuales ya acreditados salvo regresión del flujo común. No reabrir ni volver a devolver PRE-1006. No resembrar la BD. P58 no está aceptada integralmente.
+
+## Actualización de integración — SHA 522542f
+
+Se preserva la matriz histórica del paquete P66 anterior. En la rama común se acreditó compilación 39 Java, P08 8/8, login, consulta DEMO001, préstamo 1007 RT-001, rechazo PRESTAMO_ABIERTO, devolución 09/12/2026 21:27:23, exclusión de abiertos y SQL DEVUELTO OPERATIVO usuario 2 disponible=1. Regresión P63 posterior PRE-1008: precondición SQL activo/no disponible, rollback, concurrencia, cierre, disponibilidad e historial único, 7/7. No atribuir la precondición SQL de 1008 al préstamo 1007. P55 ya Done según revisión de Randall (8/8); P53/P54/P56 Done. P43/P47/P57 pendientes. Faltan comprobar inventario UI final, cierre de sesión, adjuntos y flujo integral en versión M1–M5. No repetir préstamos cerrados. Referencias: [conciliación](P58-conciliacion-M3-M4.md), [regresión](P63-regresion-M4.md).
