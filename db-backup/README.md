@@ -150,3 +150,91 @@ Se genero satisfactoriamente un backup preliminar de PrestamosEquiposRed mediant
 El respaldo supero la verificacion VERIFYONLY y se obtuvo su huella SHA256. La base de datos original no reporto errores durante la comprobacion de integridad.
 
 El respaldo preliminar queda preparado localmente para continuar las actividades de validacion, sujeto a la revision de seguridad, la confirmacion de P67 y la prueba de restauracion P69.
+
+## 15. Verificaciones complementarias - 09/12/2026
+
+### 15.1. Estado actual del entorno SQL Server
+
+- Motor: Microsoft SQL Server 2022 Developer (64 bits).
+- Version actual: 16.0.1230.4.
+- Instancia: MSSQLSERVER.
+- Servicio: RUNNING.
+- Base de datos: PrestamosEquiposRed.
+- Estado: ONLINE.
+- Modelo de recuperacion: FULL.
+- DBCC CHECKDB: sin errores reportados.
+
+Se conserva el backup preliminar generado el 08/12/2026, sin modificaciones ni sobrescrituras.
+
+### 15.2. Revision de datos de demostracion
+
+| Elemento | Cantidad |
+|---|---:|
+| Usuarios de demostracion | 3 |
+| Estudiantes ficticios | 3 |
+| Equipos | 8 |
+| Prestamos activos | 1 |
+| Prestamos vencidos | 1 |
+| Prestamos devueltos | 3 |
+| Total de prestamos | 5 |
+
+Se verificaron los usuarios de demostracion y los estudiantes DEMO001, DEMO002 y DEMO003.
+
+El router RT-001, ID 1, se encuentra OPERATIVO, activo y disponible.
+
+Queda pendiente incorporar, en coordinacion con Randall, al estudiante ficticio ENSAYOG5P7201 en la base destinada al respaldo definitivo.
+
+### 15.3. Verificacion de permisos JDBC para M5
+
+Durante la validacion del candidato M1-M5, Randall identifico la necesidad de garantizar el permiso SELECT sobre dbo.vw_SituacionPrestamos para la cuenta JDBC.
+
+Se verifico dicho permiso en la base local mediante el siguiente comando:
+
+    sqlcmd -S lpc:localhost -E -b -d PrestamosEquiposRed -Q "EXECUTE AS USER = 'prestamos_jdbc'; SELECT HAS_PERMS_BY_NAME('dbo.vw_SituacionPrestamos', 'OBJECT', 'SELECT') AS Permiso_SELECT; REVERT;"
+
+Resultado: Permiso_SELECT = 1.
+
+Posteriormente se comprobo la lectura efectiva de los prestamos:
+
+    sqlcmd -S lpc:localhost -E -b -d PrestamosEquiposRed -Q "EXECUTE AS USER = 'prestamos_jdbc'; SELECT id_prestamo, situacion FROM dbo.vw_SituacionPrestamos ORDER BY id_prestamo; REVERT;"
+
+| ID del prestamo | Situacion |
+|---|---|
+| 1 | ACTIVO |
+| 2 | VENCIDO |
+| 3 | DEVUELTO |
+| 4 | DEVUELTO |
+| 5 | DEVUELTO |
+
+Resultado: cinco registros consultados satisfactoriamente.
+
+No fue necesario modificar los permisos existentes ni conceder privilegios adicionales.
+
+### 15.4. Consideraciones para la restauracion P69
+
+Despues de restaurar el backup definitivo, se debera verificar la vinculacion del usuario de base de datos prestamos_jdbc con el inicio de sesion JDBC correspondiente en la instancia de destino.
+
+Si el usuario existe, pero requiere vinculacion con el inicio de sesion local correspondiente, ejecutar sobre la base restaurada:
+
+    ALTER USER [prestamos_jdbc] WITH LOGIN = [prestamos_jdbc];
+
+Si se comprueba que falta el permiso SELECT sobre la vista, un usuario autorizado podra ejecutar:
+
+    GRANT SELECT ON OBJECT::dbo.vw_SituacionPrestamos TO [prestamos_jdbc];
+
+Repetir las comprobaciones de permisos y lectura efectiva de la seccion 15.3, utilizando el nombre de la base restaurada.
+
+Validar posteriormente la conexion JDBC real y el funcionamiento del modulo M5.
+
+No conceder privilegios de administrador ni publicar credenciales.
+
+### 15.5. Estado y dependencias
+
+- P61: aprobada por conformidad funcional.
+- P67: pendiente de conformidad definitiva.
+- P68: en progreso, con entorno y procedimiento preparados.
+- P69: pendiente de recibir el backup definitivo.
+
+Las verificaciones complementarias no constituyen una certificacion del candidato definitivo ni una prueba de restauracion.
+
+La generacion del backup definitivo queda condicionada a la aprobacion de P67, la compatibilidad del esquema y la confirmacion de los datos del ensayo grupal.
