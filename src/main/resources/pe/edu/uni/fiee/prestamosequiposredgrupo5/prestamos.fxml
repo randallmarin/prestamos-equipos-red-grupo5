@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.uni.fiee.prestamosequiposredgrupo5.PrestamoController" spacing="12" style="-fx-background-color: #f4f7fa; -fx-font-size: 14px;">
+<padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+<Label text="M3 | Gestión de préstamos" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #17324f;"/>
+<Label text="Conectado a SQL Server · UNI-FIEE · Grupo 5"/>
+<Separator/>
+<Label text="Código universitario"/>
+<HBox spacing="10"><TextField fx:id="codigoAlumno" promptText="20231234A" HBox.hgrow="ALWAYS"/><Button text="Buscar estudiante" onAction="#buscarAlumno"/></HBox>
+<Label fx:id="alumnoInfo" wrapText="true"/>
+<Label text="Código de inventario"/>
+<HBox spacing="10"><TextField fx:id="codigoEquipo" promptText="RT-001" HBox.hgrow="ALWAYS"/><Button text="Buscar equipo" onAction="#buscarEquipo"/></HBox>
+<Label fx:id="equipoInfo" wrapText="true"/>
+<HBox spacing="20"><VBox spacing="5"><Label text="Fecha de préstamo"/><DatePicker fx:id="fechaEntrega"/></VBox><VBox spacing="5"><Label text="Devolución prevista"/><DatePicker fx:id="fechaPrevista"/></VBox></HBox>
+<HBox spacing="10"><Button text="Registrar préstamo" onAction="#registrar" style="-fx-background-color: #176b49; -fx-text-fill: white;"/><Button text="Limpiar" onAction="#limpiar"/></HBox>
+<Label fx:id="mensaje" wrapText="true"/>
+<Separator/><Label text="Préstamos abiertos | ID · Estudiante · Equipo · Fecha prevista · Situación"/><ListView fx:id="lista" VBox.vgrow="ALWAYS"/>
+</VBox>

@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor Administrador as A
+actor Encargado as E
+rectangle "Sistema de gestión de préstamos" {
+usecase "Iniciar sesión" as U1
+usecase "Gestionar usuarios" as U2
+usecase "Gestionar estudiantes" as U3
+usecase "Gestionar equipos" as U4
+usecase "Registrar préstamo" as U5
+usecase "Verificar disponibilidad" as U6
+usecase "Registrar devolución" as U7
+usecase "Consultar historial y reportes" as U8
+}
+A -- U1
+A -- U2
+A -- U3
+A -- U4
+A -- U8
+E -- U1
+E -- U3
+E -- U5
+E -- U7
+E -- U8
+U5 ..> U6 : <<include>>
+@enduml
