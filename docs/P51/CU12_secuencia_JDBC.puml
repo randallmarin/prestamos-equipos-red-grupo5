@@ -1,7 +1,7 @@
 @startuml
 title CU-12 Registrar devolución — JDBC real
 actor "Encargado / Administrador" as U
-participant "DevolucionesController" as C
+participant "DevolucionController" as C
 participant "DevolucionJdbcService" as S
 participant "Autorización común" as A
 participant "DevolucionDAO" as D
