@@ -238,3 +238,26 @@ No conceder privilegios de administrador ni publicar credenciales.
 Las verificaciones complementarias no constituyen una certificacion del candidato definitivo ni una prueba de restauracion.
 
 La generacion del backup definitivo queda condicionada a la aprobacion de P67, la compatibilidad del esquema y la confirmacion de los datos del ensayo grupal.
+
+
+### 15.6. Verificacion del mapeo y roles JDBC
+
+Se realizaron comprobaciones complementarias para garantizar la correcta vinculacion del usuario JDBC y verificar su pertenencia a los roles de SQL Server.
+
+| Comprobacion | Resultado |
+|---|---|
+| Usuario de base de datos | prestamos_jdbc |
+| Login de servidor | prestamos_jdbc |
+| Mapeo usuario/login | Correcto |
+| sysadmin | 0 |
+| db_owner | 0 |
+| db_datareader | 1 |
+| db_datawriter | 0 |
+
+Los resultados confirman que el usuario JDBC esta correctamente vinculado y no pertenece a los roles administrativos comprobados ni al rol de escritura general.
+
+No fue necesario modificar permisos, usuarios ni registros.
+
+Estas comprobaciones deberan repetirse sobre la base restaurada durante P69, junto con la verificacion de permisos especificos y la conexion JDBC real.
+
+Evidencia: P68_08_Mapeo_y_Roles_JDBC.png.
