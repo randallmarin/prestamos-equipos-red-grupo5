@@ -1,0 +1,28 @@
+@startuml
+title CU-11 y CU-13 — Consultas M4
+actor "Usuario autorizado" as U
+participant "Controlador M4 / consumidor del servicio" as C
+participant DevolucionJdbcService as S
+participant DevolucionDAO as D
+database "SQL Server" as BD
+U -> C: consultar
+alt CU-11 buscar préstamo
+ C -> S: buscarPrestamosActivos(texto)
+ S -> BD: autorizar consulta con conexión
+ S -> D: listar(c)
+ D -> BD: SELECT préstamos abiertos
+ BD --> D: filas
+ D --> S: abiertos
+ S -> S: filtrar texto
+ S --> C: coincidencias
+else CU-13 historial (servicio)
+ C -> S: listarDevolucionesRegistradas()
+ S -> BD: autorizar consulta con conexión
+ S -> D: historial(c)
+ D -> BD: SELECT préstamos devueltos
+ BD --> D: filas
+ D --> S: retornos
+ S --> C: historial
+end
+note over C: CU-13 no afirma pantalla independiente M4
+@enduml

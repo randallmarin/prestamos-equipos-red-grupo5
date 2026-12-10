@@ -1,0 +1,44 @@
+@startuml
+title CU-12 Registrar devolución — JDBC real
+actor "Encargado / Administrador" as U
+participant "DevolucionesController" as C
+participant "DevolucionJdbcService" as S
+participant "Autorización común" as A
+participant "DevolucionDAO" as D
+database "SQL Server" as BD
+U -> C: seleccionar abierto (CU-11), fecha, condición, observación
+C -> S: registrarDevolucion(id, dia, estado, obs)
+alt Campos inválidos
+ S --> C: rechazo sin escritura
+else Datos válidos
+ S -> BD: abrir conexión, READ_COMMITTED, autoCommit=false
+ S -> A: exigir(c,true)
+ A -> BD: verificar usuario vigente
+ S -> D: equipoDePrestamo(c,id)
+ D -> BD: SELECT id_equipo
+ S -> D: bloquearEquipo(c,equipo)
+ D -> BD: SELECT Equipo WITH (UPDLOCK,HOLDLOCK)
+ S -> D: fechaAbierta(c,id,equipo)
+ D -> BD: SELECT préstamo abierto con bloqueo
+ S -> D: ahoraServidor(c)
+ D -> BD: SELECT SYSDATETIME()
+ alt Usuario inválido / préstamo cerrado / fecha inválida
+  S -> BD: rollback
+  S --> C: rechazo
+ else Válido
+  S -> D: cerrar(c,id,equipo,fecha,cond,obs,usuario)
+  D -> BD: UPDATE Prestamo WHERE fecha_devolucion IS NULL
+  D -> BD: UPDATE Equipo.estado_fisico
+  alt Fallo SQL o filas incorrectas
+   S -> BD: rollback
+   S --> C: error
+  else Ambas escrituras correctas
+   S -> BD: commit
+   S --> C: Retorno(id,fecha,cond,obs,usuario)
+   C -> S: recargar abiertos
+   C --> U: devolución confirmada
+  end
+ end
+end
+note over BD: disponibilidad derivada, no columna persistida
+@enduml

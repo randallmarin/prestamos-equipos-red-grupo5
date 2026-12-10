@@ -1,0 +1,27 @@
+@startuml
+title CU-12 — Actividad de devolución JDBC
+start
+:Buscar y seleccionar préstamo abierto (CU-11);
+:Indicar fecha, condición y observaciones;
+if (Campos válidos?) then (sí)
+ :Abrir transacción y revalidar usuario;
+ :Identificar equipo y bloquear fila;
+ :Revalidar préstamo abierto y hora SQL;
+ if (Permiso, préstamo y fecha válidos?) then (sí)
+  :Actualizar una fila Prestamo;
+  :Actualizar Equipo.estado_fisico;
+  if (Ambas escrituras correctas?) then (sí)
+   :COMMIT;
+   :Refrescar abiertos y disponibilidad derivada;
+   :Confirmar retorno;
+  else (no)
+   :ROLLBACK y error;
+  endif
+ else (no)
+  :ROLLBACK y rechazo;
+ endif
+else (no)
+ :Rechazar sin cambios;
+endif
+stop
+@enduml
