@@ -152,3 +152,72 @@ Las consultas SQL y las pruebas Java confirmaron que el equipo se encuentra oper
 No se modificaron registros ni se realizaron prestamos.
 
 El ensayo definitivo queda condicionado a la validacion de la version candidata P67 y a la restauracion de la base de datos P69.
+
+## 13. Ensayo definitivo y validacion grupal - 10/12/2026
+
+### 13.1. Entorno del ensayo definitivo
+
+- Candidato de referencia: 4c50794.
+- Backup: PrestamosEquiposRed_P68_Definitivo_4c50794.bak.
+- Base restaurada: PrestamosEquiposRed_P69.
+- SQL Server destino: 2025, version 17.0.1000.7.
+- Responsable M2: Jose Alejandro Velarde Espinal.
+- Responsable de ejecucion: Apaza.
+- Coordinacion del modulo M3: Diego.
+
+### 13.2. Verificacion definitiva del router
+
+| Campo | Resultado |
+|---|---|
+| ID del equipo | 1 |
+| Codigo de inventario | RT-001 |
+| Tipo | ROUTER |
+| Marca | Cisco |
+| Modelo | ISR 1100 |
+| Estado fisico | OPERATIVO |
+| Activo | Si |
+| Disponibilidad inicial | Si |
+| Disponibilidad durante el prestamo | No |
+| Disponibilidad despues de la devolucion | Si |
+
+Los resultados fueron corroborados mediante el acta del ensayo realizado sobre la base restaurada por Apaza y las evidencias registradas por Diego en P74.
+
+### 13.3. Coordinacion con el modulo M3
+
+Se proporcionaron los datos del router RT-001, ID 1, como insumo para P74.
+
+El ensayo grupal utilizo al estudiante ficticio ENSAYOG5P7201, ID 7, y genero el prestamo PRE-015, ID 15.
+
+Se confirmo la disponibilidad inicial del router, el cambio de disponibilidad durante el prestamo y su recuperacion despues de la devolucion en condicion OPERATIVO.
+
+P74 cuenta con la conformidad funcional de Randall y se encuentra en estado Done.
+
+No se registraron nuevos equipos ni se realizaron prestamos adicionales como parte de P73.
+
+### 13.4. Evidencias y trazabilidad
+
+- Evidencia de disponibilidad inicial: 01_Estudiante_Router_Disponible_Antes.png, registrada por Diego en P74.
+- P74: https://linear.app/cib02-prestamos-equipos-g5/issue/ING-84
+- P69: https://linear.app/cib02-prestamos-equipos-g5/issue/ING-79
+
+Acta oficial del ensayo:
+
+https://github.com/randallmarin/prestamos-equipos-red-grupo5/blob/e2fdbdc7b051c945203432aa89ee593cf1b6fdaa/docs/evidencias/2026-12-10/Ensayo_P69_P74_P75_P76.md
+
+Revision de Randall:
+
+https://linear.app/cib02-prestamos-equipos-g5/issue/ING-83
+
+### 13.5. Alcance y limitaciones
+
+Se reutilizan las evidencias del ensayo grupal, sin repetir pruebas ni modificar la base restaurada.
+
+La validacion funcional del router esta respaldada documentalmente. La certificacion criptografica del ejecutable candidato y la identificacion inequivoca de la ventana utilizada permanecen fuera del alcance de P73 y corresponden al seguimiento de la version candidata.
+
+### 13.6. Conclusion definitiva
+
+Se confirma documentalmente que el router RT-001, ID 1, se encontraba operativo, activo y disponible en la base restaurada antes del ensayo de prestamos.
+
+El modulo M2 proporciono correctamente el insumo requerido por M3, permitiendo la continuidad del ensayo grupal y verificando la recuperacion de disponibilidad despues de la devolucion.
+
+Se considera cumplido el objetivo funcional de P73 y se solicita su revision y cierre formal, adjuntando la evidencia original correspondiente.
