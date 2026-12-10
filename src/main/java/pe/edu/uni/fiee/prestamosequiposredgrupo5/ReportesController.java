@@ -12,12 +12,14 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import pe.edu.uni.fiee.prestamosequiposredgrupo5.ReporteService.RegistroReporte;
 
+import java.sql.SQLException;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class ReportesController {
 
-    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     @FXML private ComboBox<String> cbTipoConsulta;
     @FXML private ComboBox<String> cbEstado;
@@ -55,18 +57,20 @@ public class ReportesController {
                 c.getValue().codigoEstudiante() + " - " + c.getValue().nombreEstudiante()));
         colEquipo.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().codigoEquipo() + " (" + c.getValue().descripcionEquipo() + ")"));
-        colFechaPrestamo.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().fechaPrestamo().format(FORMATO_FECHA)));
-        colFechaPrevista.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().fechaPrevista().format(FORMATO_FECHA)));
-        colFechaDevolucion.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().fechaDevolucion() != null ? c.getValue().fechaDevolucion().format(FORMATO_FECHA) : "-"));
+        colFechaPrestamo.setCellValueFactory(c -> new SimpleStringProperty(formatearFecha(c.getValue().fechaPrestamo())));
+        colFechaPrevista.setCellValueFactory(c -> new SimpleStringProperty(formatearFecha(c.getValue().fechaPrevista())));
+        colFechaDevolucion.setCellValueFactory(c -> new SimpleStringProperty(formatearFecha(c.getValue().fechaDevolucion())));
         colEstadoAlmacenado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().estadoAlmacenado()));
         colSituacion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().situacionCalculada()));
         colCondicionRetorno.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().condicionRetorno() != null ? c.getValue().condicionRetorno() : "-"));
+                c.getValue().condicionRetorno() != null && !c.getValue().condicionRetorno().isBlank()
+                        ? c.getValue().condicionRetorno() : "-"));
 
         tblReportes.setItems(datosFiltrados);
+    }
+
+    private String formatearFecha(LocalDateTime fecha) {
+        return fecha != null ? fecha.format(FORMATO_FECHA) : "-";
     }
 
     private void configurarFiltros() {
@@ -107,11 +111,20 @@ public class ReportesController {
                     cbOrden.getValue()
             );
             datosFiltrados.setAll(resultado);
+            actualizarResumen();
         } catch (IllegalArgumentException ex) {
-            lblMensajeFiltro.setText(ex.getMessage());
             datosFiltrados.clear();
+            lblMensajeFiltro.setText(ex.getMessage());
+            lblResumen.setText("Filtro inválido");
+        } catch (SecurityException ex) {
+            datosFiltrados.clear();
+            lblMensajeFiltro.setText("Acceso denegado: " + ex.getMessage());
+            lblResumen.setText("Consulta no autorizada");
+        } catch (SQLException ex) {
+            datosFiltrados.clear();
+            lblMensajeFiltro.setText("Error al consultar la base de datos. Verifique la conexión.");
+            lblResumen.setText("Error de conexión SQL");
         }
-        actualizarResumen();
     }
 
     @FXML
