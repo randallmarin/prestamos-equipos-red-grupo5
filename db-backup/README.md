@@ -261,3 +261,93 @@ No fue necesario modificar permisos, usuarios ni registros.
 Estas comprobaciones deberan repetirse sobre la base restaurada durante P69, junto con la verificacion de permisos especificos y la conexion JDBC real.
 
 Evidencia: P68_08_Mapeo_y_Roles_JDBC.png.
+
+
+## 16. Generacion del backup definitivo P68
+
+### 16.1. Version candidata autorizada
+
+- Commit candidato: 4c50794a5e1d81a7b1a05f7bb064ff6a801e74c4.
+- Modulos: M1, M2, M3, M4 y M5.
+- Autorizacion: Randall Marin.
+- Fecha de generacion: 09/12/2026, 23:58, hora local de Lima.
+- SQL Server 2022 Developer, version 16.0.1230.4.
+
+### 16.2. Preparacion de permisos JDBC
+
+Se verificaron los permisos requeridos por el candidato.
+
+Se concedieron los permisos faltantes:
+
+    GRANT INSERT ON OBJECT::dbo.Prestamo TO [prestamos_jdbc];
+
+    GRANT UPDATE ON OBJECT::dbo.Prestamo (fecha_devolucion, condicion_retorno, observaciones_retorno, id_usuario_devolucion) TO [prestamos_jdbc];
+
+Las verificaciones posteriores confirmaron los permisos concedidos, junto con SELECT sobre dbo.vw_SituacionPrestamos y UPDATE de estado_fisico de Equipo.
+
+No se concedieron privilegios administrativos.
+
+### 16.3. Datos preparados para el ensayo grupal
+
+| Elemento | Cantidad |
+|---|---:|
+| Usuarios | 3 |
+| Estudiantes ficticios | 4 |
+| Equipos | 8 |
+| Prestamos | 5 |
+
+Estudiante del ensayo:
+
+- ID: 7.
+- Codigo: ENSAYOG5P7201.
+- Nombres: Estudiante.
+- Apellidos: Ensayo Grupo Cinco.
+- Prestamos previos: 0.
+
+Router del ensayo:
+
+- ID: 1.
+- Codigo: RT-001.
+- Estado: OPERATIVO.
+- Activo: 1.
+- Disponible: 1.
+
+DBCC CHECKDB no reporto errores. La comparacion de la carpeta db con el candidato no mostro modificaciones de scripts SQL.
+
+### 16.4. Informacion del backup definitivo
+
+- Archivo: PrestamosEquiposRed_P68_Definitivo_4c50794.bak.
+- Ubicacion local: db-backup/.
+- Tipo: backup completo COPY_ONLY con CHECKSUM.
+- Tamano: 5,623,808 bytes.
+- Paginas procesadas: 674.
+- Tiempo de ejecucion: 0.485 segundos.
+- Resultado de RESTORE VERIFYONLY WITH CHECKSUM sobre el original: satisfactorio.
+
+### 16.5. Verificacion SHA256
+
+    3f92fd68795350f93dbb3dc7550956fc699e957b00d381e71888a8c9d61cb155
+
+Se calculo la huella SHA256 del archivo original y de la copia ubicada en db-backup/. Ambas coincidieron exactamente.
+
+La verificacion directa mediante SQL Server sobre la copia local no pudo ejecutarse debido a restricciones de acceso del servicio a la carpeta del proyecto. No se modificaron permisos de carpetas. La coincidencia SHA256 confirma que la copia es identica al original verificado.
+
+### 16.6. Entrega y validacion independiente
+
+El respaldo definitivo queda preparado para su entrega autorizada a Apaza, responsable de P69.
+
+Durante la restauracion se debera verificar:
+
+- Huella SHA256 del archivo recibido.
+- RESTORE VERIFYONLY WITH CHECKSUM.
+- Restauracion en una base independiente.
+- Integridad mediante DBCC CHECKDB.
+- Mapeo de usuario y login JDBC.
+- Permisos efectivos de M1-M5.
+- Existencia del estudiante ENSAYOG5P7201.
+- Disponibilidad inicial del router RT-001.
+- Conexion JDBC y funcionamiento del candidato.
+
+La restauracion efectiva y el ensayo grupal permanecen pendientes.
+
+No se declara completada P69 ni la certificacion independiente del candidato.
