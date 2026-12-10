@@ -5,3 +5,7 @@ El responsable Apaza aportó el VPP nativo P51_ENTREGA_FINAL.vpp, dos exportacio
 SHA256 VPP: `6760bcbc4923ed08f30ca13ab2a0d5a2a701f67e5e93910d2d166a5989959af1`.
 
 Pendiente publicar los seis archivos binarios/manifiesto en esta carpeta desde el equipo de Apaza, comprobar descarga y adjuntar evidencia en ING-61. No sustituir el VPP consolidado P65 ni modificar main. No modificar el candidato ejecutable congelado 4c50794.
+
+## Publicación comprobada
+
+Commit de entrega 9b9004717ddbbaf1e055caef4831b53b9c2fad72: verificados en GitHub los cinco archivos finales y el manifiesto SHA256; ZIP P51_Entrega_Completa.zip confirmado como adjunto en ING-61. La versión final es P51_ENTREGA_FINAL.vpp; los otros VPP y archivos .bak son copias de trabajo y no forman parte de la entrega. No se ha realizado descarga independiente por los cinco integrantes ni reapertura del VPP final. Se solicita revisión; no se afirma aceptación formal.
