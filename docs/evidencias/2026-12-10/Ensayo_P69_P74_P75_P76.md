@@ -25,3 +25,7 @@ Paquete objetivo: 4c50794a5e1d81a7b1a05f7bb064ff6a801e74c4, artefacto 1636342496
 
 ## Entrega
 Capturas originales aportadas por Apaza en conversación; pendiente publicación de binarios y adjuntos en Linear. No se ha realizado verificación de descarga por los cinco integrantes. No se modificó main. Revisión formal pendiente.
+
+## Aclaración posterior de trazabilidad
+
+Captura de jcmd 10496 VM.system_properties confirma java.class.path=prestamos-equipos-red-grupo5-1.0-SNAPSHOT.jar y user.dir en Downloads/P66-Windows-x64-4c50794a5e1d81a7b1a05f7bb064ff6a801e74c4. VERSION.txt de esa carpeta fue mostrado con el mismo commit. Se confirma el proceso JAR candidato en ejecución; la consola SQL estaba en otra carpeta. No se obtuvo hash del JAR correcto contra manifiesto ni identificación inequívoca de la ventana GUI entre ambos procesos, por lo que se conserva esa limitación. Captura pendiente de adjuntar.
