@@ -81,3 +81,7 @@ Total 20/20. El defecto INT-08 queda corregido a nivel de servicio; falta compro
 ## Comprobación gráfica M5 posterior a PRE-1009
 
 Captura aportada por Apaza: menú principal abre Consultas y reportes correctamente. Historial general, situación DEVUELTO, búsqueda 1009, un registro. DEMO001 – Ana Ejemplo Uno, RT-001 ROUTER Cisco ISR 1100; fecha préstamo 09/12/2026 00:00:00, prevista 10/12/2026 23:59:59, devolución 09/12/2026 22:42:24; estado de cierre y situación DEVUELTO. Coincide con ejecución SQL 20/20. INT-08 verificado en interfaz para el candidato. Falta captura de cierre de sesión en esta versión y adjuntar imágenes originales. No repetir préstamo ni devolución. SHA local aún no visible en capturas. La condición de retorno no se ve en la captura por desplazamiento horizontal, pero fue comprobada por el servicio.
+
+## Cierre de verificaciones funcionales del candidato — 09/12/2026
+
+Apaza aportó captura del retorno a la ventana Inicio de sesión - Grupo 5, campos vacíos, posterior a la verificación gráfica M5 del PRE-1009. Cierre de sesión conforme. Se completaron las comprobaciones funcionales previstas (20/20 SQL y navegación M5/cierre de sesión). No se detectaron defectos nuevos. Pendiente consolidar adjuntos, identificar SHA local y revisión formal; la validación del ejecutable distribuible P67 es independiente. No se afirma prueba de interfaz del estado ACTIVO de PRE-1009: esta transición quedó acreditada por el servicio SQL. No repetir el préstamo cerrado.
